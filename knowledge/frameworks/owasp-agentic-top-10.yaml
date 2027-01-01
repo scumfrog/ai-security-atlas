@@ -1,0 +1,24 @@
+id: owasp-agentic-top-10
+name: OWASP Top 10 for Agentic Applications
+publisher: OWASP GenAI Security Project
+version: "2026"
+url: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+summary: "The ten most critical risks for applications in which AI agents plan and act."
+coverage: catalogued
+title_basis: official
+license_note: "CC BY-SA 4.0. Identifiers and titles reproduced with attribution."
+catalog_source:
+  url: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+  retrieved: 2027-01-01
+domains: [agentic-ai-security, multi-agent-security, governance-risk-and-compliance]
+requirements:
+- { id: "ASI01", title: "Agent Goal Hijack", kind: risk, url: "https://genai.owasp.org/agentic-applications-2026/asi01-agent-goal-hijack/" }
+- { id: "ASI02", title: "Tool Misuse and Exploitation", kind: risk, url: "https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/" }
+- { id: "ASI03", title: "Identity and Privilege Abuse", kind: risk, url: "https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/" }
+- { id: "ASI04", title: "Agentic Supply Chain Vulnerabilities", kind: risk, url: "https://genai.owasp.org/agentic-applications-2026/asi04-agentic-supply-chain-vulnerabilities/" }
+- { id: "ASI05", title: "Unexpected Code Execution (RCE)", kind: risk, url: "https://genai.owasp.org/agentic-applications-2026/asi05-unexpected-code-execution-rce/" }
+- { id: "ASI06", title: "Memory & Context Poisoning", kind: risk, url: "https://genai.owasp.org/agentic-applications-2026/asi06-memory-context-poisoning/" }
+- { id: "ASI07", title: "Insecure Inter-Agent Communication", kind: risk, url: "https://genai.owasp.org/agentic-applications-2026/asi07-insecure-inter-agent-communication/" }
+- { id: "ASI08", title: "Cascading Failures", kind: risk, url: "https://genai.owasp.org/agentic-applications-2026/asi08-cascading-failures/" }
+- { id: "ASI09", title: "Human-Agent Trust Exploitation", kind: risk, url: "https://genai.owasp.org/agentic-applications-2026/asi09-human-agent-trust-exploitation/" }
+- { id: "ASI10", title: "Rogue Agents", kind: risk, url: "https://genai.owasp.org/agentic-applications-2026/asi10-rogue-agents/" }

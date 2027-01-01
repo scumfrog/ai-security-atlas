@@ -1,0 +1,68 @@
+schema_version: '1.0'
+id: web-papers-ssrn-com-cf9d37bf
+title: 'Adversarial Machine Learning: The Rise in AI-Enabled Crime and its Role in Spam Filter Evasion'
+url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4155496
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: ai-enabled-abuse-and-societal-threats
+secondary_categories:
+- model-security
+- ai-threat-intelligence
+topics:
+- model-security/adversarial-machine-learning
+- ai-threat-intelligence/threat-actor-reporting
+- ai-enabled-abuse-and-societal-threats/abuse-monitoring
+- ai-enabled-abuse-and-societal-threats/social-engineering-awareness
+tags:
+- misuse
+- social-engineering
+authors: []
+organization: null
+source: ssrn
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: preprint
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-adversarial-ml
+  - k-misuse
+  - k-social-engineering
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-03-04'
+    present: true
+    placements:
+    - heading_path:
+      - Surveys
+      anchor_text: 'Adversarial Machine Learning: The Rise in AI-Enabled Crime and its Role in Spam Filter
+        Evasion'
+      original_url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4155496
+      role: primary
+  imported:
+    title: 'Adversarial Machine Learning: The Rise in AI-Enabled Crime and its Role in Spam Filter Evasion'
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

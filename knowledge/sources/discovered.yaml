@@ -1,0 +1,91 @@
+- id: andrewxiwu-github-io
+  name: andrewxiwu.github.io
+  hosts:
+  - andrewxiwu.github.io
+  source_type: unclassified
+  default_evidence: not-assessed
+  default_resource_type: article
+- id: davidstutz-de
+  name: davidstutz.de
+  hosts:
+  - davidstutz.de
+  source_type: unclassified
+  default_evidence: not-assessed
+  default_resource_type: article
+- id: fi-le-net
+  name: fi-le.net
+  hosts:
+  - fi-le.net
+  source_type: unclassified
+  default_evidence: not-assessed
+  default_resource_type: article
+- id: javirandor-github-io
+  name: javirandor.github.io
+  hosts:
+  - javirandor.github.io
+  source_type: unclassified
+  default_evidence: not-assessed
+  default_resource_type: article
+- id: magicvideov2-github-io
+  name: magicvideov2.github.io
+  hosts:
+  - magicvideov2.github.io
+  source_type: unclassified
+  default_evidence: not-assessed
+  default_resource_type: article
+- id: markrussinovich-github-io
+  name: markrussinovich.github.io
+  hosts:
+  - markrussinovich.github.io
+  source_type: unclassified
+  default_evidence: not-assessed
+  default_resource_type: article
+- id: nassiben-com
+  name: nassiben.com
+  hosts:
+  - nassiben.com
+  source_type: unclassified
+  default_evidence: not-assessed
+  default_resource_type: article
+- id: neelc-org
+  name: neelc.org
+  hosts:
+  - neelc.org
+  source_type: unclassified
+  default_evidence: not-assessed
+  default_resource_type: article
+- id: opencognitives-com
+  name: opencognitives.com
+  hosts:
+  - opencognitives.com
+  source_type: unclassified
+  default_evidence: not-assessed
+  default_resource_type: article
+- id: role-confusion-github-io
+  name: role-confusion.github.io
+  hosts:
+  - role-confusion.github.io
+  source_type: unclassified
+  default_evidence: not-assessed
+  default_resource_type: article
+- id: this-voice-does-not-exist-com
+  name: this-voice-does-not-exist.com
+  hosts:
+  - this-voice-does-not-exist.com
+  source_type: unclassified
+  default_evidence: not-assessed
+  default_resource_type: article
+- id: tianweiy-github-io
+  name: tianweiy.github.io
+  hosts:
+  - tianweiy.github.io
+  source_type: unclassified
+  default_evidence: not-assessed
+  default_resource_type: article
+- id: transferbench-github-io
+  name: transferbench.github.io
+  hosts:
+  - transferbench.github.io
+  source_type: unclassified
+  default_evidence: not-assessed
+  default_resource_type: article

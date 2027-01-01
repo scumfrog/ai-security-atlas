@@ -1,0 +1,59 @@
+schema_version: '1.0'
+id: web-wiki-offsecml-com-a8c6872a
+title: Offensive ML Playbook
+url: https://wiki.offsecml.com/Welcome+to+the+Offensive+ML+Playbook
+alternative_urls: []
+description: null
+resource_type: reference
+primary_category: model-security
+secondary_categories: []
+topics:
+- model-security/adversarial-machine-learning
+tags: []
+authors: []
+organization: null
+source: offsecml
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: community-research
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-adversarial-ml
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-11-19'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Misc
+      anchor_text: Offensive ML Playbook
+      original_url: https://wiki.offsecml.com/Welcome+to+the+Offensive+ML+Playbook
+      role: primary
+  imported:
+    title: Offensive ML Playbook
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

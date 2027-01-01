@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Origin": {
+      "enum": [
+        "upstream-import",
+        "official-catalog",
+        "ai-generated",
+        "rule-derived",
+        "editorial"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a curated record or relationship comes from.",
+      "properties": {
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "statement": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "sources": {
+          "default": [],
+          "items": {
+            "maxLength": 2048,
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "origin",
+        "statement"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "RelationType": {
+      "enum": [
+        "describes",
+        "documents",
+        "affects",
+        "mitigated-by",
+        "protects",
+        "implements",
+        "maps-to",
+        "employs",
+        "demonstrates",
+        "evaluates",
+        "measures",
+        "supersedes",
+        "composed-of",
+        "exposed-to",
+        "requires"
+      ],
+      "title": "RelationType",
+      "type": "string"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "imported",
+        "pending-review",
+        "reviewed",
+        "verified",
+        "needs-update",
+        "rejected"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Edges that share source, type and provenance. Split a group to review one edge.",
+  "properties": {
+    "source": {
+      "maxLength": 200,
+      "pattern": "^[a-z]+:[A-Za-z0-9][A-Za-z0-9./:_-]*$",
+      "title": "Source",
+      "type": "string"
+    },
+    "type": {
+      "$ref": "#/$defs/RelationType"
+    },
+    "targets": {
+      "items": {
+        "maxLength": 200,
+        "pattern": "^[a-z]+:[A-Za-z0-9][A-Za-z0-9./:_-]*$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Targets",
+      "type": "array"
+    },
+    "review_status": {
+      "$ref": "#/$defs/ReviewStatus"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    }
+  },
+  "required": [
+    "source",
+    "type",
+    "targets",
+    "review_status",
+    "provenance"
+  ],
+  "title": "RelationshipGroup",
+  "type": "object"
+}

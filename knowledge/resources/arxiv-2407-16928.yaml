@@ -1,0 +1,66 @@
+schema_version: '1.0'
+id: arxiv-2407-16928
+title: 'From Sands to Mansions: Towards Automated Cyberattack Emulation with Classical Planning and Large
+  Language Models'
+url: https://arxiv.org/abs/2407.16928
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: ai-threat-intelligence
+secondary_categories: []
+topics:
+- ai-threat-intelligence/emerging-ai-security-risks
+tags: []
+authors: []
+organization: null
+source: arxiv
+publication_date: 2024-07
+publication_date_basis: arxiv-identifier
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: preprint
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - h-threat-intelligence
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2024-09-07'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Threat Intelligence
+      anchor_text: 'From Sands to Mansions: Enabling Automatic Full-Life-Cycle Cyberattack Construction
+        with LLM'
+      original_url: https://arxiv.org/abs/2407.16928
+      role: primary
+  imported:
+    title: 'From Sands to Mansions: Enabling Automatic Full-Life-Cycle Cyberattack Construction with LLM'
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Title corrected from arXiv metadata. Upstream text: From Sands to Mansions: Enabling Automatic
+    Full-Life-Cycle Cyberattack Construction with LLM'

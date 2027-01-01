@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Origin": {
+      "enum": [
+        "upstream-import",
+        "official-catalog",
+        "ai-generated",
+        "rule-derived",
+        "editorial"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a curated record or relationship comes from.",
+      "properties": {
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "statement": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "sources": {
+          "default": [],
+          "items": {
+            "maxLength": 2048,
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "origin",
+        "statement"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "imported",
+        "pending-review",
+        "reviewed",
+        "verified",
+        "needs-update",
+        "rejected"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "maxLength": 120,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 400,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "summary": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Summary",
+      "type": "string"
+    },
+    "review_status": {
+      "$ref": "#/$defs/ReviewStatus"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "domains": {
+      "items": {
+        "maxLength": 120,
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Domains",
+      "type": "array"
+    },
+    "topics": {
+      "default": [],
+      "items": {
+        "maxLength": 160,
+        "pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
+        "type": "string"
+      },
+      "title": "Topics",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "summary",
+    "review_status",
+    "provenance",
+    "domains"
+  ],
+  "title": "Threat",
+  "type": "object"
+}

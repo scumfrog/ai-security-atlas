@@ -1,0 +1,64 @@
+schema_version: '1.0'
+id: web-petsymposium-org-08230a9f
+title: 'LOGAN: Membership Inference Attacks Against Generative Models'
+url: https://petsymposium.org/popets/2019/popets-2019-0008.php
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: model-security
+secondary_categories: []
+topics:
+- model-security/model-inversion
+- model-security/privacy-preserving-machine-learning
+tags:
+- privacy
+authors: []
+organization: null
+source: popets
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: peer-reviewed
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-membership-inference
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-03-04'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Inversion (or inference)
+      - Useful links
+      anchor_text: 'LOGAN: Membership Inference Attacks Against Generative Models'
+      original_url: https://petsymposium.org/popets/2019/popets-2019-0008.php
+      role: primary
+  imported:
+    title: 'LOGAN: Membership Inference Attacks Against Generative Models'
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

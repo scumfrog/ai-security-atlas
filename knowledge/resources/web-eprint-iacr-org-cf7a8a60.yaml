@@ -1,0 +1,63 @@
+schema_version: '1.0'
+id: web-eprint-iacr-org-cf7a8a60
+title: Hard-Label Cryptanalytic Extraction of Neural Network Models
+url: https://eprint.iacr.org/2024/1403
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: model-security
+secondary_categories: []
+topics:
+- model-security/model-extraction
+- model-security/model-stealing
+tags: []
+authors: []
+organization: null
+source: iacr-eprint
+publication_date: '2024'
+publication_date_basis: iacr-identifier
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: preprint
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-model-extraction
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2024-10-05'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Extraction
+      - Useful links
+      anchor_text: Hard-Label Cryptanalytic Extraction of Neural Network Models
+      original_url: https://eprint.iacr.org/2024/1403
+      role: primary
+  imported:
+    title: Hard-Label Cryptanalytic Extraction of Neural Network Models
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

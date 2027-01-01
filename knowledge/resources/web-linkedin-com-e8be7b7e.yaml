@@ -1,0 +1,64 @@
+schema_version: '1.0'
+id: web-linkedin-com-e8be7b7e
+title: The Membership Inference Attack Bait-and-Switch
+url: https://www.linkedin.com/pulse/membership-inference-attack-bait-and-switch-paul-francis-c1dwf
+alternative_urls: []
+description: null
+resource_type: article
+primary_category: model-security
+secondary_categories: []
+topics:
+- model-security/model-inversion
+- model-security/privacy-preserving-machine-learning
+tags:
+- privacy
+authors: []
+organization: null
+source: linkedin
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-membership-inference
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2026-06-05'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Inversion (or inference)
+      - Useful links
+      anchor_text: The Membership Inference Attack Bait-and-Switch
+      original_url: https://www.linkedin.com/pulse/membership-inference-attack-bait-and-switch-paul-francis-c1dwf
+      role: primary
+  imported:
+    title: The Membership Inference Attack Bait-and-Switch
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

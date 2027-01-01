@@ -1,0 +1,63 @@
+schema_version: '1.0'
+id: doi-10-6028-nist-ai-100-2e2025-9e1228b0
+title: NIST AI 100-2 E2025
+url: https://doi.org/10.6028/NIST.AI.100-2e2025
+alternative_urls: []
+description: Adversarial Machine Learning. A Taxonomy and Terminology of Attacks and Mitigations.
+resource_type: research-paper
+primary_category: governance-risk-and-compliance
+secondary_categories:
+- model-security
+topics:
+- model-security/adversarial-machine-learning
+- governance-risk-and-compliance/nist-adversarial-machine-learning
+tags:
+- nist
+authors: []
+organization: null
+source: doi
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-adversarial-ml
+  - k-nist-aml
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2025-04-06'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Misc
+      anchor_text: NIST AI 100-2 E2025
+      original_url: https://doi.org/10.6028/NIST.AI.100-2e2025
+      role: primary
+  imported:
+    title: NIST AI 100-2 E2025
+    description: Adversarial Machine Learning. A Taxonomy and Terminology of Attacks and Mitigations.
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

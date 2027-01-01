@@ -1,0 +1,449 @@
+# Curated entities. Everything marked `ai-generated` is a draft that needs a human review.
+- id: prompt-injection
+  name: Prompt injection
+  summary: Input crafted so that a language model follows the attacker's instructions instead of the developer's.
+    It works because instructions and data share one channel, so the model has no reliable way to tell
+    them apart.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - llm-security
+  - agentic-ai-security
+  topics:
+  - llm-security/prompt-injection
+  - agentic-ai-security/goal-integrity
+- id: indirect-prompt-injection
+  name: Indirect prompt injection
+  summary: Malicious instructions hidden in content that the system retrieves or receives, such as a web
+    page, an email, a document or a tool result. The user who triggers the attack never sees it.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - llm-security
+  - agentic-ai-security
+  - data-and-context-security
+  topics:
+  - llm-security/indirect-prompt-injection
+  - agentic-ai-security/agent-trust-boundaries
+  - data-and-context-security/rag-security
+- id: jailbreak
+  name: Jailbreak
+  summary: Prompts or optimized inputs that make a model ignore its safety training and produce content
+    or actions its provider meant to refuse.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - llm-security
+  topics:
+  - llm-security/jailbreaking
+  - llm-security/model-behavioral-integrity
+- id: sensitive-information-disclosure
+  name: Sensitive information disclosure
+  summary: Confidential data leaves the system through model output, tool calls, rendered links or logs.
+    The data may come from the context window, connected systems or credentials available to the agent.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - llm-security
+  - ai-runtime-security
+  topics:
+  - llm-security/sensitive-information-disclosure
+  - ai-runtime-security/data-loss-prevention
+  - ai-runtime-security/secrets-management
+- id: system-prompt-leakage
+  name: System prompt leakage
+  summary: An attacker recovers the system prompt or tool definitions. The exposure matters most when
+    those instructions contain secrets or are the only thing enforcing a rule.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - llm-security
+  topics:
+  - llm-security/system-prompt-confidentiality
+- id: improper-output-handling
+  name: Improper output handling
+  summary: Model output reaches a browser, shell, database or interpreter without validation, so text
+    chosen by the model or an attacker becomes executable.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - llm-security
+  - ai-runtime-security
+  topics:
+  - llm-security/improper-output-handling
+  - ai-runtime-security/execution-isolation
+- id: unbounded-consumption
+  name: Unbounded consumption
+  summary: Requests that force excessive computation, tokens or tool calls, which degrades the service
+    or runs up its cost. Agent loops amplify the effect.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - llm-security
+  - ai-runtime-security
+  topics:
+  - llm-security/denial-of-service-and-resource-consumption
+  - ai-runtime-security/resource-limits
+- id: model-extraction
+  name: Model extraction and distillation
+  summary: Systematic queries reproduce the behavior or parameters of a model. The copy can be sold, studied
+    offline or used to prepare transferable attacks.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - model-security
+  topics:
+  - model-security/model-extraction
+  - model-security/model-stealing
+- id: training-data-inference
+  name: Training data inference
+  summary: An attacker learns whether a record was used in training, infers properties of the dataset
+    or reconstructs examples from it.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - model-security
+  topics:
+  - model-security/model-inversion
+  - model-security/privacy-preserving-machine-learning
+- id: adversarial-evasion
+  name: Adversarial evasion
+  summary: Small or physically realizable changes to an input make a model give a wrong answer while a
+    person notices nothing unusual.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - model-security
+  topics:
+  - model-security/adversarial-machine-learning
+  - model-security/adversarial-robustness
+- id: training-data-poisoning
+  name: Training data poisoning
+  summary: Manipulated examples enter the training or fine-tuning data and degrade the model or plant
+    a chosen behavior.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - model-security
+  - ai-supply-chain-security
+  - data-and-context-security
+  topics:
+  - model-security/training-data-poisoning
+  - ai-supply-chain-security/dataset-provenance
+  - data-and-context-security/data-provenance
+- id: model-backdoor
+  name: Model backdoor
+  summary: A model behaves normally until a trigger appears in its input, then does what the attacker
+    chose. Public pre-trained weights can carry a backdoor that survives fine-tuning.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - model-security
+  - ai-supply-chain-security
+  topics:
+  - model-security/model-backdoors
+  - ai-supply-chain-security/model-provenance
+- id: rag-poisoning
+  name: Retrieval corpus poisoning
+  summary: Content planted in an indexed source is retrieved as if it were trustworthy and steers answers
+    or actions.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - data-and-context-security
+  topics:
+  - data-and-context-security/rag-security
+  - data-and-context-security/knowledge-base-integrity
+  - data-and-context-security/vector-database-security
+- id: memory-poisoning
+  name: Agent memory poisoning
+  summary: Attacker-controlled content is written to long-term memory or a shared thread and influences
+    later sessions, after the original input is gone.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - data-and-context-security
+  - multi-agent-security
+  topics:
+  - data-and-context-security/memory-poisoning
+  - data-and-context-security/context-lifecycle-management
+  - multi-agent-security/shared-memory-risks
+- id: cross-tenant-leakage
+  name: Cross-tenant context leakage
+  summary: Retrieved documents, caches, embeddings or memory of one user or tenant appear in the context
+    of another.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - data-and-context-security
+  topics:
+  - data-and-context-security/cross-tenant-data-leakage
+  - data-and-context-security/context-isolation
+  - data-and-context-security/data-classification-and-access-control
+- id: excessive-agency
+  name: Excessive agency and tool misuse
+  summary: An agent holds more functions, permissions or autonomy than its task needs, so a mistake or
+    an injected instruction turns into a damaging action.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - agentic-ai-security
+  - ai-identity-and-authorization
+  topics:
+  - agentic-ai-security/excessive-agency
+  - agentic-ai-security/tool-authorization
+  - ai-identity-and-authorization/least-privilege
+- id: tool-poisoning
+  name: Tool poisoning
+  summary: A tool or MCP server carries hostile instructions in its description, its implementation or
+    its responses. The model reads them as trusted context and acts on them.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-protocol-security
+  - ai-supply-chain-security
+  topics:
+  - ai-protocol-security/model-context-protocol
+  - ai-protocol-security/tool-discovery
+  - ai-supply-chain-security/mcp-servers
+  - ai-supply-chain-security/plugins-and-skills
+- id: agent-identity-abuse
+  name: Agent identity and privilege abuse
+  summary: 'An agent acts with someone else''s authority: it reuses an over-scoped token, inherits a user''s
+    full rights or is tricked as a confused deputy.'
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-identity-and-authorization
+  - ai-protocol-security
+  topics:
+  - ai-identity-and-authorization/confused-deputy-risks
+  - ai-identity-and-authorization/delegated-authorization
+  - ai-identity-and-authorization/token-lifecycle-management
+  - ai-protocol-security/protocol-authorization
+- id: insecure-inter-agent-communication
+  name: Insecure inter-agent communication
+  summary: Messages between agents lack authentication, integrity or limits on what a peer may ask, so
+    one agent can impersonate or manipulate another.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - multi-agent-security
+  - ai-protocol-security
+  topics:
+  - multi-agent-security/agent-trust-relationships
+  - multi-agent-security/agent-impersonation
+  - ai-protocol-security/agent-to-agent-protocols
+  - multi-agent-security/trust-propagation
+- id: cascading-agent-failure
+  name: Cascading agent failure
+  summary: An error, a hostile instruction or a resource spike in one agent spreads through delegation
+    and shared state until it affects the whole system.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - multi-agent-security
+  - agentic-ai-security
+  topics:
+  - multi-agent-security/cascading-failures
+  - multi-agent-security/delegation-chains
+  - agentic-ai-security/agent-orchestration-security
+- id: unexpected-code-execution
+  name: Unexpected code execution
+  summary: Code written or selected by a model runs with access it should not have, through an interpreter
+    tool, a generated command or a vulnerable integration.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-runtime-security
+  topics:
+  - ai-runtime-security/sandboxing
+  - ai-runtime-security/execution-isolation
+  - ai-runtime-security/tool-execution-governance
+- id: ai-supply-chain-compromise
+  name: AI supply chain compromise
+  summary: A model, dataset, package, skill or MCP server is malicious from the start or turns malicious
+    in an update after it has gained trust.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-supply-chain-security
+  topics:
+  - ai-supply-chain-security/third-party-integrations
+  - ai-supply-chain-security/ai-dependencies
+  - ai-supply-chain-security/plugins-and-skills
+  - ai-supply-chain-security/mcp-servers
+- id: unsafe-model-loading
+  name: Unsafe model loading
+  summary: Opening a model file executes code embedded in it, because some serialization formats allow
+    arbitrary objects.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-supply-chain-security
+  topics:
+  - ai-supply-chain-security/model-serialization-risks
+  - ai-supply-chain-security/artifact-integrity
+- id: shadow-ai-integrations
+  name: Shadow AI integrations
+  summary: Teams connect models, agents or MCP servers without the security team's knowledge, so nobody
+    applies controls, records use or retires them.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-protocol-security
+  - enterprise-ai-security-architecture
+  - governance-risk-and-compliance
+  topics:
+  - ai-protocol-security/trust-establishment
+  - enterprise-ai-security-architecture/secure-ai-enablement
+  - governance-risk-and-compliance/model-governance
+- id: deepfake-impersonation
+  name: Deepfake impersonation
+  summary: Synthetic voice, image or video is used to pass as a real person, for example in a payment
+    request or a remote identity check.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-enabled-abuse-and-societal-threats
+  topics:
+  - ai-enabled-abuse-and-societal-threats/synthetic-media
+  - ai-enabled-abuse-and-societal-threats/deepfake-detection
+  - ai-enabled-abuse-and-societal-threats/ai-enabled-fraud
+- id: ai-enabled-social-engineering
+  name: AI-enabled social engineering
+  summary: Language models write, translate and personalize deceptive messages or hold whole conversations
+    at scale.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-enabled-abuse-and-societal-threats
+  topics:
+  - ai-enabled-abuse-and-societal-threats/social-engineering-awareness
+  - ai-enabled-abuse-and-societal-threats/ai-enabled-fraud
+- id: ai-enabled-fraud
+  name: Criminal misuse of generative AI
+  summary: Criminal groups use general or purpose-built models to support fraud, malware or other illegal
+    activity.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-enabled-abuse-and-societal-threats
+  - ai-threat-intelligence
+  topics:
+  - ai-enabled-abuse-and-societal-threats/ai-enabled-fraud
+  - ai-enabled-abuse-and-societal-threats/abuse-monitoring
+  - ai-threat-intelligence/threat-actor-reporting
+- id: ai-enabled-disinformation
+  name: AI-generated disinformation
+  summary: Generated text or media spreads false content or floods a channel until people stop trusting
+    it.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-enabled-abuse-and-societal-threats
+  topics:
+  - ai-enabled-abuse-and-societal-threats/disinformation
+  - ai-enabled-abuse-and-societal-threats/content-authenticity
+  - ai-enabled-abuse-and-societal-threats/provenance-and-watermarking
+- id: autonomous-offensive-operations
+  name: Autonomous offensive operations
+  summary: Agents plan and run parts of an intrusion on their own, which lowers the cost and skill needed
+    and shortens the time defenders have to react.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-threat-intelligence
+  - agentic-ai-security
+  - ai-assisted-security-research
+  topics:
+  - ai-threat-intelligence/emerging-ai-security-risks
+  - agentic-ai-security/autonomous-decision-risks
+  - ai-assisted-security-research/authorized-security-testing

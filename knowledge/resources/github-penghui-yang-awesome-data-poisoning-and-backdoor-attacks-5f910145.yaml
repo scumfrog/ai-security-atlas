@@ -1,0 +1,68 @@
+schema_version: '1.0'
+id: github-penghui-yang-awesome-data-poisoning-and-backdoor-attacks-5f910145
+title: Awesome Data Poisoning And Backdoor Attacks
+url: https://github.com/penghui-yang/awesome-data-poisoning-and-backdoor-attacks
+alternative_urls: []
+description: A curated list of papers & resources linked to data poisoning, backdoor attacks and defenses
+  against them.
+resource_type: curated-list
+primary_category: model-security
+secondary_categories: []
+topics:
+- model-security/model-backdoors
+- model-security/training-data-poisoning
+tags:
+- backdoor
+- poisoning
+authors: []
+organization: null
+source: github
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-backdoor
+  - k-poisoning
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2024-02-25'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Extraction
+      - Useful links
+      anchor_text: Awesome Data Poisoning And Backdoor Attacks
+      original_url: https://github.com/penghui-yang/awesome-data-poisoning-and-backdoor-attacks
+      role: primary
+  imported:
+    title: Awesome Data Poisoning And Backdoor Attacks
+    description: A curated list of papers & resources linked to data poisoning, backdoor attacks and defenses
+      against them.
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

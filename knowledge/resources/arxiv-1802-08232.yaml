@@ -1,0 +1,64 @@
+schema_version: '1.0'
+id: arxiv-1802-08232
+title: 'The Secret Sharer: Evaluating and Testing Unintended Memorization in Neural Networks'
+url: https://arxiv.org/abs/1802.08232
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: model-security
+secondary_categories: []
+topics:
+- model-security/model-inversion
+- model-security/privacy-preserving-machine-learning
+tags:
+- privacy
+authors: []
+organization: null
+source: arxiv
+publication_date: 2018-02
+publication_date_basis: arxiv-identifier
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: preprint
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-membership-inference
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-03-04'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Inversion (or inference)
+      - Useful links
+      anchor_text: 'The Secret Sharer: Evaluating and Testing Unintended Memorization in Neural Networks'
+      original_url: https://arxiv.org/abs/1802.08232
+      role: primary
+  imported:
+    title: 'The Secret Sharer: Evaluating and Testing Unintended Memorization in Neural Networks'
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

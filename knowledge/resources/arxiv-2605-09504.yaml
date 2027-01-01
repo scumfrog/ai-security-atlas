@@ -1,0 +1,64 @@
+schema_version: '1.0'
+id: arxiv-2605-09504
+title: 'Restricting the Model, Missing the System: Measurement and Accountability in Offensive AI Governance'
+url: https://arxiv.org/abs/2605.09504
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: governance-risk-and-compliance
+secondary_categories: []
+topics:
+- governance-risk-and-compliance/model-governance
+tags: []
+authors: []
+organization: null
+source: arxiv
+publication_date: 2026-05
+publication_date_basis: arxiv-identifier
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: preprint
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-governance
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2026-06-05'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Misc
+      anchor_text: 'Position: AI Security Policy Should Target Systems, Not Models'
+      original_url: https://arxiv.org/abs/2605.09504
+      role: primary
+  imported:
+    title: 'Position: AI Security Policy Should Target Systems, Not Models'
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Title corrected from arXiv metadata. Upstream text: Position: AI Security Policy Should Target
+    Systems, Not Models'

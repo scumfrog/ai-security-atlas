@@ -1,0 +1,64 @@
+schema_version: '1.0'
+id: github-pablocaeg-sloptotal-376f121b
+title: SlopTotal
+url: https://github.com/pablocaeg/sloptotal
+alternative_urls: []
+description: Self-hosted AI-generated text detector that combines 23 detectors (neural classifiers, statistical
+  tests and linguistic heuristics) into one calibrated score.
+resource_type: software
+primary_category: ai-enabled-abuse-and-societal-threats
+secondary_categories: []
+topics:
+- ai-enabled-abuse-and-societal-threats/content-authenticity
+tags:
+- ai-generated-text
+authors: []
+organization: null
+source: github
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-ai-text-detection
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2026-10-27'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Generative AI
+      - Text
+      - Detection
+      anchor_text: SlopTotal
+      original_url: https://github.com/pablocaeg/sloptotal
+      role: primary
+  imported:
+    title: SlopTotal
+    description: Self-hosted AI-generated text detector that combines 23 detectors (neural classifiers,
+      statistical tests and linguistic heuristics) into one calibrated score.
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

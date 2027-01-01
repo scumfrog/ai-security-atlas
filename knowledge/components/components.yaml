@@ -1,0 +1,181 @@
+# Curated entities. Everything marked `ai-generated` is a draft that needs a human review.
+- id: foundation-model
+  name: Foundation model
+  summary: The trained model, hosted by a provider or self-managed.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: model
+- id: model-endpoint
+  name: Model endpoint
+  summary: The service that receives prompts and returns predictions or tokens.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: platform
+- id: training-pipeline
+  name: Training pipeline
+  summary: Collection, preparation, training and fine-tuning of a model.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: model
+- id: model-registry
+  name: Model registry
+  summary: Store of models, datasets and their versions, internal or public.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: platform
+- id: application-backend
+  name: Application backend
+  summary: Conventional code that calls the model and uses its output.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: application
+- id: prompt-assembly
+  name: Prompt assembly
+  summary: The layer that combines instructions, user input and retrieved data into one context.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: application
+- id: retrieval-pipeline
+  name: Retrieval pipeline
+  summary: Ingestion, chunking, embedding, search and ranking of documents.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: data
+- id: vector-store
+  name: Vector store
+  summary: Database of embeddings and their metadata.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: data
+- id: knowledge-source
+  name: Knowledge source
+  summary: Documents, sites or records that feed retrieval or training.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: data
+- id: memory-store
+  name: Memory store
+  summary: State an agent keeps between steps or sessions.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: data
+- id: agent-runtime
+  name: Agent runtime
+  summary: The loop that plans, calls tools and decides when to stop.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: agent
+- id: agent-channel
+  name: Inter-agent channel
+  summary: Messages, queues or shared state through which agents work together.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: protocol
+- id: tool
+  name: Tool
+  summary: A function or API that an agent can call.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: agent
+- id: mcp-client
+  name: MCP client
+  summary: The side of the Model Context Protocol that runs in the host and connects to servers.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: protocol
+- id: mcp-server
+  name: MCP server
+  summary: A process that exposes tools, resources or prompts through the Model Context Protocol.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: protocol
+- id: code-sandbox
+  name: Code execution environment
+  summary: Where code written by a model runs.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: platform
+- id: identity-provider
+  name: Identity provider
+  summary: Issues and validates the identities and tokens of users, workloads and agents.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: platform
+- id: ai-gateway
+  name: AI gateway
+  summary: Proxy that applies policy, quotas and logging to model and tool traffic.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: platform
+- id: control-plane
+  name: Control plane
+  summary: Central inventory, policy and lifecycle management for AI systems.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: platform
+- id: human-operator
+  name: Person
+  summary: User, approver or target who reads, decides or is deceived.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  layer: human

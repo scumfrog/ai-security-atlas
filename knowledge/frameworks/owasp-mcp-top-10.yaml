@@ -1,0 +1,25 @@
+id: owasp-mcp-top-10
+name: OWASP MCP Top 10
+publisher: OWASP Foundation
+version: "2025 (beta)"
+url: https://owasp.org/www-project-mcp-top-10/
+summary: "Ten risks in systems that connect models and tools through the Model Context Protocol. The project describes this edition as a beta."
+coverage: catalogued
+title_basis: official
+license_note: "CC BY-NC-SA 4.0. Only identifiers and titles are referenced."
+catalog_source:
+  url: https://github.com/OWASP/www-project-mcp-top-10/blob/165fe0f78ef104459237b4a8e0f6e78db9b02391/index.md
+  revision: "165fe0f78ef104459237b4a8e0f6e78db9b02391"
+  retrieved: 2027-01-01
+domains: [ai-protocol-security, agentic-ai-security, governance-risk-and-compliance]
+requirements:
+- { id: "MCP01:2025", title: "Token Mismanagement & Secret Exposure", kind: risk, url: "https://owasp.org/www-project-mcp-top-10/" }
+- { id: "MCP02:2025", title: "Privilege Escalation via Scope Creep", kind: risk, url: "https://owasp.org/www-project-mcp-top-10/" }
+- { id: "MCP03:2025", title: "Tool Poisoning", kind: risk, url: "https://owasp.org/www-project-mcp-top-10/" }
+- { id: "MCP04:2025", title: "Software Supply Chain Attacks & Dependency Tampering", kind: risk, url: "https://owasp.org/www-project-mcp-top-10/" }
+- { id: "MCP05:2025", title: "Command Injection & Execution", kind: risk, url: "https://owasp.org/www-project-mcp-top-10/" }
+- { id: "MCP06:2025", title: "Intent Flow Subversion", kind: risk, url: "https://owasp.org/www-project-mcp-top-10/" }
+- { id: "MCP07:2025", title: "Insufficient Authentication & Authorization", kind: risk, url: "https://owasp.org/www-project-mcp-top-10/" }
+- { id: "MCP08:2025", title: "Lack of Audit and Telemetry", kind: risk, url: "https://owasp.org/www-project-mcp-top-10/" }
+- { id: "MCP09:2025", title: "Shadow MCP Servers", kind: risk, url: "https://owasp.org/www-project-mcp-top-10/" }
+- { id: "MCP10:2025", title: "Context Injection & Over-Sharing", kind: risk, url: "https://owasp.org/www-project-mcp-top-10/" }

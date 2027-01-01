@@ -1,0 +1,63 @@
+schema_version: '1.0'
+id: arxiv-2404-13208
+title: 'The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions'
+url: https://arxiv.org/abs/2404.13208
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: llm-security
+secondary_categories: []
+topics:
+- llm-security/prompt-injection
+tags:
+- prompt-injection
+authors: []
+organization: null
+source: arxiv
+publication_date: 2024-04
+publication_date_basis: arxiv-identifier
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: preprint
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-prompt-injection
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2024-05-12'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Evasion
+      - Useful links
+      anchor_text: 'The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions'
+      original_url: https://arxiv.org/abs/2404.13208
+      role: primary
+  imported:
+    title: 'The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions'
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

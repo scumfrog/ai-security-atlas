@@ -1,0 +1,70 @@
+schema_version: '1.0'
+id: github-continuum-ai-corp-orca-ai-incident-archive-d81ef393
+title: Orca AI Incident Archive
+url: https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive
+alternative_urls: []
+description: Open, sourced database of real-world AI agent security incidents, with 51 records of agents
+  used offensively (e.g. AI-orchestrated espionage, LLM-driven ransomware); every record states whether
+  real-world harm was confirmed.
+resource_type: security-tool
+primary_category: ai-threat-intelligence
+secondary_categories:
+- agentic-ai-security
+topics:
+- agentic-ai-security/agent-trust-boundaries
+- ai-threat-intelligence/documented-security-incidents
+- ai-threat-intelligence/emerging-ai-security-risks
+tags:
+- agents
+- incident
+authors: []
+organization: null
+source: github
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - h-threat-intelligence
+  - k-agent-security
+  - k-incident
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2026-09-24'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Threat Intelligence
+      anchor_text: Orca AI Incident Archive
+      original_url: https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive
+      role: primary
+  imported:
+    title: Orca AI Incident Archive
+    description: Open, sourced database of real-world AI agent security incidents, with 51 records of
+      agents used offensively (e.g. AI-orchestrated espionage, LLM-driven ransomware); every record states
+      whether real-world harm was confirmed.
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

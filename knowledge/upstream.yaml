@@ -1,0 +1,9 @@
+# Pinned upstream revision. `make snapshot` updates it; the importer reads time only from here.
+repository: https://github.com/jiep/offensive-ai-compilation
+website: https://jiep.github.io/offensive-ai-compilation/
+branch: main
+revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+revision_date: '2027-01-01'
+imported_on: '2027-01-01'
+license: CC-BY-SA-4.0
+readme_sha256: a9254807a4d967dee30b1e64d15ec40b2b42a77f738d65417a9add231f001e0a

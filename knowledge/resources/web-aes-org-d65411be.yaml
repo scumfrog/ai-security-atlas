@@ -1,0 +1,69 @@
+schema_version: '1.0'
+id: web-aes-org-d65411be
+title: 'Fighting AI with AI: Fake Speech Detection Using Deep Learning'
+url: https://www.aes.org/e-lib/online/browse.cfm?elib=20479
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: ai-enabled-abuse-and-societal-threats
+secondary_categories: []
+topics:
+- ai-enabled-abuse-and-societal-threats/deepfake-detection
+- ai-enabled-abuse-and-societal-threats/synthetic-media
+tags:
+- audio
+- deepfake
+- detection
+- generative-ai
+authors: []
+organization: null
+source: aes
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: peer-reviewed
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - h-audio
+  - h-audio-detection
+  - k-deepfake
+  - k-deepfake-detection
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-02-17'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Generative AI
+      - Audio
+      - Detection
+      anchor_text: 'Fighting AI with AI: Fake Speech Detection Using Deep Learning'
+      original_url: https://www.aes.org/e-lib/online/browse.cfm?elib=20479
+      role: primary
+  imported:
+    title: 'Fighting AI with AI: Fake Speech Detection Using Deep Learning'
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

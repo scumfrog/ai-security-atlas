@@ -1,0 +1,64 @@
+schema_version: '1.0'
+id: web-research-nccgroup-com-16fce639
+title: Security Code Review With ChatGPT
+url: https://research.nccgroup.com/2023/02/09/security-code-review-with-chatgpt
+alternative_urls: []
+description: null
+resource_type: article
+primary_category: ai-assisted-security-research
+secondary_categories: []
+topics:
+- ai-assisted-security-research/ai-assisted-vulnerability-analysis
+- ai-assisted-security-research/secure-software-development
+tags:
+- ai-coding
+authors: []
+organization: null
+source: ncc-group
+publication_date: '2023-02-09'
+publication_date_basis: url-path
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: vendor-research
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-secure-coding
+  - k-vulnerability-research
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-02-12'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Generative AI
+      - Text
+      - Applications
+      anchor_text: Security Code Review With ChatGPT
+      original_url: https://research.nccgroup.com/2023/02/09/security-code-review-with-chatgpt
+      role: primary
+  imported:
+    title: Security Code Review With ChatGPT
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

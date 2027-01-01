@@ -1,0 +1,68 @@
+schema_version: '1.0'
+id: arxiv-2309-00236
+title: 'Image Hijacks: Adversarial Images can Control Generative Models at Runtime'
+url: https://arxiv.org/abs/2309.00236
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: model-security
+secondary_categories:
+- llm-security
+topics:
+- model-security/adversarial-machine-learning
+- model-security/adversarial-robustness
+- llm-security/jailbreaking
+tags:
+- adversarial-examples
+- jailbreak
+authors: []
+organization: null
+source: arxiv
+publication_date: 2023-09
+publication_date_basis: arxiv-identifier
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: preprint
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-adversarial-examples
+  - k-jailbreak
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-10-15'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Evasion
+      - Useful links
+      anchor_text: 'Image Hijacks: Adversarial Images can Control Generative Models at Runtime'
+      original_url: https://arxiv.org/abs/2309.00236
+      role: primary
+  imported:
+    title: 'Image Hijacks: Adversarial Images can Control Generative Models at Runtime'
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

@@ -1,0 +1,63 @@
+schema_version: '1.0'
+id: arxiv-1811-03728
+title: Detecting Backdoor Attacks on Deep Neural Networks by Activation Clustering
+url: https://arxiv.org/abs/1811.03728
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: model-security
+secondary_categories: []
+topics:
+- model-security/model-backdoors
+tags:
+- backdoor
+authors: []
+organization: null
+source: arxiv
+publication_date: 2018-11
+publication_date_basis: arxiv-identifier
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: preprint
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-backdoor
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-03-04'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Backdoors
+      - Defensive actions
+      anchor_text: Detecting Backdoor Attacks on Deep Neural Networks by Activation Clustering
+      original_url: https://arxiv.org/abs/1811.03728
+      role: primary
+  imported:
+    title: Detecting Backdoor Attacks on Deep Neural Networks by Activation Clustering
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

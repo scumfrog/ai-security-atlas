@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Pinned upstream revision; the importer reads nothing else about time or version.",
+  "properties": {
+    "repository": {
+      "maxLength": 2048,
+      "title": "Repository",
+      "type": "string"
+    },
+    "website": {
+      "maxLength": 2048,
+      "title": "Website",
+      "type": "string"
+    },
+    "branch": {
+      "title": "Branch",
+      "type": "string"
+    },
+    "revision": {
+      "pattern": "^[0-9a-f]{40}$",
+      "title": "Revision",
+      "type": "string"
+    },
+    "revision_date": {
+      "format": "date",
+      "title": "Revision Date",
+      "type": "string"
+    },
+    "imported_on": {
+      "format": "date",
+      "title": "Imported On",
+      "type": "string"
+    },
+    "license": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "License",
+      "type": "string"
+    },
+    "readme_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Readme Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "repository",
+    "website",
+    "branch",
+    "revision",
+    "revision_date",
+    "imported_on",
+    "license",
+    "readme_sha256"
+  ],
+  "title": "UpstreamConfig",
+  "type": "object"
+}

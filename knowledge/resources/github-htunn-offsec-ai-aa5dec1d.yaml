@@ -1,0 +1,65 @@
+schema_version: '1.0'
+id: github-htunn-offsec-ai-aa5dec1d
+title: offsec-ai
+url: https://github.com/Htunn/offsec-ai
+alternative_urls: []
+description: Python library and CLI that combines classic network reconnaissance with modern AI/LLM security
+  testing.
+resource_type: security-tool
+primary_category: ai-assisted-security-research
+secondary_categories:
+- llm-security
+topics:
+- llm-security/model-behavioral-integrity
+- ai-assisted-security-research/authorized-security-testing
+tags:
+- penetration-testing
+authors: []
+organization: null
+source: github
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - h-pentesting
+  - k-llm-risk
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2026-07-03'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Pentesting
+      anchor_text: offsec-ai
+      original_url: https://github.com/Htunn/offsec-ai
+      role: primary
+  imported:
+    title: offsec-ai
+    description: Python library and CLI that combines classic network reconnaissance with modern AI/LLM
+      security testing.
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

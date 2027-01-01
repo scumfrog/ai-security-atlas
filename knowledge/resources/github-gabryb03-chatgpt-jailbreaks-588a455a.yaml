@@ -1,0 +1,64 @@
+schema_version: '1.0'
+id: github-gabryb03-chatgpt-jailbreaks-588a455a
+title: ChatGPT-Jailbreaks
+url: https://github.com/GabryB03/ChatGPT-Jailbreaks
+alternative_urls: []
+description: Official jailbreak for ChatGPT (GPT-3.5). Send a long message at the start of the conversation
+  with ChatGPT to get offensive, unethical, aggressive, human-like answers in English and Italian.
+resource_type: security-tool
+primary_category: llm-security
+secondary_categories: []
+topics:
+- llm-security/jailbreaking
+tags:
+- jailbreak
+authors: []
+organization: null
+source: github
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-jailbreak
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-11-19'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Generative AI
+      - Text
+      - Applications
+      anchor_text: ChatGPT-Jailbreaks
+      original_url: https://github.com/GabryB03/ChatGPT-Jailbreaks
+      role: primary
+  imported:
+    title: ChatGPT-Jailbreaks
+    description: Official jailbreak for ChatGPT (GPT-3.5). Send a long message at the start of the conversation
+      with ChatGPT to get offensive, unethical, aggressive, human-like answers in English and Italian.
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

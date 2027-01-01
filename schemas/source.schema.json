@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Evidence": {
+      "enum": [
+        "original-research",
+        "peer-reviewed",
+        "preprint",
+        "official-documentation",
+        "vendor-research",
+        "community-research",
+        "opinion",
+        "security-advisory",
+        "independently-verified",
+        "documented-incident",
+        "unverified",
+        "not-assessed"
+      ],
+      "title": "Evidence",
+      "type": "string"
+    },
+    "ResourceType": {
+      "enum": [
+        "research-paper",
+        "security-tool",
+        "software",
+        "model",
+        "dataset",
+        "benchmark",
+        "framework",
+        "guidance",
+        "advisory",
+        "article",
+        "book",
+        "course",
+        "curated-list",
+        "presentation",
+        "video",
+        "reference"
+      ],
+      "title": "ResourceType",
+      "type": "string"
+    },
+    "SourceType": {
+      "enum": [
+        "academic",
+        "preprint-server",
+        "standards-body",
+        "government",
+        "vendor",
+        "community",
+        "code-hosting",
+        "media",
+        "reference",
+        "unclassified"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "maxLength": 120,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 400,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "hosts": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Hosts",
+      "type": "array"
+    },
+    "source_type": {
+      "$ref": "#/$defs/SourceType"
+    },
+    "default_evidence": {
+      "$ref": "#/$defs/Evidence",
+      "default": "not-assessed"
+    },
+    "default_resource_type": {
+      "$ref": "#/$defs/ResourceType",
+      "default": "article"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "hosts",
+    "source_type"
+  ],
+  "title": "Source",
+  "type": "object"
+}
