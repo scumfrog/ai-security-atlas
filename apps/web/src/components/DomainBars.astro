@@ -1,0 +1,47 @@
+---
+import { getAtlas, getStats } from '@/lib/atlas';
+import { href } from '@/lib/urls';
+
+const { domain } = await getAtlas();
+const { by_domain: rows } = await getStats();
+const max = Math.max(...rows.map((row) => row.primary + row.secondary));
+---
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th scope="col">Domain</th>
+      <th scope="col" class="hidden sm:table-cell" aria-hidden="true"></th>
+      <th scope="col" class="text-right">
+        Primary
+      </th>
+      <th scope="col" class="pr-0 text-right">
+        Also covers
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((row) => (
+      <tr>
+        <td class="py-1.5!">
+          <a class="link" href={href(`/domains/${row.id}/`)}>
+            {domain.get(row.id)?.name}
+          </a>
+        </td>
+        <td class="hidden w-2/5 py-1.5! align-middle! sm:table-cell" aria-hidden="true">
+          <svg width="100%" height="10" class="block">
+            <rect width={`${(row.primary / max) * 100}%`} height="10" class="fill-accent" />
+            <rect
+              x={`${(row.primary / max) * 100}%`}
+              width={`${(row.secondary / max) * 100}%`}
+              height="10"
+              class="fill-accent opacity-35"
+            />
+          </svg>
+        </td>
+        <td class="py-1.5! text-right tabular-nums">{row.primary}</td>
+        <td class="text-muted py-1.5! pr-0! text-right tabular-nums">{row.secondary}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

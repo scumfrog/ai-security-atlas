@@ -1,0 +1,131 @@
+---
+import DomainBars from '@/components/DomainBars.astro';
+import ResourceRow from '@/components/ResourceRow.astro';
+import SearchForm from '@/components/SearchForm.astro';
+import Trace from '@/components/Trace.astro';
+import Base from '@/layouts/Base.astro';
+import { byPublication, getAtlas, getStats } from '@/lib/atlas';
+import { getCollection } from 'astro:content';
+import { traceOf } from '@/lib/trace';
+import { href } from '@/lib/urls';
+
+const atlas = await getAtlas();
+const stats = await getStats();
+const added = (await getCollection('recentlyAdded'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 7)
+  .flatMap((entry) => atlas.resource.get(entry.data.id) ?? []);
+const research = atlas.resources
+  .filter((r) => r.resource_type === 'research-paper' && r.publication_date)
+  .sort(byPublication)
+  .slice(0, 7);
+// The threat whose path is the most complete, so the example shows every step.
+const paths = await Promise.all(
+  atlas.threats.map(async (threat) => {
+    const columns = await traceOf(threat.id);
+    return { threat, size: Math.min(...columns.map((c) => c.links.length)) };
+  }),
+);
+const example = paths.sort((a, b) => b.size - a.size)[0]?.threat;
+const metrics = [
+  [stats.resources, 'resources', '/resources/'],
+  [stats.domains, 'security domains', '/domains/'],
+  [stats.sources, 'sources', '/about/#sources'],
+  [stats.verified_resources, 'verified resources', '/resources/?review=verified'],
+  [stats.awaiting_verification, 'awaiting verification', '/resources/?review=imported'],
+] as const;
+const domainName = (id: string | null) => (id ? atlas.domain.get(id)?.name : undefined);
+---
+
+<Base
+  title="AI Security Atlas"
+  description="Research, threats, controls and framework references on the security of AI systems."
+  headerSearch={false}
+>
+  <div class="grid items-end gap-x-12 gap-y-5 lg:grid-cols-[3fr_2fr]">
+    <h1 class="max-w-[26ch]">
+      What is known about the security of AI systems, and where it comes from
+    </h1>
+    <SearchForm id="home-search" label="Search threats, controls and resources" large />
+  </div>
+
+  <dl class="border-line mt-8 flex flex-wrap gap-x-10 gap-y-3 border-y py-4">
+    {metrics.map(([value, name, to]) => (
+      <div class="flex flex-row-reverse items-baseline justify-end gap-2">
+        <dt>
+          <a class="link text-muted" href={href(to)}>
+            {name}
+          </a>
+        </dt>
+        <dd class="text-xl font-semibold tabular-nums">{value.toLocaleString('en')}</dd>
+      </div>
+    ))}
+  </dl>
+
+  {example && (
+    <section aria-labelledby="trace" class="mt-10">
+      <h2 id="trace">
+        From evidence to requirement:{' '}
+        <a class="text-threat underline underline-offset-3" href={href(`/threats/${example.id}/`)}>
+          {example.name.toLowerCase()}
+        </a>
+      </h2>
+      <p class="text-muted mt-1 mb-3 max-w-prose">
+        Every threat connects to the research that describes it, the parts of a system it affects,
+        the controls that reduce it, the tools that test it and the frameworks that name it.
+      </p>
+      <Trace threat={example.id} />
+    </section>
+  )}
+
+  <div class="mt-12 grid gap-x-12 gap-y-12 lg:grid-cols-[3fr_2fr]">
+    <div class="space-y-10">
+      <section aria-labelledby="distribution">
+        <h2 id="distribution" class="mb-2">
+          Resources by security domain
+        </h2>
+        <DomainBars />
+        <p class="text-muted mt-3 max-w-prose text-sm">
+          A resource has one primary domain and can cover others. {stats.unclassified_resources}{' '}
+          resources matched no classification rule and{' '}
+          <a class="prose-link" href={href('/resources/?domain=none')}>
+            wait for an editor
+          </a>
+          .
+        </p>
+      </section>
+      <section aria-labelledby="research-recent">
+        <h2 id="research-recent" class="mb-1">
+          Most recent research
+        </h2>
+        <ul class="divide-line divide-y">
+          {research.map((r) => (
+            <li class="py-2">
+              <ResourceRow resource={r} domain={domainName(r.primary_category)} compact />
+            </li>
+          ))}
+        </ul>
+        <a class="link mt-2 inline-block" href={href('/resources/?type=research-paper')}>
+          All research papers
+        </a>
+      </section>
+    </div>
+    <div class="space-y-10">
+      <section aria-labelledby="added">
+        <h2 id="added" class="mb-1">
+          Latest additions
+        </h2>
+        <ul class="divide-line divide-y">
+          {added.map((r) => (
+            <li class="py-2">
+              <ResourceRow resource={r} domain={domainName(r.primary_category)} compact />
+            </li>
+          ))}
+        </ul>
+        <a class="link mt-2 inline-block" href={href('/resources/?sort=added')}>
+          All resources
+        </a>
+      </section>
+    </div>
+  </div>
+</Base>

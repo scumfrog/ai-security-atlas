@@ -1188,6 +1188,15 @@
     origin: rule-derived
     statement: Proposed by classification rule k-misuse; not reviewed by a person.
     sources: []
+- source: resource:github-gabryb03-chatgpt-jailbreaks-588a455a
+  type: describes
+  targets:
+  - threat:jailbreak
+  review_status: pending-review
+  provenance:
+    origin: rule-derived
+    statement: Proposed by classification rule k-jailbreak; not reviewed by a person.
+    sources: []
 - source: resource:github-google-deepmind-image-obfuscation-benchmark-5b62d0f8
   type: describes
   targets:
@@ -1205,6 +1214,15 @@
   provenance:
     origin: rule-derived
     statement: Proposed by classification rule k-prompt-injection; not reviewed by a person.
+    sources: []
+- source: resource:github-linexjlin-gpts-dc683af8
+  type: describes
+  targets:
+  - threat:system-prompt-leakage
+  review_status: pending-review
+  provenance:
+    origin: rule-derived
+    statement: Proposed by classification rule k-system-prompt; not reviewed by a person.
     sources: []
 - source: resource:github-penghui-yang-awesome-data-poisoning-and-backdoor-attacks-5f910145
   type: describes
@@ -1232,6 +1250,24 @@
   provenance:
     origin: rule-derived
     statement: Proposed by classification rule k-offensive-agents; not reviewed by a person.
+    sources: []
+- source: resource:github-tg12-gpt-jailbreak-status-f1a4f75d
+  type: describes
+  targets:
+  - threat:jailbreak
+  review_status: pending-review
+  provenance:
+    origin: rule-derived
+    statement: Proposed by classification rule k-jailbreak; not reviewed by a person.
+    sources: []
+- source: resource:github-tldrsec-prompt-injection-defenses-b1e89cc1
+  type: describes
+  targets:
+  - threat:prompt-injection
+  review_status: pending-review
+  provenance:
+    origin: rule-derived
+    statement: Proposed by classification rule k-prompt-injection; not reviewed by a person.
     sources: []
 - source: resource:github-yuezunli-celeb-deepfakeforensics-8f0bee2d
   type: describes

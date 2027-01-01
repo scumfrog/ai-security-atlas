@@ -5,7 +5,7 @@ url: https://github.com/GabryB03/ChatGPT-Jailbreaks
 alternative_urls: []
 description: Official jailbreak for ChatGPT (GPT-3.5). Send a long message at the start of the conversation
   with ChatGPT to get offensive, unethical, aggressive, human-like answers in English and Italian.
-resource_type: security-tool
+resource_type: dataset
 primary_category: llm-security
 secondary_categories: []
 topics:
@@ -62,3 +62,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Type corrected from security-tool to dataset: the entry is not a security tool.'

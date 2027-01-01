@@ -1,0 +1,59 @@
+---
+import Base from '@/layouts/Base.astro';
+import { getAtlas } from '@/lib/atlas';
+import { href } from '@/lib/urls';
+
+const atlas = await getAtlas();
+const rows = atlas.threats.map((threat) => {
+  const ref = `threat:${threat.id}`;
+  return {
+    threat,
+    counts: [
+      atlas.from(ref, 'describes').length,
+      atlas.from(ref, 'demonstrates').length,
+      atlas.to(ref, 'mitigated-by').length,
+    ],
+  };
+});
+---
+
+<Base title="Threats" description="Threats to AI systems and what each one connects to.">
+  <h1>Threats</h1>
+  <p class="mt-2 max-w-prose">
+    Open a threat to follow it from the evidence to the controls and framework references. These
+    texts are drafts written by an AI assistant, and no person has reviewed them yet.
+  </p>
+  <div class="mt-6 overflow-x-auto" tabindex="0" role="region" aria-label="Table">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Threat</th>
+          <th scope="col" class="text-right">
+            Resources
+          </th>
+          <th scope="col" class="text-right">
+            Cases
+          </th>
+          <th scope="col" class="pr-0! text-right">
+            Controls
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(({ threat, counts }) => (
+          <tr>
+            <td>
+              <a class="link font-medium" href={href(`/threats/${threat.id}/`)}>
+                {threat.name}
+              </a>
+              <p class="text-muted hidden max-w-prose text-sm sm:block">{threat.summary}</p>
+            </td>
+            {counts.map((count) => (
+              <td class="text-right tabular-nums last:pr-0">{count}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Base>

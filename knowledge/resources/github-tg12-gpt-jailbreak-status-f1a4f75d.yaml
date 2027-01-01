@@ -4,7 +4,7 @@ title: GPT Jailbreak Status
 url: https://github.com/tg12/gpt_jailbreak_status
 alternative_urls: []
 description: Updates on the status of jailbreaking the OpenAI GPT language model.
-resource_type: security-tool
+resource_type: reference
 primary_category: llm-security
 secondary_categories: []
 topics:
@@ -61,3 +61,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Type corrected from security-tool to reference: the entry is not a security tool.'

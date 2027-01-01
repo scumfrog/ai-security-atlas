@@ -1,0 +1,52 @@
+---
+/* The path from evidence to requirement for one threat, as columns. */
+import type { Link } from '@/lib/atlas';
+import { refHref } from '@/lib/urls';
+import { traceOf } from '@/lib/trace';
+
+interface Props {
+  threat: string;
+  /** Entries shown per column. */
+  limit?: number;
+}
+const { threat, limit = 3 } = Astro.props;
+const columns = await traceOf(threat);
+const HUES = {
+  accent: 'border-accent',
+  incident: 'border-incident',
+  component: 'border-component',
+  control: 'border-control',
+  tool: 'border-tool',
+  framework: 'border-framework',
+};
+const shown = (links: Link[]) => links.slice(0, limit);
+---
+
+<ol class="bg-line border-line grid gap-px border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+  {columns.map(({ title, hue, links, anchor, empty }) => (
+    <li class:list={['bg-surface border-t-3 px-3 pt-2 pb-3', HUES[hue]]}>
+      <h3 class="text-sm">
+        {title} <span class="text-muted font-normal tabular-nums">{links.length}</span>
+      </h3>
+      <ul class="mt-1.5 space-y-1.5 text-sm leading-snug">
+        {shown(links).map(({ ref, name, code }) => (
+          <li>
+            <a class="link wrap-anywhere" href={refHref(ref)}>
+              {code && <span class="font-mono text-xs">{code} </span>}
+              {name}
+            </a>
+          </li>
+        ))}
+      </ul>
+      {links.length === 0 && <p class="text-muted mt-1.5 text-sm">{empty}</p>}
+      {links.length > limit && (
+        <a
+          class="text-muted link mt-1.5 inline-block text-sm"
+          href={`${refHref(`threat:${threat}`)}#${anchor}`}
+        >
+          {links.length - limit} more
+        </a>
+      )}
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,56 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Crumbs from '@/components/Crumbs.astro';
+import Draft from '@/components/Draft.astro';
+import Links from '@/components/Links.astro';
+import Section from '@/components/Section.astro';
+import Trace from '@/components/Trace.astro';
+import Base from '@/layouts/Base.astro';
+import { getAtlas, type Threat } from '@/lib/atlas';
+import { traceOf } from '@/lib/trace';
+import { href } from '@/lib/urls';
+
+export const getStaticPaths = (async () => {
+  const { threats } = await getAtlas();
+  return threats.map((threat) => ({ params: { id: threat.id }, props: { threat } }));
+}) satisfies GetStaticPaths;
+
+const { threat } = Astro.props as { threat: Threat };
+const atlas = await getAtlas();
+const columns = await traceOf(threat.id);
+const patterns = atlas.from(`threat:${threat.id}`, 'exposed-to', 'pattern');
+---
+
+<Base title={threat.name} description={threat.summary} kind="Threat">
+  <Crumbs trail={[['/threats/', 'Threats']]} />
+  <h1>{threat.name}</h1>
+  <p class="mt-2 max-w-prose text-base">{threat.summary}</p>
+  <p class="mt-3 flex flex-wrap gap-x-4" data-pagefind-ignore>
+    {threat.domains.map((id) => (
+      <a class="link" href={href(`/domains/${id}/`)}>
+        {atlas.domain.get(id)?.name}
+      </a>
+    ))}
+  </p>
+  <Draft origin={threat.provenance.origin} status={threat.review_status} />
+
+  <div data-pagefind-ignore>
+    <h2 class="mt-10 mb-3">From evidence to requirement</h2>
+    <Trace threat={threat.id} />
+
+    <p class="text-muted mt-8 max-w-prose text-sm">
+      A dashed label marks a link that nobody has reviewed. Hover over it to see where the link
+      comes from.
+    </p>
+    <div class="mt-6 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+      {columns.map(({ title, anchor, hue, links, empty }) => (
+        <Section title={title} id={anchor} count={links.length} hue={hue}>
+          <Links links={links} empty={empty} />
+        </Section>
+      ))}
+      <Section title="Architecture patterns" id="patterns" count={patterns.length}>
+        <Links links={patterns} empty="No pattern lists this threat yet." />
+      </Section>
+    </div>
+  </div>
+</Base>

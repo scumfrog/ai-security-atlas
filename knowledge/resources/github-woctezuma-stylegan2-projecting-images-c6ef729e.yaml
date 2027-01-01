@@ -4,7 +4,7 @@ title: stylegan2-projecting-images
 url: https://github.com/woctezuma/stylegan2-projecting-images
 alternative_urls: []
 description: Projecting images to latent space with StyleGAN2.
-resource_type: security-tool
+resource_type: software
 primary_category: ai-enabled-abuse-and-societal-threats
 secondary_categories: []
 topics:
@@ -64,3 +64,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Type corrected from security-tool to software: the entry is not a security tool.'

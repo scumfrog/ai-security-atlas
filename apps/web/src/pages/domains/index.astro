@@ -1,0 +1,37 @@
+---
+import Base from '@/layouts/Base.astro';
+import { getAtlas, getStats } from '@/lib/atlas';
+import { plural } from '@/lib/labels';
+import { href } from '@/lib/urls';
+
+const { domains, threats, controls } = await getAtlas();
+const stats = await getStats();
+const counts = new Map(stats.by_domain.map((row) => [row.id, row.primary + row.secondary]));
+---
+
+<Base title="Security domains" description="The fifteen domains of the taxonomy.">
+  <h1>Security domains</h1>
+  <p class="mt-2 max-w-prose">
+    Domains overlap on purpose. A paper on authorization between MCP agents belongs to protocol,
+    identity and agentic security at once.
+  </p>
+  <ol class="mt-8 grid gap-x-10 md:grid-cols-2">
+    {domains.map((domain) => (
+      <li class="border-line border-t py-4">
+        <h2>
+          <a class="link" href={href(`/domains/${domain.id}/`)}>
+            {domain.name}
+          </a>
+        </h2>
+        <p class="mt-1 max-w-prose">{domain.summary}</p>
+        <p class="text-muted mt-1 text-sm">
+          {[
+            plural(counts.get(domain.id) ?? 0, 'resource'),
+            plural(threats.filter((t) => t.domains.includes(domain.id)).length, 'threat'),
+            plural(controls.filter((c) => c.domains.includes(domain.id)).length, 'control'),
+          ].join(', ')}
+        </p>
+      </li>
+    ))}
+  </ol>
+</Base>

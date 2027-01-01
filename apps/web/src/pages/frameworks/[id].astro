@@ -1,0 +1,129 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Crumbs from '@/components/Crumbs.astro';
+import External from '@/components/External.astro';
+import Base from '@/layouts/Base.astro';
+import { type Framework, getAtlas, type Link } from '@/lib/atlas';
+import { formatDate } from '@/lib/labels';
+import { refHref } from '@/lib/urls';
+
+export const getStaticPaths = (async () => {
+  const { frameworks } = await getAtlas();
+  return frameworks.map((framework) => ({ params: { id: framework.id }, props: { framework } }));
+}) satisfies GetStaticPaths;
+
+const { framework: f } = Astro.props as { framework: Framework };
+const atlas = await getAtlas();
+const documents = atlas.from(`framework:${f.id}`, 'documents');
+const KINDS = [
+  ['risk', 'Risks'],
+  ['category', 'Categories'],
+  ['tactic', 'Tactics'],
+  ['technique', 'Techniques'],
+  ['mitigation', 'Mitigations'],
+] as const;
+const groups = KINDS.map(([kind, title]) => ({
+  kind,
+  title,
+  rows: f.requirements
+    .filter((r) => r.kind === kind)
+    .map((r) => {
+      const ref = `requirement:${f.id}/${r.id}`;
+      const ours = [...atlas.from(ref, 'maps-to'), ...atlas.from(ref, 'implements')];
+      return { requirement: r, ours };
+    }),
+})).filter(({ rows }) => rows.length);
+const hue = (link: Link) => (link.ref.startsWith('control:') ? 'text-control' : 'text-threat');
+---
+
+<Base title={f.name} description={f.summary} kind="Framework">
+  <Crumbs trail={[['/frameworks/', 'Frameworks']]} />
+  <h1>{f.name}</h1>
+  <p class="mt-2 max-w-prose text-base">{f.summary}</p>
+  <dl data-pagefind-ignore class="mt-4 grid max-w-prose grid-cols-[auto_1fr] gap-x-5 gap-y-1">
+    <dt class="text-muted">Publisher</dt>
+    <dd>{f.publisher}</dd>
+    <dt class="text-muted">Version</dt>
+    <dd>{f.version}</dd>
+    <dt class="text-muted">Official site</dt>
+    <dd>
+      <External url={f.url} />
+    </dd>
+    <dt class="text-muted">Catalog source</dt>
+    <dd>
+      <External url={f.catalog_source.url} />, read on {formatDate(f.catalog_source.retrieved)}
+    </dd>
+    <dt class="text-muted">License</dt>
+    <dd>{f.license_note}</dd>
+  </dl>
+  {documents.length > 0 && (
+    <p class="mt-4 max-w-prose">
+      In the collection:{' '}
+      {documents.map((link, index) => (
+        <>
+          {index > 0 && ', '}
+          <a class="prose-link" href={refHref(link.ref)}>
+            {link.name}
+          </a>
+        </>
+      ))}
+    </p>
+  )}
+  {f.coverage === 'reference-only' && (
+    <p class="border-strong-line text-muted mt-6 max-w-prose border border-dashed px-3 py-2">
+      Its clauses are not in the atlas, so nothing maps to it yet.
+    </p>
+  )}
+  <div class="mt-10 space-y-10" data-pagefind-ignore>
+    {groups.map(({ kind, title, rows }) => (
+      <section aria-labelledby={kind}>
+        <h2 id={kind} class="mb-2">
+          {title} <span class="text-muted font-normal tabular-nums">{rows.length}</span>
+        </h2>
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Table">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Identifier</th>
+                <th scope="col">
+                  {f.title_basis === 'official' ? 'Official title' : 'Our short label'}
+                </th>
+                {rows.some((row) => row.ours.length) && (
+                  <th scope="col" class="pr-0!">
+                    Mapped here (proposed)
+                  </th>
+                )}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(({ requirement: r, ours }) => (
+                <tr id={r.id}>
+                  <td class="font-mono sm:w-40 text-[0.8125rem] whitespace-nowrap">
+                    <External url={r.url} text={r.id} class="link hit" />
+                  </td>
+                  <td class:list={['sm:w-2/5', r.parent && 'pl-4']}>{r.title}</td>
+                  {rows.some((row) => row.ours.length) && (
+                    <td class="pr-0!">
+                      <ul class="flex flex-wrap gap-x-4">
+                        {ours.map((link) => (
+                          <li>
+                            <a
+                              class:list={['hit underline-offset-3 hover:underline', hue(link)]}
+                              href={refHref(link.ref)}
+                            >
+                              {link.name}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

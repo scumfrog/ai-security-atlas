@@ -1,0 +1,171 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Crumbs from '@/components/Crumbs.astro';
+import Draft from '@/components/Draft.astro';
+import Section from '@/components/Section.astro';
+import Base from '@/layouts/Base.astro';
+import { getAtlas, type Pattern } from '@/lib/atlas';
+import { href } from '@/lib/urls';
+
+export const getStaticPaths = (async () => {
+  const { patterns } = await getAtlas();
+  return patterns.map((pattern) => ({ params: { id: pattern.id }, props: { pattern } }));
+}) satisfies GetStaticPaths;
+
+const { pattern } = Astro.props as { pattern: Pattern };
+const atlas = await getAtlas();
+const threats = pattern.threats.flatMap((id) => atlas.threat.get(id) ?? []);
+const required = new Set(pattern.controls);
+const component = (id: string) => atlas.component.get(id)?.name ?? id;
+const coverage = threats.map((threat) => ({
+  threat,
+  controls: atlas
+    .to(`threat:${threat.id}`, 'mitigated-by')
+    .filter((link) => required.has(link.ref.slice('control:'.length))),
+}));
+const references = new Map(
+  threats.flatMap((t) =>
+    atlas.from(`threat:${t.id}`, 'describes', 'resource').map((l) => [l.ref, l] as const),
+  ),
+);
+const reading = [...references.values()]
+  .flatMap((l) => atlas.resource.get(l.ref.slice('resource:'.length)) ?? [])
+  .map((resource) => ({
+    resource,
+    shared: atlas
+      .to(`resource:${resource.id}`, 'describes', 'threat')
+      .filter((l) => pattern.threats.includes(l.ref.slice('threat:'.length))).length,
+  }))
+  .sort(
+    (a, b) =>
+      b.shared - a.shared ||
+      (b.resource.publication_date ?? '').localeCompare(a.resource.publication_date ?? ''),
+  )
+  .slice(0, 8);
+---
+
+<Base title={pattern.name} description={pattern.summary} kind="Architecture pattern">
+  <Crumbs trail={[['/architecture/', 'Architecture']]} />
+  <h1>{pattern.name}</h1>
+  <p class="mt-2 max-w-prose text-base">{pattern.summary}</p>
+  <Draft origin={pattern.provenance.origin} status={pattern.review_status} />
+
+  <div class="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-[2fr_1fr]">
+    <div class="min-w-0 space-y-10">
+      <Section title="Trust boundaries" id="boundaries" hue="component">
+        <ul class="divide-line divide-y">
+          {pattern.trust_boundaries.map((b) => (
+            <li class="grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[1fr_1.4fr]">
+              <div>
+                <h3>{b.name}</h3>
+                <p class="text-component text-sm">{b.between.map(component).join(' to ')}</p>
+              </div>
+              <p>{b.concern}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section title="Threats and the controls that reduce them" id="threats" hue="threat">
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Table">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Threat</th>
+                <th scope="col" class="pr-0!">
+                  Required controls
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {coverage.map(({ threat, controls }) => (
+                <tr>
+                  <td class="sm:w-2/5">
+                    <a class="link" href={href(`/threats/${threat.id}/`)}>
+                      {threat.name}
+                    </a>
+                  </td>
+                  <td class="pr-0!">
+                    <ul class="space-y-0.5">
+                      {controls.map((c) => (
+                        <li>
+                          <a
+                            class="link"
+                            href={href(`/controls/${c.ref.slice('control:'.length)}/`)}
+                          >
+                            {c.name}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    {controls.length === 0 && (
+                      <span class="text-muted">None of the required controls is linked to it.</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+      <Section title="Design considerations" id="considerations">
+        <ul class="list-disc space-y-1.5 pl-5">
+          {pattern.considerations.map((text) => (
+            <li class="max-w-prose">{text}</li>
+          ))}
+        </ul>
+      </Section>
+      <Section title="Supporting references" id="references">
+        <p class="text-muted mb-1 text-sm">
+          Indexed resources that describe the most threats of this pattern.
+        </p>
+        <ul class="divide-line divide-y">
+          {reading.map(({ resource }) => (
+            <li class="py-1.5">
+              <a class="link wrap-anywhere" href={href(`/resources/${resource.id}/`)}>
+                {resource.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </div>
+    <aside class="min-w-0 space-y-10">
+      <Section title="Components" id="components" hue="component">
+        <ul class="space-y-1">
+          {pattern.components.map((id) => (
+            <li>
+              <a class="link" href={href(`/architecture/#component-${id}`)}>
+                {component(id)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section title="Required controls" id="controls" hue="control">
+        <ul class="space-y-1">
+          {pattern.controls.map((id) => (
+            <li>
+              <a class="link" href={href(`/controls/${id}/`)}>
+                {atlas.control.get(id)?.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section title="Security assumptions" id="assumptions">
+        <ul class="list-disc space-y-1.5 pl-5">
+          {pattern.assumptions.map((text) => (
+            <li>{text}</li>
+          ))}
+        </ul>
+      </Section>
+      <Section title="Residual risks" id="residual" hue="threat">
+        <ul class="list-disc space-y-1.5 pl-5">
+          {pattern.residual_risks.map((text) => (
+            <li>{text}</li>
+          ))}
+        </ul>
+      </Section>
+    </aside>
+  </div>
+</Base>

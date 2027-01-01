@@ -1,0 +1,14 @@
+---
+/* Link to a site we do not control: no opener, no referrer, and the host in sight. */
+interface Props {
+  url: string;
+  text?: string;
+  class?: string;
+}
+const { url, text = new URL(url).hostname, class: className = 'prose-link' } = Astro.props;
+if (!/^https?:\/\//.test(url)) throw new Error(`Refusing to link to ${url}`);
+---
+
+<a href={url} rel="noopener noreferrer nofollow external" class:list={['wrap-anywhere', className]}>
+  {text}
+</a>

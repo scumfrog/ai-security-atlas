@@ -1,0 +1,90 @@
+---
+import '@/styles/global.css';
+import Nav from '@/components/Nav.astro';
+import SearchForm from '@/components/SearchForm.astro';
+import { href } from '@/lib/urls';
+
+interface Props {
+  title: string;
+  description?: string | undefined;
+  /** Kind shown in search results. Pages without it are not indexed. */
+  kind?: string;
+  headerSearch?: boolean;
+}
+const { title, description, kind, headerSearch = true } = Astro.props;
+const indexed = kind ? { 'data-pagefind-body': true, 'data-pagefind-filter': `kind:${kind}` } : {};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === 'AI Security Atlas' ? title : `${title} | AI Security Atlas`}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+    <script is:inline src={href('/theme.js')}></script>
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#main"
+      class="bg-surface text-accent sr-only focus:not-sr-only focus:absolute focus:z-10 focus:p-3"
+    >
+      Skip to content
+    </a>
+    <header class="border-line bg-surface border-b">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 px-4 md:px-6">
+        <a href={href('/')} class="py-3 font-semibold tracking-tight">
+          AI Security Atlas
+        </a>
+        <nav aria-label="Main" class="hidden md:block">
+          <Nav />
+        </nav>
+        {headerSearch && (
+          <div class="ml-auto hidden w-64 xl:block">
+            <SearchForm id="header-search" label="Search the atlas" />
+          </div>
+        )}
+        <details class="ml-auto md:hidden">
+          <summary class="cursor-pointer py-3 font-medium">Menu</summary>
+          <nav aria-label="Main, small screens" class="pb-3">
+            <Nav />
+            <a href={href('/search/')} class="block py-2">
+              Search
+            </a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main" class="mx-auto w-full max-w-7xl grow px-4 py-8 md:px-6" {...indexed}>
+      <slot />
+    </main>
+    <footer class="border-line text-muted border-t text-sm">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-5 md:px-6">
+        <p class="mr-auto max-w-prose">
+          Includes material adapted from{' '}
+          <a
+            class="prose-link"
+            href="https://github.com/jiep/offensive-ai-compilation"
+            rel="noopener noreferrer"
+          >
+            Offensive AI Compilation
+          </a>
+          , CC BY-SA 4.0. Changes were made.
+        </p>
+        <a class="link" href={href('/about/')}>
+          About and licenses
+        </a>
+        <a class="link" href={href('/data/')}>
+          Data exports
+        </a>
+        <button type="button" class="link cursor-pointer" data-theme-toggle hidden></button>
+      </div>
+    </footer>
+    <script>
+      import '@/scripts/theme';
+    </script>
+  </body>
+</html>

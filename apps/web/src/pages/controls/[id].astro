@@ -1,0 +1,84 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Crumbs from '@/components/Crumbs.astro';
+import Draft from '@/components/Draft.astro';
+import Links from '@/components/Links.astro';
+import Section from '@/components/Section.astro';
+import Base from '@/layouts/Base.astro';
+import { type Control, getAtlas } from '@/lib/atlas';
+import { label } from '@/lib/labels';
+import { href } from '@/lib/urls';
+
+export const getStaticPaths = (async () => {
+  const { controls } = await getAtlas();
+  return controls.map((control) => ({ params: { id: control.id }, props: { control } }));
+}) satisfies GetStaticPaths;
+
+const { control } = Astro.props as { control: Control };
+const atlas = await getAtlas();
+const ref = `control:${control.id}`;
+const sections = [
+  [
+    'Threats it reduces',
+    'threats',
+    'threat',
+    atlas.from(ref, 'mitigated-by'),
+    'No threat linked yet.',
+  ],
+  [
+    'Components it protects',
+    'components',
+    'component',
+    atlas.to(ref, 'protects'),
+    'No component linked yet.',
+  ],
+  [
+    'Framework references',
+    'frameworks',
+    'framework',
+    atlas.to(ref, 'implements'),
+    'No reference mapped yet.',
+  ],
+  ['Tools that evaluate it', 'tools', 'tool', atlas.from(ref, 'evaluates'), 'No tool linked yet.'],
+  [
+    'Resources that describe it',
+    'resources',
+    'accent',
+    atlas.from(ref, 'describes'),
+    'No resource linked yet.',
+  ],
+  [
+    'Patterns that require it',
+    'patterns',
+    undefined,
+    atlas.from(ref, 'requires'),
+    'No pattern requires it yet.',
+  ],
+] as const;
+---
+
+<Base title={control.name} description={control.summary} kind="Control">
+  <Crumbs trail={[['/controls/', 'Controls']]} />
+  <h1>{control.name}</h1>
+  <p class="mt-2 max-w-prose text-base">{control.summary}</p>
+  <p class="mt-3 flex flex-wrap gap-x-4" data-pagefind-ignore>
+    <span class="text-muted">Function: {label(control.function).toLowerCase()}</span>
+    {control.domains.map((id) => (
+      <a class="link" href={href(`/domains/${id}/`)}>
+        {atlas.domain.get(id)?.name}
+      </a>
+    ))}
+  </p>
+  <Draft origin={control.provenance.origin} status={control.review_status} />
+  <div class="border-control mt-6 max-w-prose border-l-3 pl-4">
+    <h2>How to check it</h2>
+    <p>{control.verification}</p>
+  </div>
+  <div class="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-2" data-pagefind-ignore>
+    {sections.map(([title, id, hue, links, empty]) => (
+      <Section title={title} id={id} count={links.length} {...(hue ? { hue } : {})}>
+        <Links links={links} empty={empty} />
+      </Section>
+    ))}
+  </div>
+</Base>

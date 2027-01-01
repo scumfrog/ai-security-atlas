@@ -1,0 +1,55 @@
+---
+import Base from '@/layouts/Base.astro';
+import { href } from '@/lib/urls';
+
+const KINDS = ['Threat', 'Control', 'Architecture pattern', 'Framework', 'Domain', 'Resource'];
+---
+
+<Base title="Search" headerSearch={false}>
+  <h1>Search</h1>
+  <div data-search data-base={href('/')}>
+    <form class="mt-5 grid max-w-3xl gap-3 sm:grid-cols-[1fr_14rem]" role="search">
+      <div>
+        <label for="q" class="text-sm font-medium">
+          Words
+        </label>
+        <input
+          id="q"
+          name="q"
+          type="search"
+          maxlength="200"
+          class="field mt-1"
+          autocomplete="off"
+        />
+      </div>
+      <div>
+        <label for="kind" class="text-sm font-medium">
+          Kind
+        </label>
+        <select id="kind" name="kind" class="field mt-1">
+          <option value="">Everything</option>
+          {KINDS.map((kind) => (
+            <option value={kind}>{kind}</option>
+          ))}
+        </select>
+      </div>
+    </form>
+    <p role="status" class="mt-6 font-medium"></p>
+    <noscript>
+      <p>
+        Search needs JavaScript. You can browse the{' '}
+        <a class="prose-link" href={href('/resources/')}>
+          full list of resources
+        </a>
+        .
+      </p>
+    </noscript>
+    <ol class="divide-line mt-1 max-w-3xl divide-y"></ol>
+    <button type="button" class="button mt-5" data-more hidden>
+      Show more
+    </button>
+  </div>
+  <script>
+    import '@/scripts/search';
+  </script>
+</Base>

@@ -1,0 +1,24 @@
+---
+import type { Resource } from '@/lib/atlas';
+import { formatDate, label } from '@/lib/labels';
+import { href } from '@/lib/urls';
+
+interface Props {
+  resource: Resource;
+  domain?: string | undefined;
+  compact?: boolean;
+}
+const { resource: r, domain, compact = false } = Astro.props;
+const facts = [
+  r.publication_date && formatDate(r.publication_date),
+  label(r.resource_type),
+  r.source_name,
+  domain,
+].filter(Boolean);
+---
+
+<a class="link font-medium wrap-anywhere" href={href(`/resources/${r.id}/`)}>
+  {r.title}
+</a>
+{!compact && r.description && <p class="line-clamp-2 max-w-prose">{r.description}</p>}
+<p class="text-muted text-sm">{facts.join(', ')}</p>

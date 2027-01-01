@@ -4,7 +4,7 @@ title: Prompt Injection Defenses
 url: https://github.com/tldrsec/prompt-injection-defenses
 alternative_urls: []
 description: Every practical and proposed defense against prompt injection.
-resource_type: security-tool
+resource_type: curated-list
 primary_category: llm-security
 secondary_categories: []
 topics:
@@ -61,3 +61,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Type corrected from security-tool to curated-list: the entry is not a security tool.'

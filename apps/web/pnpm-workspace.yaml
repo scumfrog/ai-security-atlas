@@ -1,0 +1,5 @@
+# 7-day dependency cooldown required by the organisation.
+minimumReleaseAge: 10080
+allowBuilds:
+  esbuild: true
+  sharp: false

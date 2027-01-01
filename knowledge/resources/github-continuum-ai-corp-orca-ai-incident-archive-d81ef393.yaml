@@ -6,7 +6,7 @@ alternative_urls: []
 description: Open, sourced database of real-world AI agent security incidents, with 51 records of agents
   used offensively (e.g. AI-orchestrated espionage, LLM-driven ransomware); every record states whether
   real-world harm was confirmed.
-resource_type: security-tool
+resource_type: dataset
 primary_category: ai-threat-intelligence
 secondary_categories:
 - agentic-ai-security
@@ -68,3 +68,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Type corrected from security-tool to dataset: the entry is not a security tool.'

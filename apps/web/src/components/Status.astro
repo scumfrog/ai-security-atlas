@@ -1,0 +1,13 @@
+---
+import { label } from '@/lib/labels';
+
+interface Props {
+  status: string;
+  origin?: string;
+}
+const { status, origin } = Astro.props;
+const settled = status === 'verified' || status === 'reviewed';
+const text = origin === 'official-catalog' ? 'Official' : label(status);
+---
+
+<span class:list={['tag', !settled && 'tag-open']}>{text}</span>
