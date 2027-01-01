@@ -1,5 +1,59 @@
-# ai-atlas
+# AI Security Atlas
 
-Repositorio vacio con el estandar de la organizacion (CI, supply-chain, automerge).
+A structured knowledge base about the security of AI systems. It connects research and documented
+cases with threats, affected components, controls, evaluation tools and framework requirements, and it
+says where every record and every link comes from.
 
-Comandos y estructura en [AGENTS.md](AGENTS.md).
+It starts from [Offensive AI Compilation](https://github.com/jiep/offensive-ai-compilation), imported
+at a pinned revision. This repository is private and nothing is deployed.
+
+## Start
+
+You need [uv](https://docs.astral.sh/uv/) 0.11 or later and [pnpm](https://pnpm.io/) 11. They install the
+pinned Python and Node.js versions. macOS and Linux work.
+
+```bash
+make install    # dependencies and the test browser
+make dev        # http://localhost:4321
+```
+
+| Command | What it does |
+| --- | --- |
+| `make dev` | Development server. Full-text search needs the built site. |
+| `make build`, `make preview` | Build the static site; serve that build. |
+| `make validate` | Check schemas, identifiers, taxonomy and references. |
+| `make import` | Import the pinned upstream snapshot and write the migration report. |
+| `make export` | Write the JSON exports that feed the site. |
+| `make sync` | Report what changed upstream without applying it. |
+| `make test`, `make e2e` | Unit and integration tests; browser and accessibility tests. |
+| `make check` | Everything CI checks, except the dependency audit. |
+
+`make` lists the rest.
+
+## How it works
+
+```text
+third_party/ (pinned upstream snapshot)
+      |  make import
+      v
+knowledge/ (YAML records, edited by people)  --->  schemas/ (JSON Schema)
+      |  make export: validate, then compile the graph
+      v
+apps/web/public/exports/v1/ (versioned JSON)  --->  apps/web (Astro static site)
+```
+
+The site and any other consumer read only the exports. There is no database and no server.
+
+## Read next
+
+- [Architecture](docs/architecture/overview.md) and [export contracts](docs/architecture/exports.md)
+- [Threat model](docs/security/threat-model.md)
+- [Roadmap and known limits](docs/roadmap/roadmap.md)
+- [Migration report](reports/migration-report.md)
+- [Decisions](docs/adr/)
+- [How to contribute](CONTRIBUTING.md)
+
+## Licenses
+
+The knowledge base is CC BY-SA 4.0 because it adapts upstream material. The code has a separate license.
+See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
