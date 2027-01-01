@@ -23,8 +23,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://github.com/OWASP/www-project-mcp-top-10/blob/165fe0f78ef104459237b4a8e0f6e78db9b02391/2025/MCP06-2025%E2%80%93Intent-Flow-Subversion.md
   domains:
   - llm-security
   - agentic-ai-security
@@ -54,8 +56,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://atlas.mitre.org/techniques/AML.T0086
   domains:
   - llm-security
   - ai-runtime-security
@@ -98,8 +102,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
   domains:
   - llm-security
   - ai-runtime-security
@@ -202,8 +208,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://genai.owasp.org/agentic-applications-2026/asi06-memory-context-poisoning/
   domains:
   - data-and-context-security
   - multi-agent-security
@@ -233,8 +241,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
   domains:
   - agentic-ai-security
   - ai-identity-and-authorization
@@ -250,8 +260,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://atlas.mitre.org/techniques/AML.T0110
   domains:
   - ai-protocol-security
   - ai-supply-chain-security
@@ -267,8 +279,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/
   domains:
   - ai-identity-and-authorization
   - ai-protocol-security
@@ -279,13 +293,15 @@
   - ai-protocol-security/protocol-authorization
 - id: insecure-inter-agent-communication
   name: Insecure inter-agent communication
-  summary: Messages between agents lack authentication, integrity or limits on what a peer may ask, so
-    one agent can impersonate or manipulate another.
+  summary: Messages between agents lack authentication, integrity, confidentiality or limits on what a
+    peer may ask, so an attacker or another agent can read, forge or alter them.
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://genai.owasp.org/agentic-applications-2026/asi07-insecure-inter-agent-communication/
   domains:
   - multi-agent-security
   - ai-protocol-security
@@ -301,8 +317,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://genai.owasp.org/agentic-applications-2026/asi08-cascading-failures/
   domains:
   - multi-agent-security
   - agentic-ai-security
@@ -317,8 +335,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://genai.owasp.org/agentic-applications-2026/asi05-unexpected-code-execution-rce/
   domains:
   - ai-runtime-security
   topics:
@@ -332,8 +352,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://atlas.mitre.org/techniques/AML.T0109
   domains:
   - ai-supply-chain-security
   topics:
@@ -362,8 +384,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://github.com/OWASP/www-project-mcp-top-10/blob/165fe0f78ef104459237b4a8e0f6e78db9b02391/2025/MCP09-2025%E2%80%93Shadow-MCP-Servers.md
   domains:
   - ai-protocol-security
   - enterprise-ai-security-architecture
@@ -449,3 +473,23 @@
   - ai-threat-intelligence/emerging-ai-security-risks
   - agentic-ai-security/autonomous-decision-risks
   - ai-assisted-security-research/authorized-security-testing
+- id: server-side-request-forgery
+  name: Server-side request forgery through agents and protocol clients
+  summary: An attacker supplies an address that an agent or a protocol client then fetches, so the request
+    reaches internal services or cloud metadata endpoints from inside the network. MCP clients fetch addresses
+    during OAuth discovery, and A2A agents call the webhook addresses that clients register.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+    - https://a2a-protocol.org/latest/specification/
+  domains:
+  - ai-protocol-security
+  - ai-runtime-security
+  topics:
+  - ai-protocol-security/model-context-protocol
+  - ai-protocol-security/agent-to-agent-protocols
+  - ai-runtime-security/egress-controls

@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: github-funaudiollm-cosyvoice-8bdf67c5
 title: CosyVoice
-url: https://github.com/FunAudioLLM/CosyVoice
+url: https://github.com/QwenAudio/CosyVoice
 alternative_urls: []
 description: Multi-lingual large voice generation model, providing inference, training and deployment
   full-stack ability.
@@ -63,3 +63,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: The repository moved. Address updated to https://github.com/QwenAudio/CosyVoice.'

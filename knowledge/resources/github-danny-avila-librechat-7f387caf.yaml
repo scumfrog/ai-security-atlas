@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: github-danny-avila-librechat-7f387caf
 title: LibreChat
-url: https://github.com/danny-avila/LibreChat
+url: https://github.com/LibreChat-AI/LibreChat
 alternative_urls: []
 description: 'Enhanced ChatGPT Clone: Features OpenAI, Assistants API, Azure, Groq, GPT-4 Vision, Mistral,
   Bing, Anthropic, OpenRouter, Vertex AI, Gemini, AI model switching, message search, langchain, DALL-E-3,
@@ -62,3 +62,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: The repository moved. Address updated to https://github.com/LibreChat-AI/LibreChat.'

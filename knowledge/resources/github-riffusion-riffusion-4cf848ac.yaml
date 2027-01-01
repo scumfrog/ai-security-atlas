@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: github-riffusion-riffusion-4cf848ac
 title: "\U0001F3B8 Riffusion"
-url: https://github.com/riffusion/riffusion
+url: https://github.com/riffusion/riffusion-hobby
 alternative_urls: []
 description: Stable diffusion for real-time music generation.
 resource_type: software
@@ -61,3 +61,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: The repository moved. Address updated to https://github.com/riffusion/riffusion-hobby.'

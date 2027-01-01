@@ -185,6 +185,8 @@
   - kill-switch
   - rate-and-cost-limits
   - circuit-breakers
+  - secrets-isolation
+  - output-validation
   considerations:
   - Avoid giving one session private data, untrusted content and a way to send data out at the same time.
   - Make approvals rare and specific; people stop reading frequent ones.
@@ -256,6 +258,8 @@
   - shadow-ai-integrations
   - sensitive-information-disclosure
   - unexpected-code-execution
+  - unbounded-consumption
+  - server-side-request-forgery
   controls:
   - server-allowlisting
   - tool-definition-pinning
@@ -270,6 +274,7 @@
   - output-validation
   - rate-and-cost-limits
   - artifact-verification
+  - privilege-separation
   considerations:
   - Review a server like any dependency that runs code.
   - Show the full tool description and arguments to the person who approves a call.
@@ -284,6 +289,10 @@
     2025-11-25 or earlier need the same care with session identifiers.
   - Local HTTP servers validate the Origin header and listen only on localhost.
   - Before a one-click installation, show the exact command that will run.
+  - A client that uses several authorization servers checks that each response comes from the server it
+    asked (mix-up attack). PKCE alone does not prevent it.
+  - Accept only `https` authorization addresses, or `http` on loopback during development, and never open
+    one through a shell.
   residual_risks:
   - A server approved today can change its behavior tomorrow without changing its interface.
   - Tool responses remain an injection path even when definitions are pinned.
@@ -339,6 +348,7 @@
   - excessive-agency
   - indirect-prompt-injection
   - unbounded-consumption
+  - server-side-request-forgery
   controls:
   - inter-agent-authentication
   - agent-identity
@@ -351,6 +361,7 @@
   - least-privilege-tools
   - human-approval
   - rate-and-cost-limits
+  - egress-control
   considerations:
   - Start with one agent. Add another only when the separation brings a clear benefit, such as isolating
     untrusted content.

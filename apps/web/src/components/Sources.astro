@@ -1,0 +1,22 @@
+---
+/* Sources that the text of a curated record was compared with. */
+import External from '@/components/External.astro';
+import { sourceLabel } from '@/lib/urls';
+
+interface Props {
+  sources: string[];
+}
+const { sources } = Astro.props;
+---
+
+{sources.length > 0 && (
+  <p class="text-muted mt-2 max-w-prose text-sm" data-pagefind-ignore data-sources>
+    Compared with:{' '}
+    {sources.map((url, index) => (
+      <>
+        {index > 0 && ', '}
+        <External url={url} text={sourceLabel(url)} />
+      </>
+    ))}
+  </p>
+)}

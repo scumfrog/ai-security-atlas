@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: github-jerryjliu-gpt-index-94a3da13
 title: GPT Index
-url: https://github.com/jerryjliu/gpt_index
+url: https://github.com/run-llama/llama_index
 alternative_urls: []
 description: GPT Index is a project consisting of a set of data structures designed to make it easier
   to use large external knowledge bases with LLMs.
@@ -59,3 +59,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: The repository moved. Address updated to https://github.com/run-llama/llama_index.'

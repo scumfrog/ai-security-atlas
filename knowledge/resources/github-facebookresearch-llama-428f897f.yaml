@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: github-facebookresearch-llama-428f897f
 title: Llama
-url: https://github.com/facebookresearch/llama
+url: https://github.com/meta-llama/llama
 alternative_urls: []
 description: Inference code for LLaMA models.
 resource_type: software
@@ -57,3 +57,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: The repository moved. Address updated to https://github.com/meta-llama/llama.'

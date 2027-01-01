@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import Crumbs from '@/components/Crumbs.astro';
 import Draft from '@/components/Draft.astro';
 import Section from '@/components/Section.astro';
+import Sources from '@/components/Sources.astro';
 import Base from '@/layouts/Base.astro';
 import { getAtlas, type Pattern } from '@/lib/atlas';
 import { href } from '@/lib/urls';
@@ -49,6 +50,7 @@ const reading = [...references.values()]
   <h1>{pattern.name}</h1>
   <p class="mt-2 max-w-prose text-base">{pattern.summary}</p>
   <Draft origin={pattern.provenance.origin} status={pattern.review_status} />
+  <Sources sources={pattern.provenance.sources} />
 
   <div class="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-[2fr_1fr]">
     <div class="min-w-0 space-y-10">

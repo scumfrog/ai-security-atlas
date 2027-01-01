@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: github-beurtschipper-depix-158ea060
 title: Depix
-url: https://github.com/beurtschipper/Depix
+url: https://github.com/spipm/Depixelization_poc
 alternative_urls: []
 description: Recovers passwords from pixelized screenshots.
 resource_type: software
@@ -59,9 +59,15 @@ provenance:
   imported:
     title: Depix
     description: Recovers passwords from pixelized screenshots.
-notes: []
+notes:
+- 'The repository is archived: its owner made it read-only. Seen on 2027-01-01.'
 review_history:
 - date: '2027-01-01'
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: The repository moved. Address updated to https://github.com/spipm/Depixelization_poc.
+    Noted that the repository is archived.'

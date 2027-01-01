@@ -86,6 +86,8 @@ test, and the roadmap and ADRs match what the code does.
 - TypeScript stays on 6.0: version 7 breaks typescript-eslint.
 - The cooldown of uv and pnpm can reject a lockfile that contains a security patch younger than 7 days.
 - atlas.mitre.org answers 404 to scripts on deep links that work in a browser; iso.org answers 403.
+- Many publishers refuse scripts. To check a link, ask the registry instead: the GitHub API for repositories
+  (it also reports moves), the arXiv API for identifiers, Crossref for DOIs, and the ATLAS data file for its ids.
 
 ## Maintenance
 

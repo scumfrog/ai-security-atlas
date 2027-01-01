@@ -72,6 +72,7 @@
   - requirement:mitre-atlas/AML.T0066
   - requirement:owasp-agentic-top-10/ASI01
   - requirement:owasp-mcp-top-10/MCP06:2025
+  - requirement:mitre-atlas/AML.T0099
   review_status: pending-review
   provenance:
     origin: ai-generated
@@ -584,7 +585,6 @@
   type: maps-to
   targets:
   - requirement:mitre-atlas/AML.T0110
-  - requirement:mitre-atlas/AML.T0099
   - requirement:owasp-agentic-top-10/ASI02
   - requirement:owasp-agentic-top-10/ASI04
   - requirement:owasp-mcp-top-10/MCP03:2025
@@ -648,7 +648,6 @@
   targets:
   - control:inter-agent-authentication
   - control:agent-identity
-  - control:privilege-separation
   review_status: pending-review
   provenance:
     origin: ai-generated
@@ -1800,3 +1799,39 @@
       from a model repository.'
     sources:
     - https://atlas.mitre.org/studies/AML.CS0078
+- source: threat:server-side-request-forgery
+  type: affects
+  targets:
+  - component:mcp-client
+  - component:agent-runtime
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed by an AI assistant from the sources listed, on 2027-01-01. No person has reviewed
+      it.
+    sources:
+    - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+    - https://a2a-protocol.org/latest/specification/
+- source: threat:server-side-request-forgery
+  type: mitigated-by
+  targets:
+  - control:egress-control
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Proposed by an AI assistant from the sources listed, on 2027-01-01: both ask to block
+      private and metadata addresses. No person has reviewed it.'
+    sources:
+    - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+    - https://a2a-protocol.org/latest/specification/
+- source: threat:server-side-request-forgery
+  type: maps-to
+  targets:
+  - requirement:mitre-atlas/AML.T0122
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      The technique is broader: it gives a server-side request vulnerability as one example. No person
+      has reviewed it.'
+    sources: []

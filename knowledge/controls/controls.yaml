@@ -7,8 +7,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0030
   domains:
   - llm-security
   - enterprise-ai-security-architecture
@@ -44,8 +46,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://modelcontextprotocol.io/specification/2026-07-28/server/tools
   domains:
   - llm-security
   - enterprise-ai-security-architecture
@@ -62,8 +66,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
   domains:
   - agentic-ai-security
   - ai-identity-and-authorization
@@ -77,13 +83,17 @@
 - id: human-approval
   name: Require human approval for consequential actions
   summary: Stop before irreversible or sensitive actions and show a person exactly what will happen, with
-    the real parameters. MCP asks hosts for user consent before any tool call; pre-approve only low-risk
-    tools.
+    the real parameters. MCP asks hosts for explicit user consent before any tool call. Pre-approving
+    a tool is also a decision of the user, and a tool that looks harmless, such as ping, can still leak
+    data.
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://modelcontextprotocol.io/specification/2026-07-28
+    - https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
   domains:
   - agentic-ai-security
   topics:
@@ -98,8 +108,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security
   domains:
   - ai-runtime-security
   topics:
@@ -115,8 +127,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0032
   domains:
   - ai-runtime-security
   topics:
@@ -131,8 +145,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/
   domains:
   - data-and-context-security
   - multi-agent-security
@@ -183,8 +199,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0031
   domains:
   - data-and-context-security
   topics:
@@ -195,13 +213,16 @@
     and expires.
 - id: artifact-verification
   name: Verify signatures and hashes of AI artifacts
-  summary: Load models, datasets and plugins only from approved sources, pinned by digest and with a verified
-    signature.
+  summary: Load models, datasets and plugins only from approved sources, pinned by digest, and verify
+    the signature when there is one. A valid hash or signature shows where an artifact comes from, not
+    that it is safe.
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0014
   domains:
   - ai-supply-chain-security
   - model-security
@@ -233,8 +254,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0023
   domains:
   - ai-supply-chain-security
   - governance-risk-and-compliance
@@ -250,8 +273,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security
   domains:
   - ai-protocol-security
   - ai-supply-chain-security
@@ -268,8 +293,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security
   domains:
   - ai-protocol-security
   - ai-supply-chain-security
@@ -286,8 +313,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
   domains:
   - ai-identity-and-authorization
   - ai-protocol-security
@@ -305,8 +334,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/
   domains:
   - ai-identity-and-authorization
   topics:
@@ -323,8 +354,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0027
   domains:
   - ai-runtime-security
   topics:
@@ -338,8 +371,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://a2a-protocol.org/latest/specification/
   domains:
   - multi-agent-security
   - ai-protocol-security
@@ -356,8 +391,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://modelcontextprotocol.io/specification/2026-07-28/server/tools
   domains:
   - ai-runtime-security
   topics:
@@ -371,8 +408,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0036
   domains:
   - multi-agent-security
   - ai-runtime-security
@@ -388,8 +427,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
   domains:
   - ai-runtime-security
   - agentic-ai-security
@@ -407,8 +448,10 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
+      No person has reviewed it.
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0024
   domains:
   - ai-runtime-security
   - agentic-ai-security

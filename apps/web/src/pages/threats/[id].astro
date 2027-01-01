@@ -4,6 +4,7 @@ import Crumbs from '@/components/Crumbs.astro';
 import Draft from '@/components/Draft.astro';
 import Links from '@/components/Links.astro';
 import Section from '@/components/Section.astro';
+import Sources from '@/components/Sources.astro';
 import Trace from '@/components/Trace.astro';
 import Base from '@/layouts/Base.astro';
 import { getAtlas, type Threat } from '@/lib/atlas';
@@ -33,6 +34,7 @@ const patterns = atlas.from(`threat:${threat.id}`, 'exposed-to', 'pattern');
     ))}
   </p>
   <Draft origin={threat.provenance.origin} status={threat.review_status} />
+  <Sources sources={threat.provenance.sources} />
 
   <div data-pagefind-ignore>
     <h2 class="mt-10 mb-3">From evidence to requirement</h2>

@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: github-facebookresearch-segment-anything-2-91507f2b
 title: Segment Anything 2
-url: https://github.com/facebookresearch/segment-anything-2
+url: https://github.com/facebookresearch/sam2
 alternative_urls: []
 description: The repository provides code for running inference with the Meta Segment Anything Model 2
   (SAM 2), links for downloading the trained model checkpoints, and example notebooks that show how to
@@ -65,3 +65,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: The repository moved. Address updated to https://github.com/facebookresearch/sam2.'

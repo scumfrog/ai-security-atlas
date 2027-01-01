@@ -113,6 +113,16 @@ test('pages ask not to be indexed and carry a policy without inline code', async
   expect(policy).not.toContain('unsafe-inline');
 });
 
+test('a curated record links the sources it was compared with', async ({ page }) => {
+  await page.goto('/threats/tool-poisoning/');
+  await expect(page.locator('[data-sources] a')).toHaveAttribute(
+    'href',
+    'https://atlas.mitre.org/techniques/AML.T0110',
+  );
+  await page.goto('/threats/server-side-request-forgery/');
+  await expect(page.locator('[data-sources] a')).toHaveCount(2);
+});
+
 test('a reader can report an error', async ({ page }) => {
   await page.goto('/threats/');
   await expect(page.getByRole('link', { name: 'Report an error' })).toHaveAttribute(
