@@ -1,0 +1,17 @@
+name: Change type
+
+# Etiqueta el PR por el prefijo de la rama (change:feature, change:fix,
+# change:major, change:hotfix...). ADR 008 de ci-templates. pull_request_target
+# solo para poder etiquetar: no hace checkout del codigo del PR.
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  pull-requests: write
+  issues: write
+
+jobs:
+  change-type:
+    uses: deangellabs/ci-templates/.github/workflows/change-type.yml@v20.12.0

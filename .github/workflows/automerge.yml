@@ -1,0 +1,25 @@
+name: Dependabot auto-merge
+
+# Mergea los PR de Dependabot PATCH y MINOR (y las subidas de ci-templates)
+# cuando el CI acaba en verde, y relanza el CI en main (ADR 001 y 007 de
+# ci-templates). Los majors se quedan a mano. Se dispara con el fin del CI
+# (workflow_run): sin checkout del PR, solo metadatos y `gh`.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  automerge:
+    uses: deangellabs/ci-templates/.github/workflows/dependabot-automerge.yml@v20.12.0
+    # App deangellabs-automerge (ADR 013 de ci-templates): mergea tambien los PR
+    # que tocan workflows.
+    secrets:
+      app-client-id: ${{ secrets.AUTOMERGE_APP_CLIENT_ID }}
+      app-private-key: ${{ secrets.AUTOMERGE_APP_PRIVATE_KEY }}

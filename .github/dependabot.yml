@@ -1,0 +1,17 @@
+# Cooldown de 7 dias (ADR 002 de ci-templates); ci-templates sin cooldown
+# y en su propio grupo (ADR 007). Generado desde deangellabs/plantillas.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+      exclude: ["deangellabs/ci-templates*"]
+    groups:
+      ci-templates:
+        patterns: ["deangellabs/ci-templates*"]
+      actions:
+        patterns: ["*"]
