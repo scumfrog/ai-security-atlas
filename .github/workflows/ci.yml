@@ -11,18 +11,48 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# Third-party actions are pinned by commit. No job has secrets. Only `deploy` can write, and only
-# to GitHub Pages; it runs for `main`, after every other job has passed (ADR 012).
+# Third-party actions are pinned by commit, and every job runs on a machine of GitHub: a pull request from a
+# stranger must never reach ours (ADR 013). No job has secrets. Only `deploy` can write, and only to GitHub
+# Pages; it runs for `main`, after every other job has passed (ADR 012).
 permissions:
   contents: read
 
 jobs:
   supply-chain:
-    uses: deangellabs/ci-templates/.github/workflows/supply-chain.yml@v20.12.0
+    name: Secrets and known malware
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install the scanners, checked against their hashes
+        env:
+          GITLEAKS: "8.30.1"
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+          OSV: "2.7.1"
+          OSV_SHA256: fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8
+        run: |
+          mkdir "$RUNNER_TEMP/bin" && cd "$RUNNER_TEMP/bin"
+          curl -fsSL --retry 3 -o gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS}/gitleaks_${GITLEAKS}_linux_x64.tar.gz"
+          curl -fsSL --retry 3 -o osv-scanner "https://github.com/google/osv-scanner/releases/download/v${OSV}/osv-scanner_linux_amd64"
+          printf '%s  %s\n' "$GITLEAKS_SHA256" gitleaks.tgz "$OSV_SHA256" osv-scanner | sha256sum -c --strict -
+          tar -xzf gitleaks.tgz gitleaks && chmod +x osv-scanner
+          pwd >> "$GITHUB_PATH"
+      - name: Secrets in the whole history
+        run: gitleaks git --redact --no-banner --exit-code 1 .
+      - name: Known malicious packages
+        run: |
+          code=0
+          osv-scanner scan source -r --format json --output-file "$RUNNER_TEMP/osv.json" . || code=$?
+          # 1 means that there are advisories. The audits of the other jobs decide about ordinary ones.
+          test "$code" -le 1
+          python3 -I .github/scripts/known_malware.py "$RUNNER_TEMP/osv.json"
 
   knowledge:
     name: Knowledge and pipelines
-    runs-on: &runner ${{ vars.CI_OFFLOAD == 'on' && 'ubuntu-latest' || fromJSON('["self-hosted","linux","ci","no-secrets"]') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - &checkout
@@ -50,7 +80,7 @@ jobs:
 
   web:
     name: Website
-    runs-on: *runner
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - *checkout
@@ -82,13 +112,13 @@ jobs:
   # Built again because GitHub Pages serves the site under /<repository>/.
   pages:
     name: Build for GitHub Pages
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: [supply-chain, knowledge, web]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      SITE_URL: https://deangellabs.github.io
-      SITE_BASE: /ai-security-atlas
+      SITE_URL: https://${{ github.repository_owner }}.github.io
+      SITE_BASE: /${{ github.event.repository.name }}
     steps:
       - *checkout
       - *uv
@@ -106,7 +136,7 @@ jobs:
 
   deploy:
     name: Publish to GitHub Pages
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: pages
     runs-on: ubuntu-latest
     timeout-minutes: 10

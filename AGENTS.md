@@ -1,7 +1,7 @@
 # ai-security-atlas
 
-Static knowledge platform on AI security. Private repository, created from the
-[deangellabs/plantillas](https://github.com/deangellabs/plantillas) `blank` template.
+Static knowledge platform on AI security. Public repository: issues, pull requests, CI logs
+and the whole history can be read by anyone (ADR 013).
 
 ## Commands
 
@@ -35,7 +35,7 @@ docs/           architecture, security, roadmap; decisions in docs/adr
 
 ## Conventions
 
-- Everything is in English (ADR 002). The organization default is Spanish.
+- Everything is in English (ADR 002).
 - Python: Ruff, strict Pydantic models, no network outside `importers/snapshot.py`.
 - TypeScript: strictest mode, no `any`. Logic goes in `src/lib`, so it can be tested without a page.
 - Web: no inline styles or scripts (the CSP blocks them), no `set:html`, no `innerHTML`. Links to other
@@ -61,11 +61,11 @@ docs/           architecture, security, roadmap; decisions in docs/adr
 - Never build a regular expression or glob from external data (ReDoS).
 - `.gitignore` is anchored with `/`.
 - Dependencies need a lockfile and a 7-day cooldown. Majors need their own PR.
-- Third-party actions are pinned by commit, with the least permissions.
+- Third-party actions are pinned by commit, with the least permissions. CI runs only on machines of GitHub.
 
 ## Prohibited without the owner's explicit approval
 
-- Making the repository public, or publishing the site anywhere other than GitHub Pages (ADR 012).
+- Changing the visibility or the owner of the repository, or publishing the site anywhere other than GitHub Pages (ADR 012).
 - Removing the draft notice or `noindex` from the site.
 - Pushing to `upstream` (its push URL is disabled) or merging its layout and workflows.
 - Changing the license of imported material.
@@ -79,7 +79,7 @@ test, and the roadmap and ADRs match what the code does.
 ## Known traps
 
 - With an `upstream` remote, `gh` targets the public upstream repository by default. In every clone, run
-  `gh repo set-default deangellabs/ai-security-atlas` first, and pass `-R deangellabs/ai-security-atlas` when creating anything.
+  `gh repo set-default scumfrog/ai-security-atlas` first, and pass `-R scumfrog/ai-security-atlas` when creating anything.
 - Astro 7 sends `dev` and `preview` to the background when an AI agent starts them. Playwright uses
   `--ignore-lock` to keep the server in the foreground. Stop a stray one with `astro preview stop`.
 - Node.js is pinned in `devEngines` and pnpm downloads it. `npm` refuses to run inside `apps/web`.

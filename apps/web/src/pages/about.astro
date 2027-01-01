@@ -4,7 +4,7 @@ import Status from '@/components/Status.astro';
 import Base from '@/layouts/Base.astro';
 import { getAtlas, getStats } from '@/lib/atlas';
 import { label } from '@/lib/labels';
-import { href } from '@/lib/urls';
+import { href, REPORT_URL, REPOSITORY_URL } from '@/lib/urls';
 
 const { resources } = await getAtlas();
 const stats = await getStats();
@@ -51,6 +51,15 @@ const sources = [
     <p>
       An old paper is not obsolete because of its age, so records keep their place until someone
       marks them as superseded. When a publication date is unknown, it stays unknown.
+    </p>
+    <h2 id="corrections" class="pt-4">
+      Corrections and removals
+    </h2>
+    <p>
+      If something is wrong, or should not be here,{' '}
+      <External url={REPORT_URL} text="open an issue on GitHub" />. Issues are public. The{' '}
+      <External url={REPOSITORY_URL} text="source of every record" /> is there too, with its
+      history.
     </p>
     <h2 id="licenses" class="pt-4">
       Licenses

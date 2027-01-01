@@ -1,5 +1,7 @@
 # 001. Proyecto creado desde una plantilla de Atlas
 
+El ADR 013 sustituye la CI, el automerge y las reglas de la organización.
+
 ## Contexto
 
 El proyecto se creó desde Atlas con la plantilla `blank` de

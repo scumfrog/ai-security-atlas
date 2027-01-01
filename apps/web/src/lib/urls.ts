@@ -28,3 +28,6 @@ export const split = (ref: string): [string, string] => {
   const at = ref.indexOf(':');
   return [ref.slice(0, at), ref.slice(at + 1)];
 };
+
+export const REPOSITORY_URL = 'https://github.com/scumfrog/ai-security-atlas';
+export const REPORT_URL = `${REPOSITORY_URL}/issues/new/choose`;

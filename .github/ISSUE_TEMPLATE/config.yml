@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem in this project
+    url: https://github.com/scumfrog/ai-security-atlas/security/advisories/new
+    about: Report it in private. Do not open an issue.

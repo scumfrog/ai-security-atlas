@@ -1,5 +1,7 @@
 # 012. Publish the site on GitHub Pages
 
+ADR 013 changed the address and made the repository public. The rest still applies.
+
 ## Context
 
 The owner asked on 2027-01-01 to make the site public after a review of its content, licenses, links, data and

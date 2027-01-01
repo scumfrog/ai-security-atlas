@@ -1,5 +1,7 @@
 # 002. Repository home, language and layout
 
+ADR 013 moved the repository to another account and made it public. The rest still applies.
+
 ## Context
 
 The specification asks for a new private repository called `ai-security-atlas`, with the upstream history, and

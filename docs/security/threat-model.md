@@ -37,10 +37,10 @@ was reviewed again that day for the first publication, and needs another review 
 | 6 | An invented mapping looks official | 2, 7 | Identifiers must exist in a versioned catalog. Machine origins cannot be marked as reviewed. The site labels them |
 | 7 | Instructions hidden in imported text control an assistant | 1, 7 | No model runs in the pipelines. AGENTS.md says imported text is data. The gate accepts only known identifiers in a strict schema |
 | 8 | A linked page attacks the reader | 4 | Links show their host and use `noopener noreferrer`. The site loads nothing from other hosts |
-| 9 | A pull request steals credentials | 5 | Our jobs have read-only permission, no secrets, and do not keep the token. The jobs that publish do not run for pull requests |
+| 9 | A pull request steals credentials | 5 | Our jobs have read-only permission, no secrets, and do not keep the token. The jobs that publish do not run for pull requests. A person must approve each workflow run of an outside contributor, and no run reaches our machines |
 | 10 | A compromised action or package | 5, 6 | Actions pinned by commit, lockfiles with hashes, 7-day cooldown, install scripts off except esbuild, known-malware and vulnerability checks |
 | 11 | A secret enters the repository | 5 | gitleaks in pre-commit and CI |
-| 12 | The repository becomes public by accident | all | Private repository, push to upstream disabled. Only the contents of `dist` are published |
+| 12 | Something private is published in a commit, an issue or a CI log | all | The repository is public, so everything in it counts as published. gitleaks reads the whole history, and GitHub blocks pushes with known secrets |
 | 13 | A search query injects markup | 3 | Queries and results are written as text. A browser test covers it |
 | 14 | Somebody publishes a modified site | 5, 6 | Only `main` publishes, after every check. The job with write access runs no code from the repository, and the `github-pages` environment accepts only `main` |
 | 15 | A linked address changes owner | 4 | Links were reviewed by hand on 2027-01-01. Dead ones are shown without a link and harmful ones are rejected |
@@ -75,6 +75,7 @@ fetches other addresses, link checks included, must have all of these first:
   steal. Accepted in ADR 012.
 - **The JSON files can be indexed.** They cannot carry `noindex`, and `robots.txt` has no effect under a subpath.
 - **Pagefind needs `wasm-unsafe-eval`.** It allows WebAssembly but not `eval`.
-- **Organization workflows** (automerge, change type) have more permissions than ours. Their repository
-  controls them.
+- **One person maintains the repository.** That person can merge their own changes, so the checks are the only
+  second look.
+- **Anyone can open issues and pull requests.** Their text is untrusted data, also for an assistant that reads it.
 - **Exports are not signed.** The hashes in `index.json` detect accidents, not an attacker who can change both.
