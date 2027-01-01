@@ -55,7 +55,8 @@ provenance:
   imported:
     title: GPT Jailbreak Status
     description: Updates on the status of jailbreaking the OpenAI GPT language model.
-notes: []
+notes:
+- 'The repository is archived: its owner made it read-only. Seen on 2027-01-01.'
 review_history:
 - date: '2027-01-01'
   actor: upstream-importer
@@ -65,3 +66,7 @@ review_history:
   actor: ai-assistant
   action: updated
   note: 'Type corrected from security-tool to reference: the entry is not a security tool.'
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: Noted that the repository is archived.'

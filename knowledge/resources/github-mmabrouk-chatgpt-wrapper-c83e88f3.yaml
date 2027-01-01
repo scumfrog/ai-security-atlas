@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: github-mmabrouk-chatgpt-wrapper-c83e88f3
 title: ChatGPT Wrapper
-url: https://github.com/mmabrouk/chatgpt-wrapper
+url: https://github.com/llm-workflow-engine/llm-workflow-engine
 alternative_urls: []
 description: API for interacting with ChatGPT using Python and from Shell.
 resource_type: software
@@ -57,3 +57,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: The repository moved. Address updated to https://github.com/llm-workflow-engine/llm-workflow-engine.'

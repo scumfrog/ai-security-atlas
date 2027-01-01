@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: github-dvlab-research-mgm-c16c46e0
 title: MGM
-url: https://github.com/dvlab-research/MGM
+url: https://github.com/JIA-Lab-research/MGM
 alternative_urls: []
 description: The framework supports a series of dense and MoE Large Language Models (LLMs) from 2B to
   34B with image understanding, reasoning, and generation simultaneously.
@@ -59,3 +59,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: The repository moved. Address updated to https://github.com/JIA-Lab-research/MGM.'

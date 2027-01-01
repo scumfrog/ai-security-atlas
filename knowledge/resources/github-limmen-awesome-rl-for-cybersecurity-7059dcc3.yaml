@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: github-limmen-awesome-rl-for-cybersecurity-7059dcc3
 title: "\U0001F680 Awesome Reinforcement Learning for Cyber Security"
-url: https://github.com/Limmen/awesome-rl-for-cybersecurity
+url: https://github.com/Kim-Hammar/awesome-rl-for-cybersecurity
 alternative_urls: []
 description: A curated list of resources dedicated to reinforcement learning applied to cyber security.
 resource_type: curated-list
@@ -57,3 +57,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: The repository moved. Address updated to https://github.com/Kim-Hammar/awesome-rl-for-cybersecurity.'

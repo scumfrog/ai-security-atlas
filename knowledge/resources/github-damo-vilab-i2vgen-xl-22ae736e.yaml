@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: github-damo-vilab-i2vgen-xl-22ae736e
 title: VGen
-url: https://github.com/damo-vilab/i2vgen-xl
+url: https://github.com/ali-vilab/VGen
 alternative_urls: []
 description: A holistic video generation ecosystem for video generation building on diffusion models.
 resource_type: software
@@ -61,3 +61,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: The repository moved. Address updated to https://github.com/ali-vilab/VGen.'

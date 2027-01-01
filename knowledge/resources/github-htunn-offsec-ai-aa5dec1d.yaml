@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: github-htunn-offsec-ai-aa5dec1d
 title: offsec-ai
-url: https://github.com/Htunn/offsec-ai
+url: https://github.com/Htunn/offensive-ai
 alternative_urls: []
 description: Python library and CLI that combines classic network reconnaissance with modern AI/LLM security
   testing.
@@ -63,3 +63,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: The repository moved. Address updated to https://github.com/Htunn/offensive-ai.'

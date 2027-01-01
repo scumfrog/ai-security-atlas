@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: github-adamian98-pulse-330b2204
 title: Pulse
-url: https://github.com/adamian98/pulse
+url: https://github.com/alex-damian/pulse
 alternative_urls: []
 description: Self-Supervised Photo Upsampling via Latent Space Exploration of Generative Models.
 resource_type: software
@@ -61,3 +61,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: The repository moved. Address updated to https://github.com/alex-damian/pulse.'

@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: github-sanster-lama-cleaner-66c83e51
 title: Lama Cleaner
-url: https://github.com/Sanster/lama-cleaner
+url: https://github.com/Sanster/IOPaint
 alternative_urls: []
 description: Image inpainting tool powered by SOTA AI Model. Remove any unwanted object, defect, or people
   from your pictures or erase and replace(powered by stable diffusion) anything on your pictures.
@@ -57,9 +57,15 @@ provenance:
     title: Lama Cleaner
     description: Image inpainting tool powered by SOTA AI Model. Remove any unwanted object, defect, or
       people from your pictures or erase and replace(powered by stable diffusion) anything on your pictures.
-notes: []
+notes:
+- 'The repository is archived: its owner made it read-only. Seen on 2027-01-01.'
 review_history:
 - date: '2027-01-01'
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: The repository moved. Address updated to https://github.com/Sanster/IOPaint. Noted
+    that the repository is archived.'

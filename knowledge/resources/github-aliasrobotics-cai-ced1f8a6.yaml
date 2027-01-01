@@ -54,9 +54,14 @@ provenance:
   imported:
     title: CAI
     description: An Open, Bug Bounty-Ready Cybersecurity AI
-notes: []
+notes:
+- 'The repository is archived: its owner made it read-only. Seen on 2027-01-01.'
 review_history:
 - date: '2027-01-01'
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: Noted that the repository is archived.'

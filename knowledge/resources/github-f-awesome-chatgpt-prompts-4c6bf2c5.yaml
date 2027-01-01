@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: github-f-awesome-chatgpt-prompts-4c6bf2c5
 title: "\U0001F9E0 Awesome ChatGPT Prompts"
-url: https://github.com/f/awesome-chatgpt-prompts
+url: https://github.com/f/prompts.chat
 alternative_urls: []
 description: This repo includes ChatGPT prompt curation to use ChatGPT better.
 resource_type: curated-list
@@ -57,3 +57,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: The repository moved. Address updated to https://github.com/f/prompts.chat.'

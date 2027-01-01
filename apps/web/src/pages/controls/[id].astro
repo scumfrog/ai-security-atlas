@@ -4,6 +4,7 @@ import Crumbs from '@/components/Crumbs.astro';
 import Draft from '@/components/Draft.astro';
 import Links from '@/components/Links.astro';
 import Section from '@/components/Section.astro';
+import Sources from '@/components/Sources.astro';
 import Base from '@/layouts/Base.astro';
 import { type Control, getAtlas } from '@/lib/atlas';
 import { label } from '@/lib/labels';
@@ -70,6 +71,7 @@ const sections = [
     ))}
   </p>
   <Draft origin={control.provenance.origin} status={control.review_status} />
+  <Sources sources={control.provenance.sources} />
   <div class="border-control mt-6 max-w-prose border-l-3 pl-4">
     <h2>How to check it</h2>
     <p>{control.verification}</p>

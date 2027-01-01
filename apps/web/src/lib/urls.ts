@@ -29,5 +29,13 @@ export const split = (ref: string): [string, string] => {
   return [ref.slice(0, at), ref.slice(at + 1)];
 };
 
+/** Short name of a source address: its site and the last part of its path. */
+export const sourceLabel = (url: string): string => {
+  const { hostname, pathname } = new URL(url);
+  const last = pathname.split('/').findLast((part) => part !== '');
+  const site = hostname.replace(/^www\./, '');
+  return last ? `${site}: ${decodeURIComponent(last)}` : site;
+};
+
 export const REPOSITORY_URL = 'https://github.com/scumfrog/ai-security-atlas';
 export const REPORT_URL = `${REPOSITORY_URL}/issues/new/choose`;

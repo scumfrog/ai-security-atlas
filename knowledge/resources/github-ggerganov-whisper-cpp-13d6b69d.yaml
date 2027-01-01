@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: github-ggerganov-whisper-cpp-13d6b69d
 title: whisper.cpp
-url: https://github.com/ggerganov/whisper.cpp
+url: https://github.com/ggml-org/whisper.cpp
 alternative_urls: []
 description: Port of OpenAI's Whisper model in C/C++.
 resource_type: software
@@ -61,3 +61,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: The repository moved. Address updated to https://github.com/ggml-org/whisper.cpp.'
