@@ -28,8 +28,6 @@ The value now depends on reviewed links, not on more code. In this order:
 
 ## Decisions for the owner
 
-- License of the code (ADR 010). Apache-2.0 is the recommendation if the project becomes open source.
-- Repository name: it is `ai-atlas`; the specification said `ai-security-atlas` (ADR 002).
 - Whether and where to deploy.
 
 ## Known limits
@@ -49,4 +47,4 @@ The value now depends on reviewed links, not on more code. In this order:
 - The owner approves it in writing.
 - The host sends the headers that the threat model lists.
 - Set `SITE_URL` and `SITE_BASE`, and decide about `noindex` and `robots.txt`.
-- Review the attribution and the license of the code.
+- Review the attribution.

@@ -3,12 +3,12 @@
 ## Context
 
 The specification asks for a new private repository called `ai-security-atlas`, with the upstream history, and
-proposes a folder layout. The owner had already created the private and empty `deangellabs/ai-atlas` from the
+proposes a folder layout. The owner had already created a private and empty repository, `ai-atlas`, from the
 organization template. Its `main` branch requires linear history, signed commits and the organization checks.
 
 ## Decision
 
-- Work in `deangellabs/ai-atlas`. The product is called AI Security Atlas.
+- Work in that repository. The owner renamed it to `deangellabs/ai-security-atlas` on 2027-01-01.
 - Keep the upstream history in the branch `upstream-mirror`, at the pinned revision, and never merge it.
   `upstream` is a remote that can only fetch.
 - Keep an unmodified copy of the upstream document in `third_party/`, so a clone can rebuild everything offline.
@@ -18,13 +18,13 @@ organization template. Its `main` branch requires linear history, signed commits
 
 ## Alternatives
 
-- **A second repository called `ai-security-atlas`.** It matches the text but leaves two repositories for one
-  project. Renaming this one later takes one command, and GitHub redirects the old address.
+- **A second repository.** It leaves two repositories for one project.
 - **Merge the upstream history into `main`.** It breaks the linear history and signature rules, and mixes
   website commits with ours.
 
 ## Consequences
 
+- GitHub redirects the old address while nobody creates another repository called `ai-atlas`.
 - The inherited workflows exist only in the mirror branch. The one that deploys runs on `main`, so it never runs
   here.
 - `git log upstream-mirror` gives the attribution of each line.

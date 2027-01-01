@@ -1,5 +1,6 @@
 [project]
 name = "ai-security-atlas"
+license = "Apache-2.0"
 version = "0.1.0"
 description = "Knowledge pipelines for AI Security Atlas"
 requires-python = ">=3.13"

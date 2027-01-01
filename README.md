@@ -55,5 +55,6 @@ The site and any other consumer read only the exports. There is no database and 
 
 ## Licenses
 
-The knowledge base is CC BY-SA 4.0 because it adapts upstream material. The code has a separate license.
-See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The code is under [Apache-2.0](LICENSE). The knowledge base is under [CC BY-SA 4.0](knowledge/LICENSE) because it
+adapts upstream material. [NOTICE](NOTICE) says what each one covers, and
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) has the attribution.

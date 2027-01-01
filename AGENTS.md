@@ -1,4 +1,4 @@
-# ai-atlas: AI Security Atlas
+# ai-security-atlas
 
 Static knowledge platform on AI security. Private repository, created from the
 [deangellabs/plantillas](https://github.com/deangellabs/plantillas) `blank` template.
@@ -77,7 +77,7 @@ test, and the roadmap and ADRs match what the code does.
 ## Known traps
 
 - With an `upstream` remote, `gh` targets the public upstream repository by default. In every clone, run
-  `gh repo set-default deangellabs/ai-atlas` first, and pass `-R deangellabs/ai-atlas` when creating anything.
+  `gh repo set-default deangellabs/ai-security-atlas` first, and pass `-R deangellabs/ai-security-atlas` when creating anything.
 - Astro 7 sends `dev` and `preview` to the background when an AI agent starts them. Playwright uses
   `--ignore-lock` to keep the server in the foreground. Stop a stray one with `astro preview stop`.
 - Node.js is pinned in `devEngines` and pnpm downloads it. `npm` refuses to run inside `apps/web`.
