@@ -1,0 +1,56 @@
+---
+import Base from '@/layouts/Base.astro';
+import { getAtlas } from '@/lib/atlas';
+import { href } from '@/lib/urls';
+
+const { frameworks, edges } = await getAtlas();
+const mapped = (id: string) =>
+  new Set(
+    edges
+      .filter((e) => ['maps-to', 'implements'].includes(e.type))
+      .map((e) => e.target)
+      .filter((target) => target.startsWith(`requirement:${id}/`)),
+  ).size;
+const sorted = [...frameworks].sort((a, b) => b.requirements.length - a.requirements.length);
+---
+
+<Base title="Frameworks" description="Versioned framework catalogs and how they map to threats.">
+  <h1>Frameworks</h1>
+  <p class="mt-2 max-w-prose">
+    Identifiers come from the official publications and carry a version. The links between them and
+    our threats and controls are proposals until someone reviews them.
+  </p>
+  <div class="mt-6 overflow-x-auto" tabindex="0" role="region" aria-label="Table">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Framework</th>
+          <th scope="col">Version</th>
+          <th scope="col" class="text-right">
+            Entries
+          </th>
+          <th scope="col" class="pr-0! text-right">
+            Mapped
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {sorted.map((f) => (
+          <tr>
+            <td>
+              <a class="link font-medium" href={href(`/frameworks/${f.id}/`)}>
+                {f.name}
+              </a>
+              <p class="text-muted max-w-prose text-sm">{f.summary}</p>
+            </td>
+            <td>{f.version}</td>
+            <td class="text-right tabular-nums">{f.requirements.length || 'None'}</td>
+            <td class="pr-0! text-right tabular-nums">
+              {f.requirements.length ? mapped(f.id) : ''}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Base>

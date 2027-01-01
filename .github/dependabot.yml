@@ -15,3 +15,30 @@ updates:
         patterns: ["deangellabs/ci-templates*"]
       actions:
         patterns: ["*"]
+  - package-ecosystem: npm
+    directory: "/apps/web"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    ignore:
+      # TypeScript 7 has no JavaScript API, which typescript-eslint and astro check need.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # Follows the pinned Node.js version.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+    groups:
+      web:
+        update-types: [minor, patch]
+  - package-ecosystem: uv
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    groups:
+      pipelines:
+        update-types: [minor, patch]

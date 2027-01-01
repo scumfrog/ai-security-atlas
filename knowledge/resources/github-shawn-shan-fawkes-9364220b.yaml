@@ -1,0 +1,69 @@
+schema_version: '1.0'
+id: github-shawn-shan-fawkes-9364220b
+title: Fawkes
+url: https://github.com/Shawn-Shan/fawkes
+alternative_urls: []
+description: Privacy preserving tool against facial recognition systems.
+resource_type: software
+primary_category: ai-enabled-abuse-and-societal-threats
+secondary_categories:
+- model-security
+topics:
+- model-security/privacy-preserving-machine-learning
+- ai-enabled-abuse-and-societal-threats/defensive-countermeasures
+- ai-enabled-abuse-and-societal-threats/synthetic-media
+tags:
+- generative-ai
+- image
+- privacy
+authors: []
+organization: null
+source: github
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - h-image
+  - k-facial-privacy
+  - k-privacy-preserving
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-02-12'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Generative AI
+      - Image
+      - Applications
+      anchor_text: Fawkes
+      original_url: https://github.com/Shawn-Shan/fawkes
+      role: primary
+  imported:
+    title: Fawkes
+    description: Privacy preserving tool against facial recognition systems.
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

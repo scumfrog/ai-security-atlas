@@ -1,0 +1,229 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Crumbs from '@/components/Crumbs.astro';
+import External from '@/components/External.astro';
+import Links from '@/components/Links.astro';
+import Section from '@/components/Section.astro';
+import Status from '@/components/Status.astro';
+import Base from '@/layouts/Base.astro';
+import { getAtlas, type Resource } from '@/lib/atlas';
+import { formatDate, label } from '@/lib/labels';
+import { href } from '@/lib/urls';
+
+export const getStaticPaths = (async () => {
+  const { resources } = await getAtlas();
+  return resources.map((resource) => ({ params: { id: resource.id }, props: { resource } }));
+}) satisfies GetStaticPaths;
+
+const { resource: r } = Astro.props as { resource: Resource };
+const atlas = await getAtlas();
+const ref = `resource:${r.id}`;
+const threats = [...atlas.to(ref, 'describes', 'threat'), ...atlas.to(ref, 'evaluates', 'threat')];
+const controls = [
+  ...atlas.to(ref, 'describes', 'control'),
+  ...atlas.to(ref, 'evaluates', 'control'),
+];
+const similar = r.similar_resources.flatMap((id) => atlas.resource.get(id) ?? []);
+const categories = [r.primary_category, ...r.secondary_categories].filter((c) => c !== null);
+const upstream = r.provenance.upstream;
+const edited = r.provenance.imported && r.provenance.imported.title !== r.title;
+const unknown = 'Unknown';
+const facts: [string, string][] = [
+  ['Type', label(r.resource_type)],
+  ['Published', r.publication_date ? formatDate(r.publication_date) : unknown],
+  ...(r.publication_date_basis
+    ? ([['Date taken from', label(r.publication_date_basis)]] as [string, string][])
+    : []),
+  ['Authors', r.authors.join(', ') || 'Not recorded'],
+  ['Source', `${r.source_name} (${label(r.source_classification).toLowerCase()})`],
+  ['Resource license', r.license.resource ?? unknown],
+  ['Lifecycle', label(r.lifecycle_status)],
+  ['Technical maturity', label(r.technical_maturity)],
+  ['Audience', r.audience.map(label).join(', ') || 'Not recorded'],
+];
+const assessment: [string, string][] = [
+  ['Evidence', label(r.evidence)],
+  ['Confidence', label(r.confidence)],
+  ['Last verified', r.last_verified ? formatDate(r.last_verified) : 'Never'],
+  ['Added', formatDate(r.date_added)],
+];
+---
+
+<Base title={r.title} description={r.description ?? undefined} kind="Resource">
+  <Crumbs trail={[['/resources/', 'Resources']]} />
+  <h1 class="max-w-[46ch] wrap-anywhere">{r.title}</h1>
+  <p class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2" data-pagefind-ignore>
+    {r.lifecycle_status === 'unavailable' ? (
+      <strong data-unavailable>The original is no longer at its address</strong>
+    ) : (
+      <External
+        url={r.url}
+        text={`Open on ${new URL(r.url).hostname}`}
+        class="button text-accent"
+      />
+    )}
+    <Status status={r.review_status} />
+  </p>
+
+  <div class="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-[2fr_1fr]">
+    <div class="min-w-0 space-y-10">
+      <Section title="Summary" id="summary">
+        {r.description ? (
+          <>
+            <p class="max-w-prose text-base">{r.description}</p>
+            <p class="text-muted mt-2 text-sm" data-pagefind-ignore>
+              Description from the original list. Nobody has checked it or written an analysis yet.
+            </p>
+          </>
+        ) : (
+          <p class="text-muted" data-pagefind-ignore>
+            The original list gives no description, and nobody has written one yet.
+          </p>
+        )}
+        {r.notes.map((note) => (
+          <p class="border-incident mt-3 max-w-prose border-l-3 pl-3">{note}</p>
+        ))}
+      </Section>
+
+      <Section title="Classification" id="classification">
+        {categories.length === 0 && (
+          <p class="text-muted">Unclassified: no rule matched and an editor has to decide.</p>
+        )}
+        <ul class="space-y-2">
+          {categories.map((id, index) => (
+            <li>
+              <a class="link font-medium" href={href(`/domains/${id}/`)}>
+                {atlas.domain.get(id)?.name}
+              </a>
+              {index === 0 && categories.length > 1 && (
+                <span class="text-muted" data-pagefind-ignore>
+                  {' '}
+                  (primary)
+                </span>
+              )}
+              <p class="text-muted text-sm">
+                {r.topics
+                  .filter((t) => t.startsWith(`${id}/`))
+                  .map(atlas.topicName)
+                  .join(', ')}
+              </p>
+            </li>
+          ))}
+        </ul>
+        {r.tags.length > 0 && (
+          <p class="mt-3 flex flex-wrap gap-x-3 gap-y-1">
+            <span class="text-muted">Tags:</span>
+            {r.tags.map((tag) => (
+              <a class="link" href={href(`/resources/?tag=${tag}`)}>
+                {tag}
+              </a>
+            ))}
+          </p>
+        )}
+      </Section>
+
+      <div class="grid gap-x-10 gap-y-10 sm:grid-cols-2" data-pagefind-ignore>
+        <Section title="Related threats" id="threats" hue="threat">
+          <Links links={threats} empty="No threat linked yet." />
+        </Section>
+        <Section title="Related controls" id="controls" hue="control">
+          <Links links={controls} empty="No control linked yet." />
+        </Section>
+      </div>
+
+      {similar.length > 0 && (
+        <div data-pagefind-ignore>
+          <Section title="Resources on the same topics" id="similar">
+            <ul class="divide-line divide-y">
+              {similar.map((other) => (
+                <li class="py-1.5">
+                  <a class="link wrap-anywhere" href={href(`/resources/${other.id}/`)}>
+                    {other.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        </div>
+      )}
+
+      <div data-pagefind-ignore>
+        <Section title="Provenance" id="provenance">
+          <p class="max-w-prose">{r.provenance.statement}</p>
+          {edited && (
+            <p class="mt-2 max-w-prose">
+              The title was edited here. Imported title: “{r.provenance.imported?.title}”.
+            </p>
+          )}
+          {upstream && (
+            <>
+              <h3 class="mt-4">Position in the original list</h3>
+              <ul class="mt-1 space-y-1">
+                {upstream.placements.map((p) => (
+                  <li class="text-muted wrap-anywhere">
+                    {p.heading_path.join(' / ')}
+                    {p.anchor_text !== r.title && `: “${p.anchor_text}”`}
+                  </li>
+                ))}
+              </ul>
+              <p class="text-muted mt-3 text-sm wrap-anywhere">
+                Imported at revision{' '}
+                <span class="font-mono">{upstream.first_imported_revision.slice(0, 12)}</span>
+                {upstream.first_listed && `, first listed ${formatDate(upstream.first_listed)}`}
+                {!upstream.present && ', no longer in the original list'}.
+              </p>
+            </>
+          )}
+        </Section>
+      </div>
+    </div>
+
+    <aside class="min-w-0 space-y-10" data-pagefind-ignore>
+      {(
+        [
+          ['Assessment', 'assessment', assessment],
+          ['Publication', 'publication', facts],
+        ] as const
+      ).map(([title, id, rows]) => (
+        <Section title={title} id={id}>
+          <dl class="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1">
+            {rows.map(([name, value]) => (
+              <>
+                <dt class="text-muted">{name}</dt>
+                <dd>{value}</dd>
+              </>
+            ))}
+          </dl>
+        </Section>
+      ))}
+      <Section title="Frameworks" id="frameworks" hue="framework">
+        {r.frameworks.length === 0 && <p class="text-muted">No framework reference yet.</p>}
+        <ul class="space-y-1">
+          {r.frameworks.map((id) => (
+            <li>
+              <a class="link" href={href(`/frameworks/${id}/`)}>
+                {atlas.framework.get(id)?.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        {r.frameworks.length > 0 && (
+          <p class="text-muted mt-2 text-sm">
+            Reached through the threats of this resource or its own subject.
+          </p>
+        )}
+      </Section>
+      <Section title="Review history" id="history">
+        <ol class="space-y-2">
+          {r.review_history.map((event) => (
+            <li>
+              <span class="tabular-nums">{formatDate(event.date)}</span>: {event.action} by{' '}
+              {event.actor}
+              {event.note && <p class="text-muted text-sm wrap-anywhere">{event.note}</p>}
+            </li>
+          ))}
+        </ol>
+      </Section>
+    </aside>
+  </div>
+</Base>

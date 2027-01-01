@@ -1,0 +1,40 @@
+---
+import Base from '@/layouts/Base.astro';
+import { getAtlas } from '@/lib/atlas';
+import { href } from '@/lib/urls';
+
+const { controls } = await getAtlas();
+const GROUPS = [
+  ['prevent', 'Prevent'],
+  ['detect', 'Detect'],
+  ['respond', 'Respond'],
+  ['govern', 'Govern'],
+] as const;
+---
+
+<Base title="Controls" description="Security controls for AI systems and how to check each one.">
+  <h1>Controls</h1>
+  <p class="mt-2 max-w-prose">
+    Each control says what it does and how to check that it works. These texts are drafts written by
+    an AI assistant, and no person has reviewed them yet.
+  </p>
+  <div class="mt-8 space-y-10">
+    {GROUPS.map(([id, name]) => (
+      <section aria-labelledby={id} class="grid gap-x-10 gap-y-2 md:grid-cols-[8rem_1fr]">
+        <h2 id={id}>{name}</h2>
+        <ul class="divide-line border-line divide-y border-t">
+          {controls
+            .filter((c) => c.function === id)
+            .map((c) => (
+              <li class="py-3">
+                <a class="link font-medium" href={href(`/controls/${c.id}/`)}>
+                  {c.name}
+                </a>
+                <p class="max-w-prose">{c.summary}</p>
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

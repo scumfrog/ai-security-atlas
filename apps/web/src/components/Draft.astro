@@ -1,0 +1,16 @@
+---
+interface Props {
+  origin: string;
+  status: string;
+}
+const { origin, status } = Astro.props;
+---
+
+{origin === 'ai-generated' && status !== 'rejected' && (
+  <p
+    data-pagefind-ignore
+    class="border-strong-line text-muted mt-4 max-w-prose border border-dashed px-3 py-2 text-sm"
+  >
+    Written by an AI assistant and not yet reviewed by a person. Check it before you rely on it.
+  </p>
+)}

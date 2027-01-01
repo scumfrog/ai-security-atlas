@@ -1,0 +1,15 @@
+AI Security Atlas
+Copyright 2027 the AI Security Atlas authors
+
+The source code is licensed under the Apache License 2.0 (LICENSE). That covers everything in this
+repository except the parts below, which keep their own terms:
+
+- Knowledge base: knowledge/, reports/, the JSON exports generated from them and the pages of the
+  website that show them. Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0),
+  full text in knowledge/LICENSE. It adapts "Offensive AI Compilation" by José Ignacio Escribano,
+  Miguel Hernández and contributors. Catalog data from MITRE, OWASP and NIST keeps its own terms.
+
+- Upstream snapshot: third_party/offensive-ai-compilation/. Unmodified copy under CC BY-SA 4.0,
+  full text in that directory.
+
+THIRD_PARTY_NOTICES.md has the details and the attribution.

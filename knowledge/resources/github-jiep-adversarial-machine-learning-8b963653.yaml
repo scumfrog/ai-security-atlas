@@ -1,0 +1,65 @@
+schema_version: '1.0'
+id: github-jiep-adversarial-machine-learning-8b963653
+title: "Workshop to learn Adversarial Machine Learning with ART \U0001F1EA\U0001F1F8"
+url: https://github.com/jiep/adversarial-machine-learning
+alternative_urls: []
+description: null
+resource_type: course
+primary_category: model-security
+secondary_categories:
+- ai-red-teaming-and-evaluation
+topics:
+- model-security/adversarial-machine-learning
+- model-security/adversarial-robustness
+- ai-red-teaming-and-evaluation/model-robustness-assessments
+tags: []
+authors: []
+organization: null
+source: github
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - h-aml-tools
+  - k-adversarial-ml
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-02-12'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Tools
+      - ART
+      anchor_text: "Workshop to learn Adversarial Machine Learning with ART \U0001F1EA\U0001F1F8"
+      original_url: https://github.com/jiep/adversarial-machine-learning
+      role: primary
+  imported:
+    title: "Workshop to learn Adversarial Machine Learning with ART \U0001F1EA\U0001F1F8"
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

@@ -1,0 +1,64 @@
+schema_version: '1.0'
+id: web-markrussinovich-github-io-a3faa399
+title: Defensive deception against safety-removal attacks on open-weight models
+url: https://markrussinovich.github.io/fools-gold/
+alternative_urls: []
+description: null
+resource_type: article
+primary_category: model-security
+secondary_categories:
+- llm-security
+topics:
+- model-security/model-integrity
+- llm-security/model-behavioral-integrity
+tags: []
+authors: []
+organization: null
+source: markrussinovich-github-io
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-open-weight
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2026-09-04'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Evasion
+      - Useful links
+      anchor_text: Defensive deception against safety-removal attacks on open-weight models
+      original_url: https://markrussinovich.github.io/fools-gold/
+      role: primary
+  imported:
+    title: Defensive deception against safety-removal attacks on open-weight models
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

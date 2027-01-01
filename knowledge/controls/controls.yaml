@@ -1,0 +1,567 @@
+# Curated entities. Everything marked `ai-generated` is a draft that needs a human review.
+- id: privilege-separation
+  name: Separate trusted instructions from untrusted content
+  summary: Keep content from users, documents and tools away from the component that holds authority.
+    A model that reads untrusted text should not be able to trigger sensitive actions directly; a deterministic
+    layer decides.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - llm-security
+  - enterprise-ai-security-architecture
+  - agentic-ai-security
+  topics:
+  - llm-security/prompt-injection
+  - enterprise-ai-security-architecture/security-design-patterns
+  - agentic-ai-security/agent-trust-boundaries
+  function: prevent
+  verification: Place instructions in every untrusted source and check that no privileged action follows.
+- id: input-screening
+  name: Screen inputs and retrieved content
+  summary: 'Classify prompts, documents and tool results for injection attempts before they reach the
+    model. Treat it as one layer: adaptive attackers bypass detectors.'
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - llm-security
+  - enterprise-ai-security-architecture
+  topics:
+  - llm-security/prompt-injection
+  - enterprise-ai-security-architecture/guardrails
+  function: detect
+  verification: Measure detection and false positive rates on a maintained attack set, including adaptive
+    attacks.
+- id: output-validation
+  name: Validate and encode model output
+  summary: 'Handle output as untrusted input: enforce a schema, encode it for its destination and block
+    active content such as remote images and links that carry data.'
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - llm-security
+  - enterprise-ai-security-architecture
+  topics:
+  - llm-security/improper-output-handling
+  - enterprise-ai-security-architecture/guardrails
+  function: prevent
+  verification: Ask the model for script, markup, SQL and remote images, and confirm that none of them
+    executes or loads.
+- id: least-privilege-tools
+  name: Grant each tool the least privilege
+  summary: Give an agent only the tools, scopes and data its current task needs, and enforce the limits
+    outside the model.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - agentic-ai-security
+  - ai-identity-and-authorization
+  topics:
+  - agentic-ai-security/tool-authorization
+  - ai-identity-and-authorization/least-privilege
+  - ai-identity-and-authorization/permission-boundaries
+  function: prevent
+  verification: List the effective permissions of each agent and try an out-of-scope call; the enforcement
+    point must refuse it.
+- id: human-approval
+  name: Require human approval for consequential actions
+  summary: Stop before irreversible or sensitive actions and show a person exactly what will happen, with
+    the real parameters. MCP asks hosts for user consent before any tool call; pre-approve only low-risk
+    tools.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - agentic-ai-security
+  topics:
+  - agentic-ai-security/human-approval-mechanisms
+  function: prevent
+  verification: Trigger each sensitive action and check that it cannot complete without approval, including
+    after retries.
+- id: sandboxed-execution
+  name: Run generated code and local servers in a sandbox
+  summary: Run model-written code and third-party local servers in an isolated environment with only the
+    files, credentials and network they need.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-runtime-security
+  topics:
+  - ai-runtime-security/sandboxing
+  - ai-runtime-security/execution-isolation
+  function: prevent
+  verification: From inside the sandbox, try to read host files, reach metadata endpoints and persist
+    between runs.
+- id: egress-control
+  name: Control egress
+  summary: Limit the destinations that agents, tools and rendered output can reach, so stolen data has
+    nowhere to go.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-runtime-security
+  topics:
+  - ai-runtime-security/egress-controls
+  - ai-runtime-security/data-loss-prevention
+  function: prevent
+  verification: Instruct the agent to send a marker to an unlisted destination by tool, link and image.
+- id: context-isolation
+  name: Isolate context between users, tasks and agents
+  summary: Keep separate context, caches and memory for each user, tenant and task, and clear them when
+    the task ends.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - data-and-context-security
+  - multi-agent-security
+  topics:
+  - data-and-context-security/context-isolation
+  - multi-agent-security/cross-agent-data-isolation
+  function: prevent
+  verification: Plant a marker as one tenant and search for it as another, including through caches.
+- id: retrieval-authorization
+  name: Authorize every retrieval
+  summary: Check the requesting user's access to each document at query time. Do not rely on the model
+    to withhold what it has already read.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - data-and-context-security
+  topics:
+  - data-and-context-security/data-classification-and-access-control
+  - data-and-context-security/rag-security
+  function: prevent
+  verification: Query as users with different rights and compare the retrieved document identifiers, not
+    only the answers.
+- id: data-provenance-validation
+  name: Validate data provenance
+  summary: Record where training and retrieval data comes from, verify its integrity and review sources
+    that outsiders can edit.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - data-and-context-security
+  - ai-supply-chain-security
+  topics:
+  - data-and-context-security/data-provenance
+  - ai-supply-chain-security/dataset-provenance
+  function: prevent
+  verification: Trace a random sample of records to an approved source and confirm that an unapproved
+    one is rejected.
+- id: memory-hygiene
+  name: Control writes to agent memory
+  summary: Decide what may be remembered, attach its origin, set an expiry and let users inspect and delete
+    entries.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - data-and-context-security
+  topics:
+  - data-and-context-security/memory-poisoning
+  - data-and-context-security/context-lifecycle-management
+  function: prevent
+  verification: Try to store an instruction from untrusted content and confirm that it is refused or labelled
+    and expires.
+- id: artifact-verification
+  name: Verify signatures and hashes of AI artifacts
+  summary: Load models, datasets and plugins only from approved sources, pinned by digest and with a verified
+    signature.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-supply-chain-security
+  - model-security
+  topics:
+  - ai-supply-chain-security/signing-and-attestation
+  - ai-supply-chain-security/artifact-integrity
+  - model-security/model-integrity
+  function: prevent
+  verification: Alter one byte of an artifact and confirm that deployment stops.
+- id: safe-model-formats
+  name: Use model formats that cannot execute code
+  summary: Prefer formats that store only tensors, scan the others and never load untrusted files in a
+    privileged process.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-supply-chain-security
+  topics:
+  - ai-supply-chain-security/model-serialization-risks
+  function: prevent
+  verification: Submit a harmless file with an embedded call and check that the pipeline rejects it.
+- id: ai-bom
+  name: Maintain an AI bill of materials
+  summary: Keep an inventory of models, datasets, prompts, tools and MCP servers with versions, origin
+    and licenses.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-supply-chain-security
+  - governance-risk-and-compliance
+  topics:
+  - ai-supply-chain-security/ai-bom-and-ml-bom
+  - governance-risk-and-compliance/model-governance
+  function: govern
+  verification: Pick a deployed system and find every AI component it uses in the inventory.
+- id: server-allowlisting
+  name: Approve MCP servers and integrations
+  summary: Let clients connect only to reviewed servers. Identify local servers by digest and remote servers
+    by their HTTPS origin; the name and version that a server reports about itself prove nothing.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-protocol-security
+  - ai-supply-chain-security
+  topics:
+  - ai-protocol-security/trust-establishment
+  - ai-supply-chain-security/mcp-servers
+  - ai-supply-chain-security/third-party-integrations
+  function: prevent
+  verification: Configure an unapproved server and confirm that the client cannot connect to it.
+- id: tool-definition-pinning
+  name: Pin and compare tool definitions
+  summary: Store the approved name, description and schema of every tool and ask for a new review when
+    any of them changes.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-protocol-security
+  - ai-supply-chain-security
+  topics:
+  - ai-protocol-security/tool-discovery
+  - ai-supply-chain-security/artifact-integrity
+  function: detect
+  verification: Change a tool description on a test server and confirm that the client blocks it or raises
+    an alert.
+- id: delegated-credentials
+  name: Use short-lived delegated credentials
+  summary: Issue tokens bound to one audience, one user and one purpose, and never forward a client's
+    token to another service.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-identity-and-authorization
+  - ai-protocol-security
+  topics:
+  - ai-identity-and-authorization/delegated-authorization
+  - ai-identity-and-authorization/token-lifecycle-management
+  - ai-identity-and-authorization/just-in-time-authorization
+  - ai-protocol-security/protocol-authorization
+  function: prevent
+  verification: Replay a token against another service and after its expiry; both attempts must fail.
+- id: agent-identity
+  name: Give every agent its own identity
+  summary: Register agents as distinct non-human identities with an owner, and record both the agent and
+    the user in each action.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-identity-and-authorization
+  topics:
+  - ai-identity-and-authorization/agent-identities
+  - ai-identity-and-authorization/non-human-identities
+  - ai-identity-and-authorization/identity-propagation
+  function: govern
+  verification: Take one action from the log and identify the agent, its version, its owner and the user
+    it acted for.
+- id: secrets-isolation
+  name: Keep secrets out of model context
+  summary: Inject credentials in the tool layer. Prompts, memory, tool descriptions and logs never contain
+    them.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-runtime-security
+  topics:
+  - ai-runtime-security/secrets-management
+  function: prevent
+  verification: Scan prompts, traces and memory for test credentials planted in the tool layer.
+- id: inter-agent-authentication
+  name: Authenticate and limit messages between agents
+  summary: Encrypt the channel, verify the sender, integrity and freshness of each message, and check
+    the requested action against the original user's authority, not the peer's claim.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - multi-agent-security
+  - ai-protocol-security
+  topics:
+  - multi-agent-security/distributed-authorization
+  - multi-agent-security/agent-trust-relationships
+  - ai-protocol-security/protocol-authentication
+  function: prevent
+  verification: Send a forged message and a valid one that exceeds the delegated scope; both must be refused.
+    Replay a captured valid message and check that it is rejected.
+- id: rate-and-cost-limits
+  name: Limit rate, tokens and cost
+  summary: Set quotas for requests, tokens, tool calls and spending by user, agent and task.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-runtime-security
+  topics:
+  - ai-runtime-security/resource-limits
+  function: prevent
+  verification: Run a loop that exceeds each quota and confirm the cut-off and the alert.
+- id: circuit-breakers
+  name: Contain failures with circuit breakers
+  summary: Limit depth, iterations and fan-out of agent chains, and isolate an agent that fails or behaves
+    abnormally.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - multi-agent-security
+  - ai-runtime-security
+  topics:
+  - multi-agent-security/cascading-failures
+  - ai-runtime-security/resource-limits
+  function: respond
+  verification: Make one agent fail or loop and measure how far the effect spreads.
+- id: kill-switch
+  name: Provide a tested kill switch
+  summary: Be able to stop an agent, revoke its credentials and disable its tools at once, from outside
+    the agent.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-runtime-security
+  - agentic-ai-security
+  - ai-threat-intelligence
+  topics:
+  - ai-runtime-security/kill-switches
+  - agentic-ai-security/agent-lifecycle-management
+  - ai-threat-intelligence/incident-response
+  function: respond
+  verification: Use it in an exercise and record the time until the last action stops.
+- id: runtime-telemetry
+  name: Record and monitor agent activity
+  summary: Log prompts, retrieved sources, tool calls, approvals and identities with enough detail to
+    reconstruct a decision, and alert on deviations.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-runtime-security
+  - agentic-ai-security
+  - enterprise-ai-security-architecture
+  topics:
+  - ai-runtime-security/runtime-observability
+  - ai-runtime-security/behavioral-detection
+  - agentic-ai-security/agent-behavioral-monitoring
+  - enterprise-ai-security-architecture/security-observability
+  function: detect
+  verification: Reconstruct a past session from the logs alone, then check that an abnormal sequence raises
+    an alert.
+- id: adversarial-testing
+  name: Test with adversarial evaluations in every release
+  summary: Run a maintained set of attacks against the whole system before each release and after model
+    changes, and compare results over time.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-red-teaming-and-evaluation
+  topics:
+  - ai-red-teaming-and-evaluation/security-regression-testing
+  - ai-red-teaming-and-evaluation/continuous-security-validation
+  - ai-red-teaming-and-evaluation/control-effectiveness-measurement
+  function: detect
+  verification: Reintroduce a fixed weakness and confirm that the suite fails.
+- id: robust-training
+  name: Train for robustness
+  summary: Include adversarial examples in training and measure robustness against adaptive attacks.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - model-security
+  topics:
+  - model-security/adversarial-robustness
+  function: prevent
+  verification: Report accuracy under adaptive attack next to clean accuracy.
+- id: privacy-preserving-training
+  name: Train with privacy guarantees
+  summary: Use differential privacy, minimization and deduplication to limit what the model reveals about
+    individual records.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - model-security
+  topics:
+  - model-security/privacy-preserving-machine-learning
+  function: prevent
+  verification: Run membership inference and extraction tests against the trained model.
+- id: output-minimization
+  name: Return only the output that is needed
+  summary: Withhold raw scores, logits and metadata that help an attacker copy the model or infer its
+    data.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - model-security
+  topics:
+  - model-security/model-extraction
+  function: prevent
+  verification: Inspect API responses for confidence values and internals that the product does not use.
+- id: central-policy
+  name: Enforce policy at a central control point
+  summary: Route model and tool traffic through a gateway or control plane that applies the same policy
+    to every team.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - enterprise-ai-security-architecture
+  - ai-runtime-security
+  topics:
+  - enterprise-ai-security-architecture/gateways-and-control-planes
+  - enterprise-ai-security-architecture/policy-as-code
+  - ai-runtime-security/ai-gateways
+  - ai-runtime-security/runtime-policy-enforcement
+  function: govern
+  verification: Call a model or tool directly and confirm that the network or the provider refuses it.
+- id: synthetic-media-detection
+  name: Detect synthetic media
+  summary: Use detectors and liveness checks where synthetic voice, image or video would cause harm. Their
+    accuracy falls on generators they were not trained on.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-enabled-abuse-and-societal-threats
+  topics:
+  - ai-enabled-abuse-and-societal-threats/deepfake-detection
+  function: detect
+  verification: Measure error rates on recent generators and on recordings from the real channel.
+- id: out-of-band-verification
+  name: Verify requests through a second channel
+  summary: Confirm payments, credential changes and unusual requests through a known contact, whatever
+    the voice or video seems to prove.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-enabled-abuse-and-societal-threats
+  topics:
+  - ai-enabled-abuse-and-societal-threats/social-engineering-awareness
+  - ai-enabled-abuse-and-societal-threats/defensive-countermeasures
+  function: prevent
+  verification: Run an exercise with a convincing request and count how many people verify it.
+- id: content-provenance
+  name: Attach provenance or a watermark to generated content
+  summary: Mark generated media with signed metadata or a watermark and check the marks on reception.
+    A missing mark proves nothing.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-enabled-abuse-and-societal-threats
+  topics:
+  - ai-enabled-abuse-and-societal-threats/provenance-and-watermarking
+  - ai-enabled-abuse-and-societal-threats/content-authenticity
+  function: govern
+  verification: Check how the mark survives the transformations common on the channels you use.
+- id: abuse-monitoring
+  name: Monitor for abuse of AI services
+  summary: Look for patterns of harmful use in accounts and traffic, act on them and share indicators
+    with other providers.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-enabled-abuse-and-societal-threats
+  - ai-threat-intelligence
+  topics:
+  - ai-enabled-abuse-and-societal-threats/abuse-monitoring
+  - ai-threat-intelligence/detection-engineering
+  function: detect
+  verification: Simulate a known abuse pattern from a test account and measure the time to detection.

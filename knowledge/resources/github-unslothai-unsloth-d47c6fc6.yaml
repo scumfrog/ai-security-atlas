@@ -1,0 +1,59 @@
+schema_version: '1.0'
+id: github-unslothai-unsloth-d47c6fc6
+title: Unsloth
+url: https://github.com/unslothai/unsloth
+alternative_urls: []
+description: Finetune Llama 3.3, Mistral, Phi-4, Qwen 2.5 & Gemma 2x faster with 80% less memory!
+resource_type: software
+primary_category: null
+secondary_categories: []
+topics: []
+tags: []
+authors: []
+organization: null
+source: github
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: unclassified
+  method: deterministic-rules
+  rules: []
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2025-03-01'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Generative AI
+      - Text
+      - Tools
+      anchor_text: Unsloth
+      original_url: https://github.com/unslothai/unsloth
+      role: primary
+  imported:
+    title: Unsloth
+    description: Finetune Llama 3.3, Mistral, Phi-4, Qwen 2.5 & Gemma 2x faster with 80% less memory!
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

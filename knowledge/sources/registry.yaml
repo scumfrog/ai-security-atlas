@@ -1,0 +1,84 @@
+# Publishers of the indexed resources, matched by host. `default_*` seed new records only.
+# The importer appends hosts it does not know as `unclassified`; edit them here afterwards.
+- { id: arxiv, name: "arXiv", hosts: [arxiv.org], source_type: preprint-server, default_evidence: preprint, default_resource_type: research-paper }
+- { id: iacr-eprint, name: "IACR Cryptology ePrint Archive", hosts: [eprint.iacr.org], source_type: preprint-server, default_evidence: preprint, default_resource_type: research-paper }
+- { id: ssrn, name: "SSRN", hosts: [papers.ssrn.com], source_type: preprint-server, default_evidence: preprint, default_resource_type: research-paper }
+- { id: biorxiv, name: "bioRxiv", hosts: [biorxiv.org], source_type: preprint-server, default_evidence: preprint, default_resource_type: research-paper }
+- { id: github, name: "GitHub", hosts: [github.com], source_type: code-hosting, default_evidence: not-assessed, default_resource_type: software }
+- { id: hugging-face, name: "Hugging Face", hosts: [huggingface.co], source_type: code-hosting, default_evidence: not-assessed, default_resource_type: model }
+- { id: ieee-xplore, name: "IEEE Xplore", hosts: [ieeexplore.ieee.org], source_type: academic, default_evidence: peer-reviewed, default_resource_type: research-paper }
+- { id: acm-digital-library, name: "ACM Digital Library", hosts: [dl.acm.org], source_type: academic, default_evidence: peer-reviewed, default_resource_type: research-paper }
+- { id: springer, name: "Springer Nature Link", hosts: [link.springer.com], source_type: academic, default_evidence: peer-reviewed, default_resource_type: research-paper }
+- { id: sciencedirect, name: "ScienceDirect (Elsevier)", hosts: [sciencedirect.com], source_type: academic, default_evidence: peer-reviewed, default_resource_type: research-paper }
+- { id: mdpi, name: "MDPI", hosts: [mdpi.com], source_type: academic, default_evidence: peer-reviewed, default_resource_type: research-paper }
+- { id: wiley, name: "Wiley Online Library", hosts: [ietresearch.onlinelibrary.wiley.com], source_type: academic, default_evidence: peer-reviewed, default_resource_type: research-paper }
+- { id: nature, name: "Nature", hosts: [nature.com], source_type: academic, default_evidence: peer-reviewed, default_resource_type: research-paper }
+- { id: ios-press, name: "IOS Press", hosts: [content.iospress.com], source_type: academic, default_evidence: peer-reviewed, default_resource_type: research-paper }
+- { id: ijcai, name: "IJCAI", hosts: [ijcai.org], source_type: academic, default_evidence: peer-reviewed, default_resource_type: research-paper }
+- { id: neurips, name: "NeurIPS Proceedings", hosts: [proceedings.neurips.cc], source_type: academic, default_evidence: peer-reviewed, default_resource_type: research-paper }
+- { id: cvf-open-access, name: "CVF Open Access", hosts: [openaccess.thecvf.com], source_type: academic, default_evidence: peer-reviewed, default_resource_type: research-paper }
+- { id: popets, name: "Privacy Enhancing Technologies Symposium", hosts: [petsymposium.org], source_type: academic, default_evidence: peer-reviewed, default_resource_type: research-paper }
+- { id: aes, name: "Audio Engineering Society", hosts: [aes.org], source_type: academic, default_evidence: peer-reviewed, default_resource_type: research-paper }
+- { id: openreview, name: "OpenReview", hosts: [openreview.net], source_type: academic, default_evidence: original-research, default_resource_type: research-paper }
+- { id: semantic-scholar, name: "Semantic Scholar", hosts: [semanticscholar.org], source_type: academic, default_evidence: original-research, default_resource_type: research-paper }
+- { id: doi, name: "DOI resolver", hosts: [doi.org], source_type: academic, default_evidence: not-assessed, default_resource_type: research-paper }
+- { id: uc-berkeley-cltc, name: "UC Berkeley Center for Long-Term Cybersecurity", hosts: [cltc.berkeley.edu], source_type: academic, default_evidence: original-research, default_resource_type: guidance }
+- { id: georgetown-cset, name: "Georgetown CSET", hosts: [cset.georgetown.edu], source_type: academic, default_evidence: original-research, default_resource_type: article }
+- { id: mit-ai-risk-repository, name: "MIT AI Risk Repository", hosts: [airisk.mit.edu], source_type: academic, default_evidence: original-research, default_resource_type: reference }
+- { id: data-society, name: "Data & Society", hosts: [datasociety.net], source_type: academic, default_evidence: original-research, default_resource_type: guidance }
+- { id: royal-astronomical-society, name: "Royal Astronomical Society", hosts: [ras.ac.uk], source_type: academic, default_evidence: not-assessed, default_resource_type: article }
+- { id: nist, name: "NIST", hosts: [nist.gov, pages.nist.gov, csrc.nist.gov, airc.nist.gov], source_type: standards-body, default_evidence: official-documentation, default_resource_type: guidance }
+- { id: etsi, name: "ETSI", hosts: [etsi.org], source_type: standards-body, default_evidence: official-documentation, default_resource_type: guidance }
+- { id: owasp, name: "OWASP", hosts: [owasp.org], source_type: standards-body, default_evidence: official-documentation, default_resource_type: guidance }
+- { id: mitre-atlas, name: "MITRE ATLAS", hosts: [atlas.mitre.org], source_type: standards-body, default_evidence: official-documentation, default_resource_type: framework }
+- { id: enisa, name: "ENISA", hosts: [enisa.europa.eu], source_type: government, default_evidence: official-documentation, default_resource_type: guidance }
+- { id: bsi, name: "German Federal Office for Information Security (BSI)", hosts: [bsi.bund.de], source_type: government, default_evidence: official-documentation, default_resource_type: guidance }
+- { id: ccn-cert, name: "CCN-CERT", hosts: [ccn-cert.cni.es], source_type: government, default_evidence: official-documentation, default_resource_type: guidance }
+- { id: ncsc-uk, name: "UK National Cyber Security Centre", hosts: [ncsc.gov.uk], source_type: government, default_evidence: official-documentation, default_resource_type: guidance }
+- { id: anssi, name: "ANSSI", hosts: [cyber.gouv.fr], source_type: government, default_evidence: official-documentation, default_resource_type: guidance }
+- { id: us-dod, name: "US Department of Defense", hosts: [media.defense.gov], source_type: government, default_evidence: official-documentation, default_resource_type: guidance }
+- { id: isms-forum, name: "ISMS Forum", hosts: [ismsforum.es], source_type: community, default_evidence: community-research, default_resource_type: guidance }
+- { id: cloud-security-alliance, name: "Cloud Security Alliance", hosts: [labs.cloudsecurityalliance.org], source_type: community, default_evidence: community-research, default_resource_type: guidance }
+- { id: google, name: "Google", hosts: [security.googleblog.com, cloud.google.com, blog.google, ai.googleblog.com], source_type: vendor, default_evidence: vendor-research, default_resource_type: article }
+- { id: google-deepmind, name: "Google DeepMind", hosts: [deepmind.com], source_type: vendor, default_evidence: vendor-research, default_resource_type: article }
+- { id: microsoft, name: "Microsoft", hosts: [microsoft.com, airedteamwhitepapers.blob.core.windows.net], source_type: vendor, default_evidence: vendor-research, default_resource_type: article }
+- { id: meta-ai, name: "Meta AI", hosts: [ai.meta.com, llama.meta.com], source_type: vendor, default_evidence: vendor-research, default_resource_type: article }
+- { id: openai, name: "OpenAI", hosts: [openai.com], source_type: vendor, default_evidence: vendor-research, default_resource_type: article }
+- { id: anthropic, name: "Anthropic", hosts: [anthropic.com], source_type: vendor, default_evidence: vendor-research, default_resource_type: article }
+- { id: aws, name: "Amazon Web Services", hosts: [aws.amazon.com], source_type: vendor, default_evidence: vendor-research, default_resource_type: article }
+- { id: cloudflare, name: "Cloudflare", hosts: [blog.cloudflare.com], source_type: vendor, default_evidence: vendor-research, default_resource_type: article }
+- { id: trail-of-bits, name: "Trail of Bits", hosts: [blog.trailofbits.com], source_type: vendor, default_evidence: vendor-research, default_resource_type: article }
+- { id: ncc-group, name: "NCC Group Research", hosts: [research.nccgroup.com], source_type: vendor, default_evidence: vendor-research, default_resource_type: article }
+- { id: specterops, name: "SpecterOps", hosts: [posts.specterops.io], source_type: vendor, default_evidence: vendor-research, default_resource_type: article }
+- { id: adversa-ai, name: "Adversa AI", hosts: [adversa.ai], source_type: vendor, default_evidence: vendor-research, default_resource_type: article }
+- { id: mithril-security, name: "Mithril Security", hosts: [blog.mithrilsecurity.io], source_type: vendor, default_evidence: vendor-research, default_resource_type: article }
+- { id: miggo, name: "Miggo Security", hosts: [miggo.io], source_type: vendor, default_evidence: vendor-research, default_resource_type: article }
+- { id: netenrich, name: "Netenrich", hosts: [netenrich.com], source_type: vendor, default_evidence: vendor-research, default_resource_type: article }
+- { id: quesma, name: "Quesma", hosts: [quesma.com], source_type: vendor, default_evidence: vendor-research, default_resource_type: article }
+- { id: promptfoo, name: "Promptfoo", hosts: [promptfoo.dev], source_type: vendor, default_evidence: vendor-research, default_resource_type: guidance }
+- { id: robust-intelligence, name: "Robust Intelligence", hosts: [assets-global.website-files.com], source_type: vendor, default_evidence: vendor-research, default_resource_type: research-paper }
+- { id: ibm-research, name: "IBM Research", hosts: [fooltheai.mybluemix.net], source_type: vendor, default_evidence: not-assessed, default_resource_type: article }
+- { id: lm-studio, name: "LM Studio", hosts: [lmstudio.ai], source_type: vendor, default_evidence: not-assessed, default_resource_type: software }
+- { id: copyleaks, name: "Copyleaks", hosts: [copyleaks.com], source_type: vendor, default_evidence: not-assessed, default_resource_type: software }
+- { id: gptzero, name: "GPTZero", hosts: [gptzero.me], source_type: vendor, default_evidence: not-assessed, default_resource_type: software }
+- { id: gpthuman, name: "GPTHuman", hosts: [gpthuman.ai], source_type: vendor, default_evidence: not-assessed, default_resource_type: software }
+- { id: bypassgpt, name: "BypassGPT", hosts: [bypassgpt.ai], source_type: vendor, default_evidence: not-assessed, default_resource_type: software }
+- { id: aguara, name: "Aguara", hosts: [aguarascan.com], source_type: vendor, default_evidence: not-assessed, default_resource_type: security-tool }
+- { id: embrace-the-red, name: "Embrace The Red", hosts: [embracethered.com], source_type: community, default_evidence: community-research, default_resource_type: article }
+- { id: securitybreak, name: "SecurityBreak", hosts: [blog.securitybreak.io], source_type: community, default_evidence: community-research, default_resource_type: article }
+- { id: open-threat-research, name: "Open Threat Research", hosts: [blog.openthreatresearch.com], source_type: community, default_evidence: community-research, default_resource_type: article }
+- { id: offsecml, name: "OffSec ML", hosts: [wiki.offsecml.com], source_type: community, default_evidence: community-research, default_resource_type: reference }
+- { id: boring-appsec, name: "Boring AppSec", hosts: [boringappsec.substack.com], source_type: community, default_evidence: opinion, default_resource_type: article }
+- { id: daniel-miessler, name: "Daniel Miessler", hosts: [danielmiessler.com], source_type: community, default_evidence: opinion, default_resource_type: article }
+- { id: schneier-on-security, name: "Schneier on Security", hosts: [schneier.com], source_type: community, default_evidence: opinion, default_resource_type: article }
+- { id: joseph-thacker, name: "Joseph Thacker", hosts: [josephthacker.com], source_type: community, default_evidence: opinion, default_resource_type: article }
+- { id: murray-cole, name: "Murray Cole", hosts: [murraycole.com], source_type: community, default_evidence: community-research, default_resource_type: article }
+- { id: ai-safety-camp, name: "AI Safety Camp", hosts: [aisafety.camp], source_type: community, default_evidence: not-assessed, default_resource_type: reference }
+- { id: antispoofing, name: "Antispoofing Wiki", hosts: [antispoofing.org], source_type: community, default_evidence: not-assessed, default_resource_type: reference }
+- { id: black-hat, name: "Black Hat", hosts: [i.blackhat.com], source_type: community, default_evidence: original-research, default_resource_type: presentation }
+- { id: the-hacker-news, name: "The Hacker News", hosts: [thehackernews.com], source_type: media, default_evidence: not-assessed, default_resource_type: article }
+- { id: medium, name: "Medium", hosts: [medium.com], source_type: media, default_evidence: not-assessed, default_resource_type: article }
+- { id: linkedin, name: "LinkedIn", hosts: [linkedin.com], source_type: media, default_evidence: not-assessed, default_resource_type: article }
+- { id: youtube, name: "YouTube", hosts: [youtube.com], source_type: media, default_evidence: not-assessed, default_resource_type: video }
+- { id: google-docs, name: "Google Docs", hosts: [docs.google.com], source_type: media, default_evidence: not-assessed, default_resource_type: reference }
+- { id: wikipedia, name: "Wikipedia", hosts: [en.wikipedia.org], source_type: reference, default_evidence: not-assessed, default_resource_type: reference }

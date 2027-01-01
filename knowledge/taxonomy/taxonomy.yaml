@@ -1,0 +1,255 @@
+# Taxonomy of AI Security Atlas. Identifiers are permanent: rename labels, never ids.
+version: 1.0.0
+domains:
+- id: model-security
+  number: 1
+  name: "Model Security"
+  summary: "Attacks on the model itself and the properties that resist them: theft of parameters or behaviour, recovery of training data, poisoned or backdoored weights, and inputs crafted to force a wrong prediction."
+  audience: [researcher, red-team, security-engineer]
+  related: [llm-security, ai-supply-chain-security, ai-red-teaming-and-evaluation]
+  topics:
+  - { id: adversarial-machine-learning, name: "Adversarial machine learning" }
+  - { id: model-extraction, name: "Model extraction" }
+  - { id: model-inversion, name: "Model inversion" }
+  - { id: model-stealing, name: "Model stealing" }
+  - { id: training-data-poisoning, name: "Training data poisoning" }
+  - { id: model-backdoors, name: "Model backdoors" }
+  - { id: adversarial-robustness, name: "Adversarial robustness" }
+  - { id: privacy-preserving-machine-learning, name: "Privacy-preserving machine learning" }
+  - { id: model-integrity, name: "Model integrity" }
+- id: llm-security
+  number: 2
+  name: "LLM Security"
+  summary: "Weaknesses specific to language models that read instructions and data through the same channel: injected instructions, jailbreaks, disclosure of sensitive content and unsafe use of generated output."
+  audience: [appsec-engineer, red-team, security-engineer]
+  related: [agentic-ai-security, data-and-context-security, ai-runtime-security]
+  topics:
+  - { id: prompt-injection, name: "Prompt injection" }
+  - { id: indirect-prompt-injection, name: "Indirect prompt injection" }
+  - { id: jailbreaking, name: "Jailbreaking" }
+  - { id: sensitive-information-disclosure, name: "Sensitive information disclosure" }
+  - { id: system-prompt-confidentiality, name: "System prompt confidentiality" }
+  - { id: improper-output-handling, name: "Improper output handling" }
+  - { id: denial-of-service-and-resource-consumption, name: "Denial of service and resource consumption" }
+  - { id: model-behavioral-integrity, name: "Model behavioral integrity" }
+- id: agentic-ai-security
+  number: 3
+  name: "Agentic AI Security"
+  summary: "Systems where a model chooses actions and calls tools. Covers how much authority an agent holds, whether its goal can be redirected, and where a person must approve."
+  audience: [security-architect, appsec-engineer, red-team]
+  related: [ai-protocol-security, ai-identity-and-authorization, multi-agent-security]
+  topics:
+  - { id: excessive-agency, name: "Excessive agency" }
+  - { id: goal-integrity, name: "Goal integrity" }
+  - { id: agent-orchestration-security, name: "Agent orchestration security" }
+  - { id: tool-authorization, name: "Tool authorization" }
+  - { id: task-delegation, name: "Task delegation" }
+  - { id: human-approval-mechanisms, name: "Human approval mechanisms" }
+  - { id: agent-trust-boundaries, name: "Agent trust boundaries" }
+  - { id: autonomous-decision-risks, name: "Autonomous decision risks" }
+  - { id: agent-lifecycle-management, name: "Agent lifecycle management" }
+  - { id: agent-behavioral-monitoring, name: "Agent behavioral monitoring" }
+- id: ai-protocol-security
+  number: 4
+  name: "AI Protocol Security"
+  summary: "Protocols that connect models, agents and tools, such as MCP and A2A: how capabilities are discovered and negotiated, and how each side authenticates and limits the other."
+  audience: [security-architect, appsec-engineer, researcher]
+  related: [agentic-ai-security, ai-identity-and-authorization, ai-supply-chain-security]
+  topics:
+  - { id: model-context-protocol, name: "Model Context Protocol (MCP)" }
+  - { id: agent-to-agent-protocols, name: "Agent-to-Agent protocols (A2A)" }
+  - { id: tool-discovery, name: "Tool discovery" }
+  - { id: capability-negotiation, name: "Capability negotiation" }
+  - { id: protocol-authentication, name: "Protocol authentication" }
+  - { id: protocol-authorization, name: "Protocol authorization" }
+  - { id: transport-security, name: "Transport security" }
+  - { id: trust-establishment, name: "Trust establishment" }
+  - { id: protocol-threat-modeling, name: "Protocol-specific threat modeling" }
+- id: ai-identity-and-authorization
+  number: 5
+  name: "AI Identity and Authorization"
+  summary: "Who an agent or AI workload is, on whose behalf it acts, and what it may do. Covers delegation, token handling and the confused deputy problem."
+  audience: [security-architect, security-engineer, devsecops]
+  related: [agentic-ai-security, ai-protocol-security, multi-agent-security]
+  topics:
+  - { id: agent-identities, name: "Agent identities" }
+  - { id: non-human-identities, name: "Non-human identities" }
+  - { id: workload-identities, name: "Workload identities" }
+  - { id: delegated-authorization, name: "Delegated authorization" }
+  - { id: oauth-and-openid-connect, name: "OAuth and OpenID Connect" }
+  - { id: token-lifecycle-management, name: "Token lifecycle management" }
+  - { id: permission-boundaries, name: "Permission boundaries" }
+  - { id: confused-deputy-risks, name: "Confused deputy risks" }
+  - { id: least-privilege, name: "Least privilege" }
+  - { id: identity-propagation, name: "Identity propagation" }
+  - { id: just-in-time-authorization, name: "Just-in-time authorization" }
+- id: data-and-context-security
+  number: 6
+  name: "Data and Context Security"
+  summary: "Protection of everything placed in a model's context: retrieved documents, embeddings, memory and conversation state, including isolation between users and tenants."
+  audience: [security-architect, appsec-engineer, security-engineer]
+  related: [llm-security, agentic-ai-security, ai-supply-chain-security]
+  topics:
+  - { id: rag-security, name: "Retrieval-Augmented Generation security" }
+  - { id: vector-database-security, name: "Vector database security" }
+  - { id: embedding-security, name: "Embedding security" }
+  - { id: knowledge-base-integrity, name: "Knowledge base integrity" }
+  - { id: memory-poisoning, name: "Memory poisoning" }
+  - { id: context-isolation, name: "Context isolation" }
+  - { id: cross-tenant-data-leakage, name: "Cross-tenant data leakage" }
+  - { id: data-provenance, name: "Data provenance" }
+  - { id: context-lifecycle-management, name: "Context lifecycle management" }
+  - { id: data-classification-and-access-control, name: "Data classification and access control" }
+- id: ai-supply-chain-security
+  number: 7
+  name: "AI Supply Chain Security"
+  summary: "Third-party models, datasets, packages, plugins, skills and MCP servers, and the evidence needed to trust them: provenance, signatures and bills of materials."
+  audience: [devsecops, security-engineer, security-architect]
+  related: [model-security, ai-protocol-security, ai-runtime-security]
+  topics:
+  - { id: model-provenance, name: "Model provenance" }
+  - { id: model-registries, name: "Model registries" }
+  - { id: model-serialization-risks, name: "Model serialization risks" }
+  - { id: dataset-provenance, name: "Dataset provenance" }
+  - { id: ai-bom-and-ml-bom, name: "AI-BOM and ML-BOM" }
+  - { id: ai-dependencies, name: "AI dependencies" }
+  - { id: third-party-integrations, name: "Third-party integrations" }
+  - { id: mcp-servers, name: "MCP servers" }
+  - { id: plugins-and-skills, name: "Plugins and skills" }
+  - { id: artifact-integrity, name: "Artifact integrity" }
+  - { id: signing-and-attestation, name: "Signing and attestation" }
+- id: ai-runtime-security
+  number: 8
+  name: "AI Runtime Security"
+  summary: "Controls that act while an AI system runs: isolation of generated code, policy enforcement, gateways, egress limits, telemetry and the ability to stop it."
+  audience: [security-engineer, devsecops, security-architect]
+  related: [agentic-ai-security, llm-security, enterprise-ai-security-architecture]
+  topics:
+  - { id: sandboxing, name: "Sandboxing" }
+  - { id: execution-isolation, name: "Execution isolation" }
+  - { id: runtime-policy-enforcement, name: "Runtime policy enforcement" }
+  - { id: ai-gateways, name: "AI gateways" }
+  - { id: egress-controls, name: "Egress controls" }
+  - { id: resource-limits, name: "Resource limits" }
+  - { id: runtime-observability, name: "Runtime observability" }
+  - { id: tool-execution-governance, name: "Tool execution governance" }
+  - { id: secrets-management, name: "Secrets management" }
+  - { id: data-loss-prevention, name: "Data loss prevention" }
+  - { id: behavioral-detection, name: "Behavioral detection" }
+  - { id: kill-switches, name: "Kill switches" }
+- id: multi-agent-security
+  number: 9
+  name: "Multi-Agent Security"
+  summary: "Risks that appear only when agents interact: impersonation, trust passed along delegation chains, shared memory and failures that spread from one agent to the next."
+  audience: [security-architect, researcher, red-team]
+  related: [agentic-ai-security, ai-identity-and-authorization, ai-protocol-security]
+  topics:
+  - { id: agent-trust-relationships, name: "Agent trust relationships" }
+  - { id: agent-impersonation, name: "Agent impersonation" }
+  - { id: trust-propagation, name: "Trust propagation" }
+  - { id: delegation-chains, name: "Delegation chains" }
+  - { id: shared-memory-risks, name: "Shared memory risks" }
+  - { id: cross-agent-data-isolation, name: "Cross-agent data isolation" }
+  - { id: cascading-failures, name: "Cascading failures" }
+  - { id: distributed-authorization, name: "Distributed authorization" }
+  - { id: multi-agent-governance, name: "Multi-agent governance" }
+- id: ai-assisted-security-research
+  number: 10
+  name: "AI-Assisted Security Research"
+  summary: "Use of AI in security work: vulnerability analysis, authorized testing, code review, reverse engineering and malware analysis, with the limits that research has measured."
+  audience: [researcher, red-team, appsec-engineer]
+  related: [ai-red-teaming-and-evaluation, ai-threat-intelligence]
+  topics:
+  - { id: ai-assisted-vulnerability-analysis, name: "AI-assisted vulnerability analysis" }
+  - { id: authorized-security-testing, name: "Authorized security testing" }
+  - { id: defensive-code-analysis, name: "Defensive code analysis" }
+  - { id: automated-security-assessments, name: "Automated security assessments" }
+  - { id: secure-software-development, name: "Secure software development" }
+  - { id: malware-analysis-and-detection, name: "Malware analysis and detection" }
+  - { id: security-research-methodology, name: "Security research methodology" }
+  - { id: defensive-threat-hunting, name: "Defensive threat hunting" }
+- id: ai-red-teaming-and-evaluation
+  number: 11
+  name: "AI Red Teaming and Evaluation"
+  summary: "Methods, benchmarks and tools that measure how an AI system behaves under attack and whether a control works."
+  audience: [red-team, researcher, appsec-engineer]
+  related: [model-security, llm-security, ai-assisted-security-research]
+  topics:
+  - { id: security-evaluation-frameworks, name: "Security evaluation frameworks" }
+  - { id: adversarial-benchmarks, name: "Adversarial benchmarks" }
+  - { id: model-robustness-assessments, name: "Model robustness assessments" }
+  - { id: agent-security-evaluations, name: "Agent security evaluations" }
+  - { id: security-regression-testing, name: "Security regression testing" }
+  - { id: continuous-security-validation, name: "Continuous security validation" }
+  - { id: evaluation-methodologies, name: "Evaluation methodologies" }
+  - { id: control-effectiveness-measurement, name: "Control effectiveness measurement" }
+- id: ai-threat-intelligence
+  number: 12
+  name: "AI Threat Intelligence"
+  summary: "What has happened: documented incidents, vulnerabilities in AI products, reporting on threat actors that use AI, and lessons for detection and response."
+  audience: [threat-intelligence, security-engineer, red-team]
+  related: [ai-enabled-abuse-and-societal-threats, ai-supply-chain-security, ai-assisted-security-research]
+  topics:
+  - { id: documented-security-incidents, name: "Documented security incidents" }
+  - { id: ai-related-vulnerabilities, name: "AI-related vulnerabilities" }
+  - { id: cves-and-advisories, name: "CVEs and advisories" }
+  - { id: threat-actor-reporting, name: "Threat actor reporting" }
+  - { id: emerging-ai-security-risks, name: "Emerging AI security risks" }
+  - { id: incident-response, name: "Incident response" }
+  - { id: detection-engineering, name: "Detection engineering" }
+  - { id: defensive-lessons-learned, name: "Defensive lessons learned" }
+- id: enterprise-ai-security-architecture
+  number: 13
+  name: "Enterprise AI Security Architecture"
+  summary: "How an organisation assembles the controls: reference architectures, gateways and control planes, design patterns, policy-as-code and a secure AI development lifecycle."
+  audience: [security-architect, devsecops, governance]
+  related: [ai-runtime-security, ai-identity-and-authorization, governance-risk-and-compliance]
+  topics:
+  - { id: reference-architectures, name: "AI security reference architectures" }
+  - { id: gateways-and-control-planes, name: "AI gateways and control planes" }
+  - { id: zero-trust-architectures, name: "Zero Trust architectures" }
+  - { id: security-design-patterns, name: "Security design patterns" }
+  - { id: policy-as-code, name: "Policy-as-code" }
+  - { id: guardrails, name: "Guardrails" }
+  - { id: ai-sdlc, name: "AI SDLC" }
+  - { id: ai-devsecops, name: "AI DevSecOps" }
+  - { id: secure-ai-enablement, name: "Secure AI enablement" }
+  - { id: architecture-assurance, name: "Architecture assurance" }
+  - { id: cloud-ai-security, name: "Cloud AI security" }
+  - { id: threat-modeling, name: "Threat modeling" }
+  - { id: security-observability, name: "Security observability" }
+  - { id: security-control-libraries, name: "Security control libraries" }
+- id: governance-risk-and-compliance
+  number: 14
+  name: "Governance, Risk and Compliance"
+  summary: "Frameworks, standards and regulation that set what an AI system must demonstrate, and the risk assessments that connect them to technical controls."
+  audience: [governance, security-architect]
+  related: [enterprise-ai-security-architecture, ai-red-teaming-and-evaluation]
+  topics:
+  - { id: owasp-genai-security-project, name: "OWASP GenAI Security Project" }
+  - { id: mitre-atlas, name: "MITRE ATLAS" }
+  - { id: nist-ai-rmf, name: "NIST AI RMF" }
+  - { id: nist-adversarial-machine-learning, name: "NIST adversarial machine learning guidance" }
+  - { id: iso-iec-42001, name: "ISO/IEC 42001" }
+  - { id: iso-iec-23894, name: "ISO/IEC 23894" }
+  - { id: eu-ai-act, name: "EU AI Act" }
+  - { id: ai-risk-assessments, name: "AI risk assessments" }
+  - { id: model-governance, name: "Model governance" }
+  - { id: ai-security-assurance, name: "AI security assurance" }
+  - { id: regulatory-control-mapping, name: "Regulatory control mapping" }
+- id: ai-enabled-abuse-and-societal-threats
+  number: 15
+  name: "AI-Enabled Abuse and Societal Threats"
+  summary: "Harmful use of generative AI against people and institutions, such as deepfakes, fraud and disinformation, and the detection, provenance and watermarking work that counters it."
+  audience: [threat-intelligence, governance, researcher]
+  related: [ai-threat-intelligence, governance-risk-and-compliance]
+  topics:
+  - { id: synthetic-media, name: "Synthetic media" }
+  - { id: deepfake-detection, name: "Deepfake detection" }
+  - { id: ai-enabled-fraud, name: "AI-enabled fraud" }
+  - { id: disinformation, name: "Disinformation" }
+  - { id: social-engineering-awareness, name: "Social engineering awareness" }
+  - { id: abuse-monitoring, name: "Abuse monitoring" }
+  - { id: content-authenticity, name: "Content authenticity" }
+  - { id: provenance-and-watermarking, name: "Provenance and watermarking" }
+  - { id: defensive-countermeasures, name: "Defensive countermeasures" }

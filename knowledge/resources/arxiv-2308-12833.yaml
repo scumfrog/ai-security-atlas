@@ -1,0 +1,65 @@
+schema_version: '1.0'
+id: arxiv-2308-12833
+title: 'Use of LLMs for Illicit Purposes: Threats, Prevention Measures, and Vulnerabilities'
+url: https://arxiv.org/abs/2308.12833
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: llm-security
+secondary_categories:
+- ai-threat-intelligence
+- ai-enabled-abuse-and-societal-threats
+topics:
+- llm-security/model-behavioral-integrity
+- ai-threat-intelligence/threat-actor-reporting
+- ai-enabled-abuse-and-societal-threats/abuse-monitoring
+tags:
+- misuse
+authors: []
+organization: null
+source: arxiv
+publication_date: 2023-08
+publication_date_basis: arxiv-identifier
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: preprint
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-llm-risk
+  - k-misuse
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-10-15'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Misc
+      anchor_text: 'Use of LLMs for Illicit Purposes: Threats, Prevention Measures, and Vulnerabilities'
+      original_url: https://arxiv.org/abs/2308.12833
+      role: primary
+  imported:
+    title: 'Use of LLMs for Illicit Purposes: Threats, Prevention Measures, and Vulnerabilities'
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

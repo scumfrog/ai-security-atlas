@@ -1,0 +1,62 @@
+schema_version: '1.0'
+id: web-bsi-bund-de-14eecf33
+title: 'Security of AI-Systems: Fundamentals - Adversarial Deep Learning'
+url: https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/KI/Security-of-AI-systems_fundamentals.pdf
+alternative_urls: []
+description: null
+resource_type: guidance
+primary_category: model-security
+secondary_categories:
+- enterprise-ai-security-architecture
+topics:
+- model-security/adversarial-machine-learning
+- enterprise-ai-security-architecture/secure-ai-enablement
+tags: []
+authors: []
+organization: null
+source: bsi
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: official-documentation
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-adversarial-ml
+  - k-secure-deployment
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-05-21'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Misc
+      anchor_text: 'Security of AI-Systems: Fundamentals - Adversarial Deep Learning'
+      original_url: https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/KI/Security-of-AI-systems_fundamentals.pdf
+      role: primary
+  imported:
+    title: 'Security of AI-Systems: Fundamentals - Adversarial Deep Learning'
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

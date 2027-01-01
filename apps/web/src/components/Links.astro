@@ -1,0 +1,42 @@
+---
+import type { Link } from '@/lib/atlas';
+import { refHref } from '@/lib/urls';
+import Status from './Status.astro';
+
+interface Props {
+  links: Link[];
+  /** Number of links visible before the rest folds. */
+  limit?: number;
+  empty: string;
+}
+const { links, limit = 8, empty } = Astro.props;
+const groups = [links.slice(0, limit), links.slice(limit)] as const;
+---
+
+{links.length === 0 && <p class="text-muted">{empty}</p>}
+{groups.map((group, index) => {
+  if (!group.length) return null;
+  const list = (
+    <ul class="divide-line divide-y">
+      {group.map(({ ref, name, code, edge }) => (
+        <li class="flex items-baseline gap-3 py-1.5">
+          <a class="link min-w-0 wrap-anywhere" href={refHref(ref)}>
+            {code && <span class="font-mono text-[0.8125rem]">{code} </span>}
+            {name}
+          </a>
+          <span class="ml-auto shrink-0" title={edge.statement}>
+            <Status status={edge.review_status} origin={edge.origin} />
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+  return index === 0 ? (
+    list
+  ) : (
+    <details>
+      <summary class="text-accent cursor-pointer py-1.5">Show {group.length} more</summary>
+      {list}
+    </details>
+  );
+})}

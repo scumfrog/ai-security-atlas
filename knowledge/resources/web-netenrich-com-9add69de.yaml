@@ -1,0 +1,68 @@
+schema_version: '1.0'
+id: web-netenrich-com-9add69de
+title: 'FraudGPT: The Villain Avatar of ChatGPT'
+url: https://netenrich.com/blog/fraudgpt-the-villain-avatar-of-chatgpt
+alternative_urls: []
+description: null
+resource_type: article
+primary_category: ai-enabled-abuse-and-societal-threats
+secondary_categories:
+- ai-assisted-security-research
+- ai-threat-intelligence
+topics:
+- ai-assisted-security-research/malware-analysis-and-detection
+- ai-threat-intelligence/threat-actor-reporting
+- ai-enabled-abuse-and-societal-threats/abuse-monitoring
+- ai-enabled-abuse-and-societal-threats/ai-enabled-fraud
+tags:
+- malware
+- misuse
+authors: []
+organization: null
+source: netenrich
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: vendor-research
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-fraud
+  - k-malware
+  - k-misuse
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-09-17'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Misc
+      anchor_text: 'FraudGPT: The Villain Avatar of ChatGPT'
+      original_url: https://netenrich.com/blog/fraudgpt-the-villain-avatar-of-chatgpt
+      role: primary
+  imported:
+    title: 'FraudGPT: The Villain Avatar of ChatGPT'
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

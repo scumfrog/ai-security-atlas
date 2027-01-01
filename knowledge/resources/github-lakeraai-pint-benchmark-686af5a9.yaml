@@ -1,0 +1,71 @@
+schema_version: '1.0'
+id: github-lakeraai-pint-benchmark-686af5a9
+title: Lakera PINT Benchmark
+url: https://github.com/lakeraai/pint-benchmark
+alternative_urls: []
+description: The Prompt Injection Test (PINT) Benchmark provides a neutral way to evaluate the performance
+  of a prompt injection detection system, like Lakera Guard, without relying on known public datasets
+  that these tools can use to optimize for evaluation performance.
+resource_type: benchmark
+primary_category: ai-red-teaming-and-evaluation
+secondary_categories:
+- llm-security
+topics:
+- llm-security/prompt-injection
+- ai-red-teaming-and-evaluation/adversarial-benchmarks
+tags:
+- benchmark
+- prompt-injection
+authors: []
+organization: null
+source: github
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-prompt-injection
+  - k-security-benchmark
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2024-07-21'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Evasion
+      - Defensive actions
+      anchor_text: Lakera PINT Benchmark
+      original_url: https://github.com/lakeraai/pint-benchmark
+      role: primary
+  imported:
+    title: Lakera PINT Benchmark
+    description: The Prompt Injection Test (PINT) Benchmark provides a neutral way to evaluate the performance
+      of a prompt injection detection system, like Lakera Guard, without relying on known public datasets
+      that these tools can use to optimize for evaluation performance.
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

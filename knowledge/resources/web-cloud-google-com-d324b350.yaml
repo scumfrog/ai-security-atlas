@@ -1,0 +1,65 @@
+schema_version: '1.0'
+id: web-cloud-google-com-d324b350
+title: Adversarial Misuse of Generative AI
+url: https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai
+alternative_urls: []
+description: null
+resource_type: article
+primary_category: ai-threat-intelligence
+secondary_categories:
+- ai-enabled-abuse-and-societal-threats
+topics:
+- ai-threat-intelligence/threat-actor-reporting
+- ai-enabled-abuse-and-societal-threats/abuse-monitoring
+tags:
+- misuse
+authors: []
+organization: null
+source: google
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: vendor-research
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-misuse
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2025-02-08'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Evasion
+      - Useful links
+      anchor_text: Adversarial Misuse of Generative AI
+      original_url: https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai
+      role: primary
+  imported:
+    title: Adversarial Misuse of Generative AI
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

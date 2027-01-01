@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "HeadingRule": {
+      "additionalProperties": false,
+      "description": "Applies when every listed heading appears, in order, in the upstream heading path.",
+      "properties": {
+        "topics": {
+          "default": [],
+          "items": {
+            "maxLength": 160,
+            "pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
+            "type": "string"
+          },
+          "title": "Topics",
+          "type": "array"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "maxLength": 120,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "threats": {
+          "default": [],
+          "items": {
+            "maxLength": 120,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Threats",
+          "type": "array"
+        },
+        "id": {
+          "maxLength": 120,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "headings": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Headings",
+          "type": "array"
+        },
+        "strength": {
+          "default": "always",
+          "enum": [
+            "always",
+            "fallback"
+          ],
+          "title": "Strength",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "headings"
+      ],
+      "title": "HeadingRule",
+      "type": "object"
+    },
+    "KeywordRule": {
+      "additionalProperties": false,
+      "description": "Applies when any phrase occurs, as whole words, in the title or description.",
+      "properties": {
+        "topics": {
+          "default": [],
+          "items": {
+            "maxLength": 160,
+            "pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
+            "type": "string"
+          },
+          "title": "Topics",
+          "type": "array"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "maxLength": 120,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "threats": {
+          "default": [],
+          "items": {
+            "maxLength": 120,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Threats",
+          "type": "array"
+        },
+        "id": {
+          "maxLength": 120,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "phrases": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Phrases",
+          "type": "array"
+        },
+        "unless": {
+          "default": [],
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Unless",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "phrases"
+      ],
+      "title": "KeywordRule",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Version",
+      "type": "string"
+    },
+    "headings": {
+      "items": {
+        "$ref": "#/$defs/HeadingRule"
+      },
+      "title": "Headings",
+      "type": "array"
+    },
+    "keywords": {
+      "items": {
+        "$ref": "#/$defs/KeywordRule"
+      },
+      "title": "Keywords",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "headings",
+    "keywords"
+  ],
+  "title": "RuleSet",
+  "type": "object"
+}

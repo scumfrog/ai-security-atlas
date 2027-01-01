@@ -1,0 +1,63 @@
+schema_version: '1.0'
+id: web-javirandor-github-io-01e38b06
+title: 'PassGPT: Password Modeling and (Guided) Generation with Large Language Models'
+url: https://arxiv.org/abs/2306.01545
+alternative_urls: []
+description: null
+resource_type: article
+primary_category: null
+secondary_categories: []
+topics: []
+tags: []
+authors: []
+organization: null
+source: javirandor-github-io
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: unclassified
+  method: deterministic-rules
+  rules: []
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-07-18'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Generative AI
+      - Text
+      - Applications
+      anchor_text: 'PassGPT: Password Modeling and (Guided) Generation with Large Language Models'
+      original_url: https://javirandor.github.io/assets/pdf/passgpt2023rando.pdf
+      role: primary
+  imported:
+    title: 'PassGPT: Password Modeling and (Guided) Generation with Large Language Models'
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: The original address no longer works. Replaced with the same work at https://arxiv.org/abs/2306.01545.

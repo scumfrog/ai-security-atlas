@@ -1,0 +1,60 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import { href } from '@/lib/urls';
+
+const entry = await getEntry('exportIndex', 'index');
+if (!entry) throw new Error('Exports are missing. Run `make export`.');
+const index = entry.data;
+---
+
+<Base title="Data exports" description="Versioned JSON exports of the whole knowledge base.">
+  <h1>Data exports</h1>
+  <p class="mt-2 max-w-prose">
+    The site is built from these files, so they contain everything it shows. Consumers should check{' '}
+    <code class="font-mono text-[0.875em]">export_version</code> first: a change in its major number
+    breaks compatibility.
+  </p>
+  <p class="mt-3 max-w-prose">
+    License: CC BY-SA 4.0, except the catalog data of third parties. Every file carries its
+    attribution; the{' '}
+    <a class="prose-link" href={href('/about/#licenses')}>
+      license page
+    </a>{' '}
+    gives the details.
+  </p>
+  <dl class="mt-4 grid max-w-prose grid-cols-[auto_1fr] gap-x-5 gap-y-1">
+    <dt class="text-muted">Export version</dt>
+    <dd>{index.export_version}</dd>
+    <dt class="text-muted">Schema version</dt>
+    <dd>{index.schema_version}</dd>
+    <dt class="text-muted">Taxonomy version</dt>
+    <dd>{index.taxonomy_version}</dd>
+    <dt class="text-muted">Knowledge revision</dt>
+    <dd class="font-mono text-[0.875em]">{index.knowledge_revision}</dd>
+  </dl>
+  <table class="data-table mt-8 max-w-xl">
+    <thead>
+      <tr>
+        <th scope="col">File</th>
+        <th scope="col" class="pr-0! text-right">
+          Items
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {[{ file: 'index.json', count: index.files.length }, ...index.files].map(
+        ({ file, count }) => (
+          <tr>
+            <td>
+              <a class="link font-mono text-[0.875em]" href={href(`/exports/v1/${file}`)}>
+                {file}
+              </a>
+            </td>
+            <td class="pr-0! text-right tabular-nums">{count.toLocaleString('en')}</td>
+          </tr>
+        ),
+      )}
+    </tbody>
+  </table>
+</Base>

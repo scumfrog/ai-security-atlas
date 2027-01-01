@@ -1,0 +1,69 @@
+schema_version: '1.0'
+id: github-nvidia-skillspector-3cd8a35e
+title: SkillSpector
+url: https://github.com/nvidia/skillspector
+alternative_urls: []
+description: Security scanner for AI agent skills. Detect vulnerabilities, malicious patterns, and security
+  risks..
+resource_type: security-tool
+primary_category: agentic-ai-security
+secondary_categories:
+- ai-supply-chain-security
+topics:
+- agentic-ai-security/agent-trust-boundaries
+- ai-supply-chain-security/plugins-and-skills
+tags:
+- agent-skills
+- agents
+authors: []
+organization: null
+source: github
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-agent-security
+  - k-agent-skills
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2026-07-03'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Evasion
+      - Useful links
+      anchor_text: SkillSpector
+      original_url: https://github.com/nvidia/skillspector
+      role: primary
+  imported:
+    title: SkillSpector
+    description: Security scanner for AI agent skills. Detect vulnerabilities, malicious patterns, and
+      security risks..
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

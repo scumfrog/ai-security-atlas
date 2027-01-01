@@ -1,2 +1,18 @@
 .DS_Store
 *.log
+
+# Python
+/.venv/
+*.pyc
+/.pytest_cache/
+/.ruff_cache/
+
+# Web
+/apps/web/node_modules/
+/apps/web/dist/
+/apps/web/.astro/
+/apps/web/test-results/
+/apps/web/playwright-report/
+
+# Generated from knowledge/ by `make export`
+/apps/web/public/exports/

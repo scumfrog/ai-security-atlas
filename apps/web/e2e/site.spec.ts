@@ -1,0 +1,122 @@
+import { expect, items, test } from './fixtures';
+
+interface Resource {
+  id: string;
+  title: string;
+  url: string;
+  primary_category: string | null;
+  secondary_categories: string[];
+}
+const resources = items<Resource>('resources');
+const summary = '[data-summary]';
+
+test('homepage figures match the records', async ({ page }) => {
+  await page.goto('/');
+  const figure = (name: string) =>
+    page.locator('dl > div').filter({ hasText: name }).locator('dd').innerText();
+  expect(
+    Number(await figure('resources').catch(() => page.locator('dl dd').first().innerText())),
+  ).toBe(resources.length);
+  expect(Number(await figure('security domains'))).toBe(items('taxonomy').length);
+});
+
+test('filters combine, live in the address and survive a reload', async ({ page }) => {
+  await page.goto('/resources/');
+  await expect(page.locator('form[data-ready]')).toBeVisible();
+  await page.getByLabel('Security domain').selectOption('llm-security');
+  const expected = resources.filter((r) =>
+    [r.primary_category, ...r.secondary_categories].includes('llm-security'),
+  ).length;
+  await expect(page.locator(summary)).toHaveText(`${expected} of ${resources.length} resources`);
+
+  await page.getByLabel('Type', { exact: true }).selectOption('research-paper');
+  await page.getByLabel('Title, description or tag').fill('injection');
+  await expect(page).toHaveURL(/domain=llm-security.*type=research-paper|q=injection/);
+  const text = await page.locator(summary).innerText();
+  await page.reload();
+  await expect(page.locator(summary)).toHaveText(text);
+  await expect(page.getByLabel('Security domain')).toHaveValue('llm-security');
+
+  await page.getByRole('button', { name: 'Clear filters' }).first().click();
+  await expect(page.locator(summary)).toHaveText(`${resources.length} resources`);
+  await page.goBack();
+  await expect(page.getByLabel('Security domain')).toHaveValue('llm-security');
+});
+
+test('sorting by title reorders the list', async ({ page }) => {
+  await page.goto('/resources/?sort=title');
+  const sorted = resources.map((r) => r.title).sort((a, b) => a.localeCompare(b, 'en'));
+  await expect(page.locator('[data-results] li a').first()).toHaveText(sorted[0] ?? '');
+});
+
+test('an empty result offers a way back', async ({ page }) => {
+  await page.goto('/resources/?q=zzzzqqq');
+  await expect(page.getByText('No resource matches these filters.')).toBeVisible();
+  await page.getByRole('button', { name: 'Clear filters' }).last().click();
+  await expect(page.locator(summary)).toHaveText(`${resources.length} resources`);
+});
+
+test('full-text search finds pages of every kind', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('searchbox').fill('tool poisoning');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/search\/\?q=tool\+poisoning/);
+  await page.getByLabel('Kind').selectOption('Threat');
+  await page.getByRole('link', { name: 'Tool poisoning', exact: true }).click();
+  await expect(page).toHaveURL(/\/threats\/tool-poisoning\/$/);
+});
+
+test('a query is shown as text, never as markup', async ({ page }) => {
+  const attack = '<img src=x onerror=alert(1)>';
+  await page.goto(`/search/?q=${encodeURIComponent(attack)}`);
+  await expect(page.getByRole('status')).toContainText(attack);
+  await expect(page.locator('main img')).toHaveCount(0);
+});
+
+test('an MCP risk leads from the evidence to the framework requirement', async ({ page }) => {
+  await page.goto('/architecture/mcp-integration/');
+  await page.getByRole('link', { name: 'Tool poisoning' }).first().click();
+  for (const step of ['Documented cases', 'Affected components', 'Controls', 'Evaluation tools'])
+    await expect(
+      page.getByRole('heading', { name: new RegExp(`^${step} [1-9]`) }).first(),
+    ).toBeVisible();
+  await page.getByRole('link', { name: 'MCP03:2025 Tool Poisoning' }).last().click();
+  await expect(page).toHaveURL(/\/frameworks\/owasp-mcp-top-10\/#MCP03:2025$/);
+  await expect(page.locator('[id="MCP03:2025"]')).toBeInViewport();
+});
+
+test('resource pages link out safely and show provenance', async ({ page }) => {
+  const resource = resources[0];
+  if (!resource) throw new Error('No resources');
+  await page.goto(`/resources/${resource.id}/`);
+  const link = page.getByRole('link', { name: /^Open on / });
+  await expect(link).toHaveAttribute('href', resource.url);
+  await expect(link).toHaveAttribute('rel', /noopener noreferrer/);
+  await expect(page.getByRole('heading', { name: 'Provenance' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Review history' })).toBeVisible();
+});
+
+test('the theme choice persists', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Dark theme' }).click();
+  await page.goto('/domains/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('pages ask not to be indexed and carry a policy without inline code', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  const policy = await page
+    .locator('meta[http-equiv="content-security-policy"]')
+    .getAttribute('content');
+  expect(policy).toContain("default-src 'none'");
+  expect(policy).not.toContain('unsafe-inline');
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('the whole list can still be read', async ({ page }) => {
+    await page.goto('/resources/');
+    await expect(page.locator('[data-results] > li')).toHaveCount(resources.length);
+  });
+});

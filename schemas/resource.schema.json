@@ -1,0 +1,644 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Classification": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "classified",
+            "unclassified"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "deterministic-rules",
+            "manual",
+            "ai-proposed"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "rules": {
+          "default": [],
+          "items": {
+            "maxLength": 120,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Rules",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "method"
+      ],
+      "title": "Classification",
+      "type": "object"
+    },
+    "Confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "unassessed"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "Evidence": {
+      "enum": [
+        "original-research",
+        "peer-reviewed",
+        "preprint",
+        "official-documentation",
+        "vendor-research",
+        "community-research",
+        "opinion",
+        "security-advisory",
+        "independently-verified",
+        "documented-incident",
+        "unverified",
+        "not-assessed"
+      ],
+      "title": "Evidence",
+      "type": "string"
+    },
+    "ImportedValues": {
+      "additionalProperties": false,
+      "description": "Last values written by the importer; the base of the three-way merge on re-import.",
+      "properties": {
+        "title": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 4000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "ImportedValues",
+      "type": "object"
+    },
+    "LicenseInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "record": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Record",
+          "type": "string"
+        },
+        "resource": {
+          "anyOf": [
+            {
+              "maxLength": 4000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resource"
+        }
+      },
+      "required": [
+        "record"
+      ],
+      "title": "LicenseInfo",
+      "type": "object"
+    },
+    "LifecycleStatus": {
+      "enum": [
+        "active",
+        "historical",
+        "superseded",
+        "deprecated",
+        "unavailable"
+      ],
+      "title": "LifecycleStatus",
+      "type": "string"
+    },
+    "Maturity": {
+      "enum": [
+        "research",
+        "experimental",
+        "production",
+        "unknown"
+      ],
+      "title": "Maturity",
+      "type": "string"
+    },
+    "Origin": {
+      "enum": [
+        "upstream-import",
+        "official-catalog",
+        "ai-generated",
+        "rule-derived",
+        "editorial"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "ResourceProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "statement": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "upstream": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UpstreamProvenance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "imported": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImportedValues"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "origin",
+        "statement"
+      ],
+      "title": "ResourceProvenance",
+      "type": "object"
+    },
+    "ResourceType": {
+      "enum": [
+        "research-paper",
+        "security-tool",
+        "software",
+        "model",
+        "dataset",
+        "benchmark",
+        "framework",
+        "guidance",
+        "advisory",
+        "article",
+        "book",
+        "course",
+        "curated-list",
+        "presentation",
+        "video",
+        "reference"
+      ],
+      "title": "ResourceType",
+      "type": "string"
+    },
+    "ReviewEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "actor": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Actor",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "imported",
+            "created",
+            "updated",
+            "reviewed",
+            "verified",
+            "rejected"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 4000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "date",
+        "actor",
+        "action"
+      ],
+      "title": "ReviewEvent",
+      "type": "object"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "imported",
+        "pending-review",
+        "reviewed",
+        "verified",
+        "needs-update",
+        "rejected"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    },
+    "UpstreamPlacement": {
+      "additionalProperties": false,
+      "description": "One appearance of the resource in the upstream document.",
+      "properties": {
+        "heading_path": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Heading Path",
+          "type": "array"
+        },
+        "anchor_text": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Anchor Text",
+          "type": "string"
+        },
+        "original_url": {
+          "maxLength": 2048,
+          "title": "Original Url",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "primary",
+            "contextual"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "heading_path",
+        "anchor_text",
+        "original_url",
+        "role"
+      ],
+      "title": "UpstreamPlacement",
+      "type": "object"
+    },
+    "UpstreamProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "repository": {
+          "maxLength": 2048,
+          "title": "Repository",
+          "type": "string"
+        },
+        "first_imported_revision": {
+          "pattern": "^[0-9a-f]{40}$",
+          "title": "First Imported Revision",
+          "type": "string"
+        },
+        "first_listed": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Listed"
+        },
+        "present": {
+          "default": true,
+          "title": "Present",
+          "type": "boolean"
+        },
+        "placements": {
+          "items": {
+            "$ref": "#/$defs/UpstreamPlacement"
+          },
+          "minItems": 1,
+          "title": "Placements",
+          "type": "array"
+        }
+      },
+      "required": [
+        "repository",
+        "first_imported_revision",
+        "placements"
+      ],
+      "title": "UpstreamProvenance",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 120,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 400,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "url": {
+      "maxLength": 2048,
+      "title": "Url",
+      "type": "string"
+    },
+    "alternative_urls": {
+      "default": [],
+      "items": {
+        "maxLength": 2048,
+        "type": "string"
+      },
+      "title": "Alternative Urls",
+      "type": "array"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "resource_type": {
+      "$ref": "#/$defs/ResourceType"
+    },
+    "primary_category": {
+      "anyOf": [
+        {
+          "maxLength": 120,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Primary Category"
+    },
+    "secondary_categories": {
+      "default": [],
+      "items": {
+        "maxLength": 120,
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "title": "Secondary Categories",
+      "type": "array"
+    },
+    "topics": {
+      "default": [],
+      "items": {
+        "maxLength": 160,
+        "pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
+        "type": "string"
+      },
+      "title": "Topics",
+      "type": "array"
+    },
+    "tags": {
+      "default": [],
+      "items": {
+        "maxLength": 120,
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "authors": {
+      "default": [],
+      "items": {
+        "maxLength": 4000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Authors",
+      "type": "array"
+    },
+    "organization": {
+      "anyOf": [
+        {
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Organization"
+    },
+    "source": {
+      "maxLength": 120,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "title": "Source",
+      "type": "string"
+    },
+    "publication_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Publication Date"
+    },
+    "publication_date_basis": {
+      "anyOf": [
+        {
+          "enum": [
+            "arxiv-identifier",
+            "iacr-identifier",
+            "url-path",
+            "manual"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Publication Date Basis"
+    },
+    "last_updated": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Updated"
+    },
+    "date_added": {
+      "format": "date",
+      "title": "Date Added",
+      "type": "string"
+    },
+    "last_verified": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Verified"
+    },
+    "review_status": {
+      "$ref": "#/$defs/ReviewStatus"
+    },
+    "lifecycle_status": {
+      "$ref": "#/$defs/LifecycleStatus",
+      "default": "active"
+    },
+    "evidence": {
+      "$ref": "#/$defs/Evidence"
+    },
+    "confidence": {
+      "$ref": "#/$defs/Confidence",
+      "default": "unassessed"
+    },
+    "technical_maturity": {
+      "$ref": "#/$defs/Maturity",
+      "default": "unknown"
+    },
+    "audience": {
+      "default": [],
+      "items": {
+        "enum": [
+          "security-architect",
+          "security-engineer",
+          "appsec-engineer",
+          "red-team",
+          "researcher",
+          "devsecops",
+          "threat-intelligence",
+          "governance"
+        ],
+        "type": "string"
+      },
+      "title": "Audience",
+      "type": "array"
+    },
+    "license": {
+      "$ref": "#/$defs/LicenseInfo"
+    },
+    "classification": {
+      "$ref": "#/$defs/Classification"
+    },
+    "provenance": {
+      "$ref": "#/$defs/ResourceProvenance"
+    },
+    "notes": {
+      "default": [],
+      "items": {
+        "maxLength": 4000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    },
+    "review_history": {
+      "items": {
+        "$ref": "#/$defs/ReviewEvent"
+      },
+      "minItems": 1,
+      "title": "Review History",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "url",
+    "resource_type",
+    "source",
+    "date_added",
+    "review_status",
+    "evidence",
+    "license",
+    "classification",
+    "provenance",
+    "review_history"
+  ],
+  "title": "Resource",
+  "type": "object"
+}

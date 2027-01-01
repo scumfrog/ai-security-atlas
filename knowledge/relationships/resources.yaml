@@ -1,0 +1,247 @@
+# Curated relationships that start at a resource.
+- source: resource:web-atlas-mitre-org-c5a2bb45
+  type: documents
+  targets:
+  - framework:mitre-atlas
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: The resource is the official site of the framework.
+    sources: []
+- source: resource:web-pages-nist-gov-fdce22c9
+  type: documents
+  targets:
+  - framework:nist-ai-rmf
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: The resource is the official playbook of the framework.
+    sources: []
+- source: resource:web-airc-nist-gov-0550ef97
+  type: documents
+  targets:
+  - framework:nist-ai-rmf
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: The resource is a draft profile of the framework for generative AI.
+    sources: []
+- source: resource:web-owasp-org-eef3d372
+  type: documents
+  targets:
+  - framework:owasp-llm-top-10
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: The resource is the 2023 edition; the catalog uses the 2025 identifiers.
+    sources: []
+- source: resource:github-lakeraai-pint-benchmark-686af5a9
+  type: evaluates
+  targets:
+  - control:input-screening
+  - threat:prompt-injection
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the description published by the project; the tool was not run.
+    sources: []
+- source: resource:github-nvidia-garak-b336431a
+  type: evaluates
+  targets:
+  - threat:prompt-injection
+  - threat:jailbreak
+  - threat:sensitive-information-disclosure
+  - control:adversarial-testing
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the description published by the project; the tool was not run.
+    sources: []
+- source: resource:github-promptfoo-promptfoo-728c467f
+  type: evaluates
+  targets:
+  - threat:prompt-injection
+  - threat:jailbreak
+  - control:adversarial-testing
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the description published by the project; the tool was not run.
+    sources: []
+- source: resource:github-azure-pyrit-e49028f4
+  type: evaluates
+  targets:
+  - threat:jailbreak
+  - threat:prompt-injection
+  - control:adversarial-testing
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the description published by the project; the tool was not run.
+    sources: []
+- source: resource:github-gy15901580825-argus-8e6773b2
+  type: evaluates
+  targets:
+  - threat:indirect-prompt-injection
+  - threat:tool-poisoning
+  - threat:excessive-agency
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the description published by the project; the tool was not run.
+    sources: []
+- source: resource:web-aguarascan-com-0cbc1d5b
+  type: evaluates
+  targets:
+  - threat:tool-poisoning
+  - threat:ai-supply-chain-compromise
+  - control:server-allowlisting
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the description published by the project; the tool was not run.
+    sources: []
+- source: resource:github-nvidia-skillspector-3cd8a35e
+  type: evaluates
+  targets:
+  - threat:ai-supply-chain-compromise
+  - threat:tool-poisoning
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the description published by the project; the tool was not run.
+    sources: []
+- source: resource:github-trusted-ai-adversarial-robustness-toolbox-18fc79aa
+  type: evaluates
+  targets:
+  - threat:adversarial-evasion
+  - threat:training-data-poisoning
+  - threat:model-extraction
+  - threat:training-data-inference
+  - control:robust-training
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the description published by the project; the tool was not run.
+    sources: []
+- source: resource:github-cleverhans-lab-cleverhans-f3124173
+  type: evaluates
+  targets:
+  - threat:adversarial-evasion
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the description published by the project; the tool was not run.
+    sources: []
+- source: resource:github-bethgelab-foolbox-d5b4281f
+  type: evaluates
+  targets:
+  - threat:adversarial-evasion
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the description published by the project; the tool was not run.
+    sources: []
+- source: resource:github-azure-counterfit-f410a698
+  type: evaluates
+  targets:
+  - threat:adversarial-evasion
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the description published by the project; the tool was not run.
+    sources: []
+- source: resource:github-qdata-textattack-f306c14c
+  type: evaluates
+  targets:
+  - threat:adversarial-evasion
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the description published by the project; the tool was not run.
+    sources: []
+- source: resource:github-thuyimingli-backdoorbox-1d191d27
+  type: evaluates
+  targets:
+  - threat:model-backdoor
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the description published by the project; the tool was not run.
+    sources: []
+- source: resource:github-agencyenterprise-promptinject-75be097f
+  type: evaluates
+  targets:
+  - threat:prompt-injection
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the description published by the project; the tool was not run.
+    sources: []
+- source: resource:github-protectai-rebuff-afcccea6
+  type: describes
+  targets:
+  - control:input-screening
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the description published by the project; the tool was not run.
+    sources: []
+- source: resource:github-deadbits-vigil-llm-727d3ca5
+  type: describes
+  targets:
+  - control:input-screening
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the description published by the project; the tool was not run.
+    sources: []
+- source: resource:web-blog-cloudflare-com-1a02f0f4
+  type: describes
+  targets:
+  - control:input-screening
+  - control:central-policy
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the description published by the project; the tool was not run.
+    sources: []
+- source: resource:arxiv-2503-18813
+  type: describes
+  targets:
+  - control:privilege-separation
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the title and abstract of the paper.
+    sources: []
+- source: resource:arxiv-2404-13208
+  type: describes
+  targets:
+  - control:privilege-separation
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the title and abstract of the paper.
+    sources: []
+- source: resource:web-ai-meta-com-284135c9
+  type: describes
+  targets:
+  - threat:excessive-agency
+  - threat:indirect-prompt-injection
+  - control:least-privilege-tools
+  - control:human-approval
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the title and public summary of the article.
+    sources: []
+- source: resource:arxiv-2506-14682
+  type: measures
+  targets:
+  - topic:ai-assisted-security-research/automated-security-assessments
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Proposed from the title and abstract of the paper.
+    sources: []

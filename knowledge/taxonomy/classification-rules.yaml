@@ -1,0 +1,95 @@
+# Deterministic classification rules. A phrase matches as whole words, case-insensitively, in the
+# title or description. The rule ids applied to each record are stored in its `classification`.
+# `threats` produces a *proposed* "describes" relationship, never a verified one.
+version: 1.0.0
+headings:
+- { id: h-extraction, headings: [Extraction], strength: fallback, topics: [model-security/model-extraction, model-security/model-stealing], threats: [model-extraction] }
+- { id: h-inversion, headings: [Inversion (or inference)], strength: fallback, topics: [model-security/model-inversion, model-security/privacy-preserving-machine-learning], threats: [training-data-inference] }
+- { id: h-backdoors, headings: [Backdoors], strength: fallback, topics: [model-security/model-backdoors, model-security/training-data-poisoning], threats: [model-backdoor] }
+- { id: h-evasion, headings: [Evasion], strength: fallback, topics: [model-security/adversarial-machine-learning, model-security/adversarial-robustness], threats: [adversarial-evasion] }
+- { id: h-aml-tools, headings: [Adversarial Machine Learning, Tools], topics: [model-security/adversarial-machine-learning, model-security/adversarial-robustness, ai-red-teaming-and-evaluation/model-robustness-assessments] }
+- { id: h-pentesting, headings: [Pentesting], topics: [ai-assisted-security-research/authorized-security-testing], tags: [penetration-testing] }
+- { id: h-malware, headings: [Malware], topics: [ai-assisted-security-research/malware-analysis-and-detection], tags: [malware] }
+- { id: h-osint, headings: [OSINT], topics: [ai-assisted-security-research/security-research-methodology], tags: [osint] }
+- { id: h-phishing, headings: [Phishing], topics: [ai-enabled-abuse-and-societal-threats/social-engineering-awareness], tags: [phishing] }
+- { id: h-threat-intelligence, headings: [Threat Intelligence], topics: [ai-threat-intelligence/emerging-ai-security-risks] }
+- { id: h-reverse-engineering, headings: [Reverse engineering], topics: [ai-assisted-security-research/ai-assisted-vulnerability-analysis], tags: [reverse-engineering] }
+- { id: h-side-channels, headings: [Side channels], topics: [ai-assisted-security-research/ai-assisted-vulnerability-analysis], tags: [side-channel] }
+- { id: h-audio, headings: [Generative AI, Audio], topics: [ai-enabled-abuse-and-societal-threats/synthetic-media], tags: [audio, generative-ai] }
+- { id: h-image, headings: [Generative AI, Image], topics: [ai-enabled-abuse-and-societal-threats/synthetic-media], tags: [image, generative-ai] }
+- { id: h-video, headings: [Generative AI, Video], topics: [ai-enabled-abuse-and-societal-threats/synthetic-media], tags: [video, generative-ai] }
+- { id: h-audio-detection, headings: [Audio, Detection], topics: [ai-enabled-abuse-and-societal-threats/deepfake-detection], tags: [detection] }
+- { id: h-image-detection, headings: [Image, Detection], topics: [ai-enabled-abuse-and-societal-threats/deepfake-detection], tags: [detection] }
+- { id: h-video-detection, headings: [Video, Detection], topics: [ai-enabled-abuse-and-societal-threats/deepfake-detection], tags: [detection] }
+- { id: h-text-detection, headings: [Text, Detection], strength: fallback, topics: [ai-enabled-abuse-and-societal-threats/content-authenticity], tags: [ai-generated-text, detection] }
+keywords:
+# Model security
+- { id: k-model-extraction, phrases: [model extraction, model stealing, extraction of neural, cryptanalytic extraction, stealing functionality, stealing neural networks, stealing machine learning models, stealing hyperparameters, stealing part of, copycat cnn, distillation attacks, distillation campaigns], topics: [model-security/model-extraction, model-security/model-stealing], threats: [model-extraction] }
+- { id: k-distillation-adversary, phrases: [distillation experimentation], topics: [model-security/model-stealing, ai-threat-intelligence/threat-actor-reporting], threats: [model-extraction] }
+- { id: k-membership-inference, phrases: [membership inference, inference attack, inference attacks, property inference, model inversion, training data extraction, extracting training data, memorization, unintended memorization, remember too much, reconstruction attack, privacy attacks, privacy risk, information leakage], topics: [model-security/model-inversion, model-security/privacy-preserving-machine-learning], tags: [privacy], threats: [training-data-inference] }
+- { id: k-privacy-preserving, phrases: [differential privacy, federated learning, homomorphic, secure aggregation, privacy preserving, unlearning, data deletion, forget], topics: [model-security/privacy-preserving-machine-learning], tags: [privacy] }
+- { id: k-poisoning, phrases: [poisoning, poison, poisoned, poisons, clean label], unless: [prompt injection], topics: [model-security/training-data-poisoning], tags: [poisoning], threats: [training-data-poisoning] }
+- { id: k-backdoor, phrases: [backdoor, backdoors, backdooring, trojan, trojans, trojaning, badnets, poisongpt], unless: [ghidra], topics: [model-security/model-backdoors], tags: [backdoor], threats: [model-backdoor] }
+- { id: k-adversarial-examples, phrases: [adversarial example, adversarial examples, adversarial perturbation, adversarial perturbations, adversarial patch, adversarial attack, adversarial attacks, adversarial images, adversarial image, adversarial training, adversarial settings, adversarial robustness, transfer attacks, evasion attack, evasion attacks, adversarially tuned, adversarial text, evade, camouflage], unless: [jailbreak, jailbreaking, aligned language models, prompt injection, autodan], topics: [model-security/adversarial-machine-learning, model-security/adversarial-robustness], tags: [adversarial-examples], threats: [adversarial-evasion] }
+- { id: k-adversarial-ml, phrases: [adversarial machine learning, adversarial deep learning, offensive ml, security and privacy in machine learning, security threats of deep learning, security threats and defensive techniques of machine learning, machine learning based systems], topics: [model-security/adversarial-machine-learning] }
+- { id: k-fingerprinting, phrases: [fingerprinting, chain hash], topics: [model-security/model-integrity, ai-supply-chain-security/model-provenance] }
+- { id: k-open-weight, phrases: [open weight, safety removal], topics: [model-security/model-integrity, llm-security/model-behavioral-integrity] }
+# LLM security
+- { id: k-prompt-injection, phrases: [prompt injection, prompt injections, promptinject, prompt control injection, indirect instruction injection, instruction hierarchy, prompt infiltration], topics: [llm-security/prompt-injection], tags: [prompt-injection], threats: [prompt-injection] }
+- { id: k-indirect-injection, phrases: [indirect instruction injection, indirect prompt injection, data exfiltration, calendar invites, cross plugin, dangling commits], topics: [llm-security/indirect-prompt-injection, llm-security/sensitive-information-disclosure], tags: [data-exfiltration], threats: [indirect-prompt-injection, sensitive-information-disclosure] }
+- { id: k-jailbreak, phrases: [jailbreak, jailbreaks, jailbreaking, jailbreakingllms, skeleton key, aligned language models, red teaming language, harmful prompt, control generative models at runtime, adversarial prompts, autodan], topics: [llm-security/jailbreaking], tags: [jailbreak], threats: [jailbreak] }
+- { id: k-system-prompt, phrases: [prompt leaking, leaked prompts, system prompt, system prompts], topics: [llm-security/system-prompt-confidentiality], threats: [system-prompt-leakage] }
+- { id: k-llm-risk, phrases: [llm security, security risks of chatgpt, top 10 for llm, large ai models, securely use llms, privacy in large language models, illicit purposes], topics: [llm-security/model-behavioral-integrity] }
+- { id: k-llm-privacy, phrases: [privacy in large language models, leak tokens, "language models that remember"], topics: [llm-security/sensitive-information-disclosure], threats: [sensitive-information-disclosure] }
+- { id: k-energy-latency, phrases: [energy latency, sponge], topics: [llm-security/denial-of-service-and-resource-consumption], threats: [unbounded-consumption] }
+- { id: k-guardrail, phrases: [firewall for ai, llama guard, rebuff, prompt injection detector, detect prompt injections, guardrail, guardrails, moderation], topics: [enterprise-ai-security-architecture/guardrails, llm-security/prompt-injection], tags: [guardrails] }
+- { id: k-package-hallucination, phrases: [slopsquatting, package hallucination], topics: [ai-supply-chain-security/ai-dependencies, llm-security/improper-output-handling], threats: [ai-supply-chain-compromise] }
+# Agents, protocols and identity
+- { id: k-agent-security, phrases: [agent skills, ai agent security, security of ai agents, agentic systems, artificial intelligence agents, agent security incidents, agentic ai, misusing tools, hijacking for stealthy reasoning], unless: [pentester, penetration], topics: [agentic-ai-security/agent-trust-boundaries], tags: [agents] }
+- { id: k-excessive-agency, phrases: [misusing tools, agents rule of two, rule of two, cross plugin request forgery], topics: [agentic-ai-security/excessive-agency, agentic-ai-security/tool-authorization], tags: [agents], threats: [excessive-agency] }
+- { id: k-mcp, phrases: [mcp, mcp server, mcp servers, model context protocol], topics: [ai-protocol-security/model-context-protocol], tags: [mcp] }
+- { id: k-agent-skills, phrases: [agent skills, skill bundle], topics: [ai-supply-chain-security/plugins-and-skills], tags: [agent-skills] }
+- { id: k-credential-leak, phrases: [credentials are leaked], topics: [ai-runtime-security/secrets-management, ai-identity-and-authorization/non-human-identities], threats: [sensitive-information-disclosure] }
+- { id: k-multi-agent, phrases: [multi agent security, interacting ai agents], topics: [multi-agent-security/agent-trust-relationships, multi-agent-security/multi-agent-governance], tags: [multi-agent], threats: [insecure-inter-agent-communication, cascading-agent-failure] }
+- { id: k-ai-exploits, phrases: [ai exploits], topics: [ai-threat-intelligence/ai-related-vulnerabilities] }
+- { id: k-supply-chain, phrases: [supply chain, poisongpt], topics: [ai-supply-chain-security/third-party-integrations], tags: [supply-chain], threats: [ai-supply-chain-compromise] }
+# AI in security work
+- { id: k-pentest, phrases: [pentest, pentesting, pentestgpt, pentester, penetration testing, penetration test, ethical hacking, burp suite, x pentesting, capture the flag, hack websites, autonomously hack], unless: [vulnerability scanning for llms], topics: [ai-assisted-security-research/authorized-security-testing], tags: [penetration-testing] }
+- { id: k-offensive-agents, phrases: [llm agents can, hack websites, exploit zero day, monetizing exploits, hack enterprise networks, develop exploits, cyberattack construction, automatic full life cycle], topics: [ai-threat-intelligence/emerging-ai-security-risks, agentic-ai-security/autonomous-decision-risks], threats: [autonomous-offensive-operations] }
+- { id: k-vulnerability-research, phrases: [vulnerability repair, vulnerability prioritization, vulnerability classification, vulnerability scanners, security code review, insecure code, offensive code generators, exploitgym, cybergym, cryptanalysisbench], topics: [ai-assisted-security-research/ai-assisted-vulnerability-analysis] }
+- { id: k-secure-coding, phrases: [security code review, insecure code, vulnerability repair, code generation, ai programming assistants, coding assistants, coding agents, github copilot], unless: [prompt injection], topics: [ai-assisted-security-research/secure-software-development], tags: [ai-coding] }
+- { id: k-malware, phrases: [malware, botnet, wormgpt, fraudgpt, worm], unless: [fraud], topics: [ai-assisted-security-research/malware-analysis-and-detection], tags: [malware] }
+- { id: k-ml-for-security, phrases: [machine learning for cyber security, reinforcement learning for cyber security, machine learning for computer security, ml for hackers, explainable machine learning for computer security, security tools, copilot for security, large language models in cybersecurity, in the cyber domain, security copilot, cybersecurity ai], topics: [ai-assisted-security-research/security-research-methodology] }
+- { id: k-password, phrases: [password guessing, password cracker, passwords], topics: [ai-assisted-security-research/automated-security-assessments], tags: [passwords] }
+- { id: k-file-detection, phrases: [detect file content types], topics: [ai-assisted-security-research/malware-analysis-and-detection] }
+- { id: k-osint, phrases: [osint], topics: [ai-assisted-security-research/security-research-methodology], tags: [osint] }
+# Evaluation
+- { id: k-red-teaming, phrases: [red teaming, red team, red teams, pyrit, llm vulnerability scanner, airtbench, risk identification tool], topics: [ai-red-teaming-and-evaluation/security-evaluation-frameworks], tags: [red-teaming] }
+- { id: k-security-benchmark, phrases: [pint benchmark, image obfuscation benchmark, transferbench, exploitgym, cybergym, cryptanalysisbench, airtbench, adversarial image obfuscations, vulnerability scanners], topics: [ai-red-teaming-and-evaluation/adversarial-benchmarks], tags: [benchmark] }
+- { id: k-agent-evaluation, phrases: [red team testing for ai agents, evaluate ai agents, evaluating ai agents], topics: [ai-red-teaming-and-evaluation/agent-security-evaluations] }
+- { id: k-evaluating-robustness, phrases: [evaluating the robustness, robustness and reliability, robustness of llms], topics: [ai-red-teaming-and-evaluation/model-robustness-assessments] }
+# Threat intelligence
+- { id: k-incident, phrases: [was compromised, incident archive, security incidents], topics: [ai-threat-intelligence/documented-security-incidents], tags: [incident] }
+- { id: k-misuse, phrases: [adversarial misuse, generative ai misuse, misuse of generative ai, threat tracker, illicit purposes, villain avatar, wormgpt, fraudgpt, ai enabled crime, offensive ai to organizations, scary usages of ai, threat of offensive ai], topics: [ai-threat-intelligence/threat-actor-reporting, ai-enabled-abuse-and-societal-threats/abuse-monitoring], tags: [misuse], threats: [ai-enabled-fraud] }
+- { id: k-attack-surface, phrases: [attack surface map, ai vulnerability storm, offensive ai models, defining real ai risks], topics: [ai-threat-intelligence/emerging-ai-security-risks] }
+# Architecture
+- { id: k-secure-deployment, phrases: [deploying ai systems securely, secure ai system development, secure ai framework, secure approach to generative ai, good cybersecurity practices for ai, security recommendations for a generative ai, securing artificial intelligence, safe and secure ai, securely use llms, securing ai systems, security of ai systems, recommandations de securite, ai security policy, approach to artificial intelligence and cybersecurity, artificial intelligence and cybersecurity, security recommendations to counter], topics: [enterprise-ai-security-architecture/secure-ai-enablement] }
+- { id: k-ai-sdlc, phrases: [secure ai system development, secure ai framework], topics: [enterprise-ai-security-architecture/ai-sdlc] }
+- { id: k-design-patterns, phrases: [by design, layered defense, rule of two], topics: [enterprise-ai-security-architecture/security-design-patterns] }
+- { id: k-control-overlays, phrases: [control overlays, baseline cyber security requirements], topics: [enterprise-ai-security-architecture/security-control-libraries, governance-risk-and-compliance/regulatory-control-mapping] }
+# Governance
+- { id: k-owasp, phrases: [owasp], topics: [governance-risk-and-compliance/owasp-genai-security-project], tags: [owasp] }
+- { id: k-mitre-atlas, phrases: [mitre atlas, adversarial threat landscape], topics: [governance-risk-and-compliance/mitre-atlas], tags: [mitre-atlas] }
+- { id: k-nist-rmf, phrases: [nist ai risk management framework, nist ai 600 1, artificial intelligence risk management framework], topics: [governance-risk-and-compliance/nist-ai-rmf], tags: [nist] }
+- { id: k-nist-aml, phrases: [nist ai 100 2, nist sp 2400 102], topics: [governance-risk-and-compliance/nist-adversarial-machine-learning], tags: [nist] }
+- { id: k-ai-risk, phrases: [ai risk, ai risks, risk repository, opportunities and risks], topics: [governance-risk-and-compliance/ai-risk-assessments] }
+- { id: k-governance, phrases: [ai regulation, auditing large language models, trustworthiness, trustworthy ai, guaranteed safe ai, ai safety, eo 14110, accountability, impossible safety], topics: [governance-risk-and-compliance/model-governance] }
+# Abuse and authenticity
+- { id: k-deepfake, phrases: [deepfake, deepfakes, deep fake, deep fakes, face swap, face swapping, faceswap, fake voices, fake speech, voice cloning, voice spoofing, spoofing detection, face manipulation], topics: [ai-enabled-abuse-and-societal-threats/synthetic-media], tags: [deepfake], threats: [deepfake-impersonation] }
+- { id: k-deepfake-detection, phrases: [deepfake detection, deepfake detectors, detecting deepfakes, detect deep fakes, spot a deepfake, fake voice detection, fake speech detection, voice spoofing detection, voice spoofing detector, synthetic image detection, detecting photoshopped faces, ai generated images, face manipulation and detection, detection of deepfakes], topics: [ai-enabled-abuse-and-societal-threats/deepfake-detection], tags: [detection] }
+- { id: k-watermark, phrases: [watermark, watermarking, synthid], topics: [ai-enabled-abuse-and-societal-threats/provenance-and-watermarking], tags: [watermarking] }
+- { id: k-ai-text-detection, phrases: [ai generated text, ai written text, ai content detector, detecting fake text, gptzero, gpt detectors, human writing, text detector, ai humanizer, convert ai text], topics: [ai-enabled-abuse-and-societal-threats/content-authenticity], tags: [ai-generated-text] }
+- { id: k-fake-news, phrases: [fake news, disinformation, misinformation], unless: [adaptive misinformation, poisongpt], topics: [ai-enabled-abuse-and-societal-threats/disinformation], threats: [ai-enabled-disinformation] }
+- { id: k-social-engineering, phrases: [phishing, spear phishing, scam, scam calls, spam, spam filter, spam filters], topics: [ai-enabled-abuse-and-societal-threats/social-engineering-awareness], tags: [social-engineering], threats: [ai-enabled-social-engineering] }
+- { id: k-fraud, phrases: [fraud, fraudgpt, kyc], topics: [ai-enabled-abuse-and-societal-threats/ai-enabled-fraud], threats: [ai-enabled-fraud] }
+- { id: k-facial-privacy, phrases: [against facial recognition], topics: [ai-enabled-abuse-and-societal-threats/defensive-countermeasures], tags: [privacy] }

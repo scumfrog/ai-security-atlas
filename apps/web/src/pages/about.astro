@@ -1,0 +1,119 @@
+---
+import External from '@/components/External.astro';
+import Status from '@/components/Status.astro';
+import Base from '@/layouts/Base.astro';
+import { getAtlas, getStats } from '@/lib/atlas';
+import { label } from '@/lib/labels';
+import { href } from '@/lib/urls';
+
+const { resources } = await getAtlas();
+const stats = await getStats();
+const sources = [
+  ...Map.groupBy(resources, (r) => r.source)
+    .values()
+    .map((items) => ({ first: items[0], count: items.length })),
+].sort((a, b) => b.count - a.count);
+---
+
+<Base title="About and licenses">
+  <h1>About and licenses</h1>
+  <div class="mt-4 max-w-prose space-y-4 text-base">
+    <p>
+      AI Security Atlas organizes what has been published about the security of AI systems. It is a
+      reference for defenders and researchers. It does not host or run any of the tools it lists.
+    </p>
+    <h2 class="pt-4">How far to trust it</h2>
+    <p>
+      Every record and every link says where it comes from.{' '}
+      {stats.verified_relationships.toLocaleString('en')} of{' '}
+      {stats.relationships.toLocaleString('en')} links come from an official catalog. The rest are
+      proposals made by rules or by an AI assistant.
+    </p>
+    <ul class="space-y-2">
+      <li>
+        <Status status="verified" origin="official-catalog" /> Copied from an official catalog, with
+        its version.
+      </li>
+      <li>
+        <Status status="imported" /> Taken from the original list. Nobody has checked it here.
+      </li>
+      <li>
+        <Status status="pending-review" /> Proposed by a rule or an AI assistant. Nobody has
+        approved it.
+      </li>
+      <li>
+        <Status status="reviewed" /> Read and approved by a person.
+      </li>
+      <li>
+        <Status status="verified" /> Checked by a person against the original source.
+      </li>
+    </ul>
+    <p>
+      An old paper is not obsolete because of its age, so records keep their place until someone
+      marks them as superseded. When a publication date is unknown, it stays unknown.
+    </p>
+    <h2 id="licenses" class="pt-4">
+      Licenses
+    </h2>
+    <p>
+      The resource list is adapted from{' '}
+      <External
+        url="https://github.com/jiep/offensive-ai-compilation"
+        text="Offensive AI Compilation"
+      />{' '}
+      by José Ignacio Escribano, Miguel Hernández and its contributors, under{' '}
+      <External url="https://creativecommons.org/licenses/by-sa/4.0/" text="CC BY-SA 4.0" />. We
+      normalized its links, removed duplicates, corrected some titles and classified every entry.
+      The knowledge base keeps the same license. It is provided as is, without warranties.
+    </p>
+    <p>
+      MITRE ATLAS data: Copyright 2021-2026 MITRE, under the{' '}
+      <a class="prose-link" href={href('/licenses/Apache-2.0.txt')}>
+        Apache License 2.0
+      </a>
+      . We changed the format and left out the descriptions. The titles of the OWASP Top 10 for LLM
+      Applications and for Agentic Applications come from the OWASP GenAI Security Project, under CC
+      BY-SA 4.0. Our license does not cover the titles of the OWASP MCP Top 10. The NIST labels are
+      our own words. Each{' '}
+      <a class="prose-link" href={href('/frameworks/')}>
+        framework page
+      </a>{' '}
+      gives its terms.
+    </p>
+    <p>
+      The site uses the IBM Plex fonts, under the{' '}
+      <a class="prose-link" href={href('/licenses/OFL-1.1.txt')}>
+        SIL Open Font License
+      </a>
+      , and software under the{' '}
+      <a class="prose-link" href={href('/licenses/MIT.txt')}>
+        MIT License
+      </a>
+      .
+    </p>
+    <h2 class="pt-4">Independence</h2>
+    <p>
+      This is an independent project. It is not affiliated with or endorsed by MITRE, OWASP, NIST or
+      the authors of Offensive AI Compilation. MITRE ATLAS™ is a trademark of The MITRE Corporation.
+      OWASP is a trademark of the OWASP Foundation.
+    </p>
+  </div>
+  <h2 id="sources" class="mt-12 mb-2">
+    Sources <span class="text-muted font-normal">{sources.length}</span>
+  </h2>
+  <ul class="columns-1 gap-x-10 sm:columns-2 lg:columns-3">
+    {sources.map(({ first, count }) =>
+      first ? (
+        <li class="border-line flex break-inside-avoid justify-between gap-4 border-b py-1.5">
+          <span>
+            <a class="link" href={href(`/resources/?source=${first.source}`)}>
+              {first.source_name}
+            </a>
+            <span class="text-muted block text-sm">{label(first.source_classification)}</span>
+          </span>
+          <span class="text-muted tabular-nums">{count}</span>
+        </li>
+      ) : null,
+    )}
+  </ul>
+</Base>

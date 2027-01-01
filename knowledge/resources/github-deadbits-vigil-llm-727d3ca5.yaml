@@ -1,0 +1,69 @@
+schema_version: '1.0'
+id: github-deadbits-vigil-llm-727d3ca5
+title: Vigil
+url: https://github.com/deadbits/vigil-llm
+alternative_urls: []
+description: Detect prompt injections, jailbreaks, and other potentially risky Large Language Model (LLM)
+  inputs.
+resource_type: security-tool
+primary_category: llm-security
+secondary_categories:
+- enterprise-ai-security-architecture
+topics:
+- llm-security/jailbreaking
+- llm-security/prompt-injection
+- enterprise-ai-security-architecture/guardrails
+tags:
+- guardrails
+- jailbreak
+- prompt-injection
+authors: []
+organization: null
+source: github
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-guardrail
+  - k-jailbreak
+  - k-prompt-injection
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2024-02-25'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Misc
+      anchor_text: Vigil
+      original_url: https://github.com/deadbits/vigil-llm
+      role: primary
+  imported:
+    title: Vigil
+    description: Detect prompt injections, jailbreaks, and other potentially risky Large Language Model
+      (LLM) inputs.
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

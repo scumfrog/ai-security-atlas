@@ -1,0 +1,62 @@
+schema_version: '1.0'
+id: web-cyber-gouv-fr-18171a28
+title: 'ANSSI: Recommandations De Sécurité Pour Un Système d''IA Générative (Security Recommendations
+  for a Generative AI System)'
+url: https://cyber.gouv.fr/sites/default/files/document/Recommandations_de_s%C3%A9curit%C3%A9_pour_un_syst%C3%A8me_d_IA_g%C3%A9n%C3%A9rative.pdf
+alternative_urls: []
+description: null
+resource_type: guidance
+primary_category: enterprise-ai-security-architecture
+secondary_categories: []
+topics:
+- enterprise-ai-security-architecture/secure-ai-enablement
+tags: []
+authors: []
+organization: null
+source: anssi
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: official-documentation
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-secure-deployment
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2024-05-12'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Misc
+      anchor_text: ':fr: ANSSI: Recommandations De Sécurité Pour Un Système d''IA Générative (Security
+        Recommendations for a Generative AI System)'
+      original_url: https://cyber.gouv.fr/sites/default/files/document/Recommandations_de_s%C3%A9curit%C3%A9_pour_un_syst%C3%A8me_d_IA_g%C3%A9n%C3%A9rative.pdf
+      role: primary
+  imported:
+    title: 'ANSSI: Recommandations De Sécurité Pour Un Système d''IA Générative (Security Recommendations
+      for a Generative AI System)'
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

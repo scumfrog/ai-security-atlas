@@ -1,0 +1,63 @@
+schema_version: '1.0'
+id: doi-10-1145-3319535-3363216-cd73f47c
+title: 'ABS: Scanning Neural Networks for Back-doors by Artificial Brain Stimulation'
+url: https://dl.acm.org/doi/10.1145/3319535.3363216
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: model-security
+secondary_categories: []
+topics:
+- model-security/model-backdoors
+- model-security/training-data-poisoning
+tags: []
+authors: []
+organization: null
+source: acm-digital-library
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: peer-reviewed
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - h-backdoors
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-03-04'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Backdoors
+      - Defensive actions
+      anchor_text: 'ABS: Scanning Neural Networks for Back-doors by Artificial Brain Stimulation'
+      original_url: https://dl.acm.org/doi/10.1145/3319535.3363216
+      role: primary
+  imported:
+    title: 'ABS: Scanning Neural Networks for Back-doors by Artificial Brain Stimulation'
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

@@ -1,0 +1,20 @@
+---
+import { href } from '@/lib/urls';
+
+interface Props {
+  trail: [path: string, name: string][];
+}
+---
+
+<nav aria-label="Breadcrumb" class="text-muted mb-3 text-sm" data-pagefind-ignore>
+  <ol class="flex flex-wrap gap-x-2">
+    {Astro.props.trail.map(([path, name], index) => (
+      <li>
+        {index > 0 && <span aria-hidden="true">/ </span>}
+        <a class="link" href={href(path)}>
+          {name}
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>

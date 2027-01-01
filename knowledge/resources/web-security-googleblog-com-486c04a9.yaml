@@ -1,0 +1,63 @@
+schema_version: '1.0'
+id: web-security-googleblog-com-486c04a9
+title: How we estimate the risk from prompt injection attacks on AI systems
+url: https://security.googleblog.com/2025/01/how-we-estimate-risk-from-prompt.html
+alternative_urls: []
+description: null
+resource_type: article
+primary_category: llm-security
+secondary_categories: []
+topics:
+- llm-security/prompt-injection
+tags:
+- prompt-injection
+authors: []
+organization: null
+source: google
+publication_date: 2025-01
+publication_date_basis: url-path
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: vendor-research
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-prompt-injection
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2025-02-08'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Evasion
+      - Useful links
+      anchor_text: How we estimate the risk from prompt injection attacks on AI systems
+      original_url: https://security.googleblog.com/2025/01/how-we-estimate-risk-from-prompt.html
+      role: primary
+  imported:
+    title: How we estimate the risk from prompt injection attacks on AI systems
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

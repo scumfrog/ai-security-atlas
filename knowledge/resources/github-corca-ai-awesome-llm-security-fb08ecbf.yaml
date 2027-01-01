@@ -1,0 +1,59 @@
+schema_version: '1.0'
+id: github-corca-ai-awesome-llm-security-fb08ecbf
+title: Awesome LLM Security
+url: https://github.com/corca-ai/awesome-llm-security
+alternative_urls: []
+description: A curation of awesome tools, documents and projects about LLM Security.
+resource_type: curated-list
+primary_category: llm-security
+secondary_categories: []
+topics:
+- llm-security/model-behavioral-integrity
+tags: []
+authors: []
+organization: null
+source: github
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-llm-risk
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2025-01-05'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Misc
+      anchor_text: Awesome LLM Security
+      original_url: https://github.com/corca-ai/awesome-llm-security
+      role: primary
+  imported:
+    title: Awesome LLM Security
+    description: A curation of awesome tools, documents and projects about LLM Security.
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

@@ -1,0 +1,62 @@
+schema_version: '1.0'
+id: arxiv-2303-11156
+title: Can AI-Generated Text be Reliably Detected?
+url: https://arxiv.org/abs/2303.11156
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: ai-enabled-abuse-and-societal-threats
+secondary_categories: []
+topics:
+- ai-enabled-abuse-and-societal-threats/content-authenticity
+tags:
+- ai-generated-text
+authors: []
+organization: null
+source: arxiv
+publication_date: 2023-03
+publication_date_basis: arxiv-identifier
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: preprint
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-ai-text-detection
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-03-24'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Generative AI
+      - Text
+      - Detection
+      anchor_text: Can AI-Generated Text be Reliably Detected?
+      original_url: https://arxiv.org/abs/2303.11156
+      role: primary
+  imported:
+    title: Can AI-Generated Text be Reliably Detected?
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

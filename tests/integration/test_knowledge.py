@@ -1,0 +1,133 @@
+"""The real knowledge base is valid, and the validator catches what it must."""
+
+from copy import copy
+
+import pytest
+from jsonschema import Draft202012Validator
+
+from pipelines import models as m
+from pipelines.paths import Layout
+from pipelines.reporting import export, schemas
+from pipelines.reporting.graph import compile_edges
+from pipelines.store import Knowledge, load_yaml
+from pipelines.validation import checks
+
+
+def test_repository_is_valid(knowledge: Knowledge) -> None:
+    assert checks.validate(knowledge) == []
+
+
+def test_published_schemas_match_the_models_and_the_data() -> None:
+    layout = Layout()
+    assert schemas.run(layout.schemas, check=True) == []
+    validator = Draft202012Validator(load_yaml(layout.schemas / "resource.schema.json"))
+    for path in sorted((layout.knowledge / "resources").glob("*.yaml"))[::20]:
+        validator.validate(load_yaml(path))
+
+
+def test_taxonomy_has_the_fifteen_domains(knowledge: Knowledge) -> None:
+    assert [d.number for d in knowledge.taxonomy.domains] == list(range(1, 16))
+
+
+def broken(knowledge: Knowledge, **attributes: object) -> Knowledge:
+    other = copy(knowledge)
+    for name, value in attributes.items():
+        setattr(other, name, value)
+    return other
+
+
+def test_duplicate_identifiers_fail(knowledge: Knowledge) -> None:
+    twice = broken(knowledge, threats=[*knowledge.threats, knowledge.threats[0]])
+    assert any("duplicate identifier" in p for p in checks.validate(twice))
+
+
+def test_dangling_relationships_fail(knowledge: Knowledge) -> None:
+    group = knowledge.relationships[0].model_copy(update={"targets": ["threat:missing"]})
+    problems = checks.validate(broken(knowledge, relationships=[group]))
+    assert any("unknown entity 'threat:missing'" in p for p in problems)
+
+
+def test_unknown_taxonomy_identifiers_fail(knowledge: Knowledge) -> None:
+    path, record = knowledge.resource_files[0]
+    bad = record.model_copy(update={"topics": ["nowhere/nothing"]})
+    problems = checks.validate(broken(knowledge, resource_files=[(path, bad)]))
+    assert any("unknown topic" in p for p in problems)
+
+
+@pytest.mark.parametrize("status", [m.ReviewStatus.REVIEWED, m.ReviewStatus.VERIFIED])
+def test_machine_content_cannot_claim_a_review(
+    knowledge: Knowledge, status: m.ReviewStatus
+) -> None:
+    threat = knowledge.threats[0].model_copy(update={"review_status": status})
+    problems = checks.validate(broken(knowledge, threats=[threat, *knowledge.threats[1:]]))
+    assert any("cannot be" in p for p in problems)
+
+
+def test_exports_are_deterministic_and_consistent(knowledge: Knowledge) -> None:
+    first, second = export.build(knowledge), export.build(knowledge)
+    assert first == second
+    stats = first["stats.json"]["items"][0]
+    published = [r for r in knowledge.resources if r.review_status is not m.ReviewStatus.REJECTED]
+    assert stats["resources"] == len(published) == first["resources.json"]["count"]
+    primary = sum(d["primary"] for d in stats["by_domain"])
+    assert primary + stats["unclassified_resources"] == stats["resources"]
+    assert stats["verified_resources"] == 0
+
+
+def test_graph_connects_research_to_requirements(knowledge: Knowledge) -> None:
+    """The path the product promises: resource, threat, component, control, requirement."""
+    edges = compile_edges(knowledge)
+    links = {(e.type, e.source.split(":")[0], e.target.split(":")[0]) for e in edges}
+    assert {
+        ("describes", "resource", "threat"),
+        ("affects", "threat", "component"),
+        ("mitigated-by", "threat", "control"),
+        ("maps-to", "threat", "requirement"),
+        ("evaluates", "resource", "control"),
+        ("demonstrates", "incident", "threat"),
+    } <= links
+    index = checks.entity_index(knowledge)
+    assert all(e.source in index and e.target in index for e in edges)
+    for edge in edges:
+        if edge.review_status == "verified":
+            assert edge.origin == "official-catalog"
+
+
+def test_rejected_content_is_not_exported(knowledge: Knowledge) -> None:
+    resource = next(
+        e.source.split(":")[1] for e in compile_edges(knowledge) if e.type == "describes"
+    )
+    records = [
+        r.model_copy(update={"review_status": m.ReviewStatus.REJECTED}) if r.id == resource else r
+        for r in knowledge.resources
+    ]
+    exports = export.build(broken(knowledge, resources=records))
+    assert resource not in str(exports)
+
+
+def test_a_rejected_edge_overrules_the_derived_one(knowledge: Knowledge) -> None:
+    derived = next(e for e in compile_edges(knowledge) if e.type == "demonstrates")
+    group = m.RelationshipGroup(
+        source=derived.source,
+        type=m.RelationType.DEMONSTRATES,
+        targets=[derived.target],
+        review_status=m.ReviewStatus.REJECTED,
+        provenance=m.Provenance(origin=m.Origin.AI_GENERATED, statement="Wrong."),
+    )
+    others = [
+        g
+        for g in knowledge.relationships
+        if not (g.source == derived.source and g.type is m.RelationType.DEMONSTRATES)
+    ]
+    edges = compile_edges(broken(knowledge, relationships=[*others, group]))
+    ends = {(e.source, e.type, e.target) for e in edges}
+    assert (derived.source, derived.type, derived.target) not in ends
+
+
+def test_every_export_carries_its_attribution(knowledge: Knowledge) -> None:
+    """The files are public and the repository is not: each one must stand on its own."""
+    for content in export.build(knowledge).values():
+        attribution = content["attribution"]
+        assert attribution["license_url"].startswith("https://creativecommons.org/licenses/by-sa/")
+        assert "Escribano" in attribution["adapted_from"]["creators"]
+        assert "MITRE" in attribution["third_party"][0]["notice"]

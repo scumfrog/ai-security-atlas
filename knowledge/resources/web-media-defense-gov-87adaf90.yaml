@@ -1,0 +1,60 @@
+schema_version: '1.0'
+id: web-media-defense-gov-87adaf90
+title: Deploying AI Systems Securely. Best Practices for Deploying Secure and Resilient AI Systems
+url: https://media.defense.gov/2024/Apr/15/2003439257/-1/-1/0/CSI-DEPLOYING-AI-SYSTEMS-SECURELY.PDF
+alternative_urls: []
+description: null
+resource_type: guidance
+primary_category: enterprise-ai-security-architecture
+secondary_categories: []
+topics:
+- enterprise-ai-security-architecture/secure-ai-enablement
+tags: []
+authors: []
+organization: null
+source: us-dod
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: official-documentation
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-secure-deployment
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2024-04-16'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Misc
+      anchor_text: Deploying AI Systems Securely. Best Practices for Deploying Secure and Resilient AI
+        Systems
+      original_url: https://media.defense.gov/2024/Apr/15/2003439257/-1/-1/0/CSI-DEPLOYING-AI-SYSTEMS-SECURELY.PDF
+      role: primary
+  imported:
+    title: Deploying AI Systems Securely. Best Practices for Deploying Secure and Resilient AI Systems
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

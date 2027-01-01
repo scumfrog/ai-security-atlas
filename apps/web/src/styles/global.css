@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+/* Colors by role, light and dark. Each kind of entity keeps one hue in the whole site. */
+@theme {
+  --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --color-page: light-dark(#f4f6f5, #0f1514);
+  --color-surface: light-dark(#ffffff, #161e1c);
+  --color-sunken: light-dark(#e9edeb, #1e2826);
+  --color-ink: light-dark(#15201e, #e3eae7);
+  --color-muted: light-dark(#50605c, #9baba6);
+  --color-line: light-dark(#d3dad7, #2b3734);
+  --color-strong-line: light-dark(#82918c, #6f807b);
+  --color-accent: light-dark(#0b5c6b, #6fc5d3);
+  --color-threat: light-dark(#a5302b, #f18d87);
+  --color-incident: light-dark(#855400, #e0ae52);
+  --color-component: light-dark(#2257a5, #8ab1f2);
+  --color-control: light-dark(#1b6843, #6fc999);
+  --color-tool: light-dark(#6a3fb0, #ba9ff2);
+  --color-framework: light-dark(#465261, #abb7c6);
+}
+
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 1rem;
+  }
+  body {
+    @apply bg-page text-ink font-sans text-[0.9375rem] leading-normal antialiased;
+  }
+  h1 {
+    @apply text-3xl leading-tight font-semibold tracking-tight text-balance;
+  }
+  h2 {
+    @apply text-lg leading-snug font-semibold;
+  }
+  h3 {
+    @apply font-semibold;
+  }
+  :focus-visible {
+    @apply outline-accent outline-2 outline-offset-2;
+  }
+  mark {
+    @apply text-ink bg-accent/20;
+  }
+  :target {
+    @apply bg-sunken;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .link {
+    @apply text-accent underline decoration-transparent underline-offset-3 hover:decoration-current;
+  }
+  .prose-link {
+    @apply text-accent underline underline-offset-3;
+  }
+  /* Links in dense groups keep the 24 px target of WCAG 2.2. */
+  .hit {
+    @apply inline-flex min-h-6 items-center;
+  }
+  .field {
+    @apply border-strong-line bg-surface min-h-10 w-full border px-2.5 py-1.5;
+  }
+  .button {
+    @apply border-strong-line bg-surface hover:bg-sunken inline-flex min-h-10 cursor-pointer items-center border px-3.5 py-1.5 font-medium;
+  }
+  .tag {
+    @apply border-strong-line text-muted inline-block border px-1.5 text-xs leading-5 whitespace-nowrap;
+  }
+  /* Dashed means nobody has reviewed it yet; solid means it has a verified origin. */
+  .tag-open {
+    @apply border-dashed;
+  }
+  .data-table {
+    @apply w-full border-collapse text-left;
+  }
+  .data-table th {
+    @apply border-strong-line text-muted border-b py-1.5 pr-4 text-sm font-medium;
+  }
+  .data-table td {
+    @apply border-line border-b py-2 pr-4 align-top;
+  }
+}

@@ -1,0 +1,13 @@
+id: eu-ai-act
+name: EU Artificial Intelligence Act
+publisher: European Union
+version: "Regulation (EU) 2024/1689"
+url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+summary: "Regulation with harmonized rules on artificial intelligence. Articles are not catalogued yet."
+coverage: reference-only
+title_basis: official
+license_note: "EU legislation; reuse allowed with acknowledgement of the source."
+catalog_source:
+  url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+  retrieved: 2027-01-01
+domains: [governance-risk-and-compliance]

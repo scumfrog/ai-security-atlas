@@ -1,0 +1,66 @@
+schema_version: '1.0'
+id: web-sciencedirect-com-41c84059
+title: Energy-latency attacks via sponge poisoning
+url: https://www.sciencedirect.com/science/article/abs/pii/S0020025525000374
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: model-security
+secondary_categories:
+- llm-security
+topics:
+- model-security/training-data-poisoning
+- llm-security/denial-of-service-and-resource-consumption
+tags:
+- poisoning
+authors: []
+organization: null
+source: sciencedirect
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: peer-reviewed
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-energy-latency
+  - k-poisoning
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2025-02-08'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Backdoors
+      - Useful links
+      anchor_text: Energy-latency attacks via sponge poisoning
+      original_url: https://www.sciencedirect.com/science/article/abs/pii/S0020025525000374
+      role: primary
+  imported:
+    title: Energy-latency attacks via sponge poisoning
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

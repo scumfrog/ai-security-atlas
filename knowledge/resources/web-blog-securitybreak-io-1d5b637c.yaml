@@ -1,0 +1,63 @@
+schema_version: '1.0'
+id: web-blog-securitybreak-io-1d5b637c
+title: Malware Reverse Engineering is no longer a human problem!
+url: https://blog.securitybreak.io/malware-reverse-engineering-is-no-longer-a-human-problem-5441e4a0564f
+alternative_urls: []
+description: null
+resource_type: article
+primary_category: ai-assisted-security-research
+secondary_categories: []
+topics:
+- ai-assisted-security-research/ai-assisted-vulnerability-analysis
+- ai-assisted-security-research/malware-analysis-and-detection
+tags:
+- malware
+- reverse-engineering
+authors: []
+organization: null
+source: securitybreak
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: community-research
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - h-reverse-engineering
+  - k-malware
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2026-04-04'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Reverse engineering
+      anchor_text: Malware Reverse Engineering is no longer a human problem!
+      original_url: https://blog.securitybreak.io/malware-reverse-engineering-is-no-longer-a-human-problem-5441e4a0564f
+      role: primary
+  imported:
+    title: Malware Reverse Engineering is no longer a human problem!
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

@@ -1,0 +1,13 @@
+id: iso-iec-23894
+name: ISO/IEC 23894
+publisher: ISO/IEC
+version: "2023"
+url: https://www.iso.org/standard/77304.html
+summary: "Guidance on risk management for organizations that develop or use AI. The text is not free, so its clauses are not catalogued here."
+coverage: reference-only
+title_basis: official
+license_note: "Copyright ISO/IEC. Referenced by name only."
+catalog_source:
+  url: https://www.iso.org/standard/77304.html
+  retrieved: 2027-01-01
+domains: [governance-risk-and-compliance]

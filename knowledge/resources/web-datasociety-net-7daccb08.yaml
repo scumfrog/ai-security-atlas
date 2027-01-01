@@ -1,0 +1,66 @@
+schema_version: '1.0'
+id: web-datasociety-net-7daccb08
+title: 'AI Red-Teaming Is Not a One-Stop Solution to AI Harms: Recommendations for Using Red-Teaming for
+  AI Accountability'
+url: https://datasociety.net/wp-content/uploads/2023/10/Recommendations-for-Using-Red-Teaming-for-AI-Accountability-PolicyBrief.pdf
+alternative_urls: []
+description: null
+resource_type: guidance
+primary_category: ai-red-teaming-and-evaluation
+secondary_categories:
+- governance-risk-and-compliance
+topics:
+- ai-red-teaming-and-evaluation/security-evaluation-frameworks
+- governance-risk-and-compliance/model-governance
+tags:
+- red-teaming
+authors: []
+organization: null
+source: data-society
+publication_date: 2023-10
+publication_date_basis: url-path
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: original-research
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-governance
+  - k-red-teaming
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-11-19'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Misc
+      anchor_text: 'AI Red-Teaming Is Not a One-Stop Solution to AI Harms: Recommendations for Using Red-Teaming
+        for AI Accountability'
+      original_url: https://datasociety.net/wp-content/uploads/2023/10/Recommendations-for-Using-Red-Teaming-for-AI-Accountability-PolicyBrief.pdf
+      role: primary
+  imported:
+    title: 'AI Red-Teaming Is Not a One-Stop Solution to AI Harms: Recommendations for Using Red-Teaming
+      for AI Accountability'
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

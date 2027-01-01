@@ -1,0 +1,64 @@
+schema_version: '1.0'
+id: arxiv-2211-03622
+title: Do Users Write More Insecure Code with AI Assistants?
+url: https://arxiv.org/abs/2211.03622
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: ai-assisted-security-research
+secondary_categories: []
+topics:
+- ai-assisted-security-research/ai-assisted-vulnerability-analysis
+- ai-assisted-security-research/secure-software-development
+tags:
+- ai-coding
+authors: []
+organization: null
+source: arxiv
+publication_date: 2022-11
+publication_date_basis: arxiv-identifier
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: preprint
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-secure-coding
+  - k-vulnerability-research
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-02-12'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Generative AI
+      - Text
+      - Applications
+      anchor_text: Do Users Write More Insecure Code with AI Assistants?
+      original_url: https://arxiv.org/abs/2211.03622
+      role: primary
+  imported:
+    title: Do Users Write More Insecure Code with AI Assistants?
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

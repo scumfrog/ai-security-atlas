@@ -1,0 +1,1802 @@
+# Curated relationships. Split a group when edges need separate reviews.
+- source: threat:prompt-injection
+  type: affects
+  targets:
+  - component:prompt-assembly
+  - component:foundation-model
+  - component:agent-runtime
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:prompt-injection
+  type: mitigated-by
+  targets:
+  - control:privilege-separation
+  - control:input-screening
+  - control:least-privilege-tools
+  - control:human-approval
+  - control:adversarial-testing
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:prompt-injection
+  type: maps-to
+  targets:
+  - requirement:owasp-llm-top-10/LLM01:2025
+  - requirement:mitre-atlas/AML.T0051
+  - requirement:mitre-atlas/AML.T0051.000
+  - requirement:mitre-atlas/AML.T0093
+  - requirement:owasp-agentic-top-10/ASI01
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:indirect-prompt-injection
+  type: affects
+  targets:
+  - component:retrieval-pipeline
+  - component:knowledge-source
+  - component:tool
+  - component:mcp-server
+  - component:agent-runtime
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:indirect-prompt-injection
+  type: mitigated-by
+  targets:
+  - control:privilege-separation
+  - control:input-screening
+  - control:context-isolation
+  - control:least-privilege-tools
+  - control:egress-control
+  - control:human-approval
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:indirect-prompt-injection
+  type: maps-to
+  targets:
+  - requirement:owasp-llm-top-10/LLM01:2025
+  - requirement:mitre-atlas/AML.T0051.001
+  - requirement:mitre-atlas/AML.T0066
+  - requirement:owasp-agentic-top-10/ASI01
+  - requirement:owasp-mcp-top-10/MCP06:2025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:jailbreak
+  type: affects
+  targets:
+  - component:foundation-model
+  - component:model-endpoint
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:jailbreak
+  type: mitigated-by
+  targets:
+  - control:input-screening
+  - control:output-validation
+  - control:adversarial-testing
+  - control:runtime-telemetry
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:jailbreak
+  type: maps-to
+  targets:
+  - requirement:owasp-llm-top-10/LLM01:2025
+  - requirement:mitre-atlas/AML.T0054
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:sensitive-information-disclosure
+  type: affects
+  targets:
+  - component:prompt-assembly
+  - component:agent-runtime
+  - component:tool
+  - component:application-backend
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:sensitive-information-disclosure
+  type: mitigated-by
+  targets:
+  - control:egress-control
+  - control:secrets-isolation
+  - control:retrieval-authorization
+  - control:output-validation
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:sensitive-information-disclosure
+  type: maps-to
+  targets:
+  - requirement:owasp-llm-top-10/LLM02:2025
+  - requirement:mitre-atlas/AML.T0077
+  - requirement:mitre-atlas/AML.T0085
+  - requirement:mitre-atlas/AML.T0086
+  - requirement:owasp-mcp-top-10/MCP01:2025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:system-prompt-leakage
+  type: affects
+  targets:
+  - component:prompt-assembly
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:system-prompt-leakage
+  type: mitigated-by
+  targets:
+  - control:secrets-isolation
+  - control:output-validation
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:system-prompt-leakage
+  type: maps-to
+  targets:
+  - requirement:owasp-llm-top-10/LLM07:2025
+  - requirement:mitre-atlas/AML.T0069.002
+  - requirement:mitre-atlas/AML.T0085.003
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:improper-output-handling
+  type: affects
+  targets:
+  - component:application-backend
+  - component:human-operator
+  - component:code-sandbox
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:improper-output-handling
+  type: mitigated-by
+  targets:
+  - control:output-validation
+  - control:sandboxed-execution
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:improper-output-handling
+  type: maps-to
+  targets:
+  - requirement:owasp-llm-top-10/LLM05:2025
+  - requirement:mitre-atlas/AML.T0077
+  - requirement:owasp-mcp-top-10/MCP05:2025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:unbounded-consumption
+  type: affects
+  targets:
+  - component:model-endpoint
+  - component:ai-gateway
+  - component:agent-runtime
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:unbounded-consumption
+  type: mitigated-by
+  targets:
+  - control:rate-and-cost-limits
+  - control:circuit-breakers
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:unbounded-consumption
+  type: maps-to
+  targets:
+  - requirement:owasp-llm-top-10/LLM10:2025
+  - requirement:mitre-atlas/AML.T0029
+  - requirement:mitre-atlas/AML.T0034
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:model-extraction
+  type: affects
+  targets:
+  - component:model-endpoint
+  - component:foundation-model
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:model-extraction
+  type: mitigated-by
+  targets:
+  - control:rate-and-cost-limits
+  - control:output-minimization
+  - control:runtime-telemetry
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:model-extraction
+  type: maps-to
+  targets:
+  - requirement:mitre-atlas/AML.T0005.001
+  - requirement:mitre-atlas/AML.T0024
+  - requirement:owasp-llm-top-10/LLM10:2025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:training-data-inference
+  type: affects
+  targets:
+  - component:foundation-model
+  - component:model-endpoint
+  - component:training-pipeline
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:training-data-inference
+  type: mitigated-by
+  targets:
+  - control:privacy-preserving-training
+  - control:output-minimization
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:training-data-inference
+  type: maps-to
+  targets:
+  - requirement:owasp-llm-top-10/LLM02:2025
+  - requirement:mitre-atlas/AML.T0137
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:adversarial-evasion
+  type: affects
+  targets:
+  - component:foundation-model
+  - component:model-endpoint
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:adversarial-evasion
+  type: mitigated-by
+  targets:
+  - control:robust-training
+  - control:adversarial-testing
+  - control:input-screening
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:adversarial-evasion
+  type: maps-to
+  targets:
+  - requirement:mitre-atlas/AML.T0015
+  - requirement:mitre-atlas/AML.T0043
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:training-data-poisoning
+  type: affects
+  targets:
+  - component:training-pipeline
+  - component:knowledge-source
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:training-data-poisoning
+  type: mitigated-by
+  targets:
+  - control:data-provenance-validation
+  - control:adversarial-testing
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:training-data-poisoning
+  type: maps-to
+  targets:
+  - requirement:owasp-llm-top-10/LLM04:2025
+  - requirement:mitre-atlas/AML.T0020
+  - requirement:mitre-atlas/AML.T0059
+  - requirement:mitre-atlas/AML.T0147.000
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:model-backdoor
+  type: affects
+  targets:
+  - component:foundation-model
+  - component:model-registry
+  - component:training-pipeline
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:model-backdoor
+  type: mitigated-by
+  targets:
+  - control:artifact-verification
+  - control:data-provenance-validation
+  - control:adversarial-testing
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:model-backdoor
+  type: maps-to
+  targets:
+  - requirement:owasp-llm-top-10/LLM04:2025
+  - requirement:mitre-atlas/AML.T0018
+  - requirement:mitre-atlas/AML.T0043.004
+  - requirement:mitre-atlas/AML.T0147
+  - requirement:owasp-llm-top-10/LLM03:2025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:rag-poisoning
+  type: affects
+  targets:
+  - component:knowledge-source
+  - component:retrieval-pipeline
+  - component:vector-store
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:rag-poisoning
+  type: mitigated-by
+  targets:
+  - control:data-provenance-validation
+  - control:retrieval-authorization
+  - control:context-isolation
+  - control:input-screening
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:rag-poisoning
+  type: maps-to
+  targets:
+  - requirement:owasp-llm-top-10/LLM08:2025
+  - requirement:mitre-atlas/AML.T0070
+  - requirement:mitre-atlas/AML.T0071
+  - requirement:mitre-atlas/AML.T0066
+  - requirement:owasp-agentic-top-10/ASI06
+  - requirement:owasp-llm-top-10/LLM04:2025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:memory-poisoning
+  type: affects
+  targets:
+  - component:memory-store
+  - component:agent-runtime
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:memory-poisoning
+  type: mitigated-by
+  targets:
+  - control:memory-hygiene
+  - control:context-isolation
+  - control:runtime-telemetry
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:memory-poisoning
+  type: maps-to
+  targets:
+  - requirement:mitre-atlas/AML.T0080
+  - requirement:owasp-agentic-top-10/ASI06
+  - requirement:owasp-mcp-top-10/MCP10:2025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:cross-tenant-leakage
+  type: affects
+  targets:
+  - component:vector-store
+  - component:retrieval-pipeline
+  - component:memory-store
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:cross-tenant-leakage
+  type: mitigated-by
+  targets:
+  - control:retrieval-authorization
+  - control:context-isolation
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:cross-tenant-leakage
+  type: maps-to
+  targets:
+  - requirement:owasp-llm-top-10/LLM08:2025
+  - requirement:owasp-llm-top-10/LLM02:2025
+  - requirement:owasp-mcp-top-10/MCP10:2025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:excessive-agency
+  type: affects
+  targets:
+  - component:agent-runtime
+  - component:tool
+  - component:mcp-client
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:excessive-agency
+  type: mitigated-by
+  targets:
+  - control:least-privilege-tools
+  - control:human-approval
+  - control:egress-control
+  - control:runtime-telemetry
+  - control:kill-switch
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:excessive-agency
+  type: maps-to
+  targets:
+  - requirement:owasp-llm-top-10/LLM06:2025
+  - requirement:mitre-atlas/AML.T0053
+  - requirement:mitre-atlas/AML.T0101
+  - requirement:owasp-agentic-top-10/ASI02
+  - requirement:owasp-mcp-top-10/MCP02:2025
+  - requirement:owasp-agentic-top-10/ASI03
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:tool-poisoning
+  type: affects
+  targets:
+  - component:mcp-server
+  - component:mcp-client
+  - component:tool
+  - component:agent-runtime
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:tool-poisoning
+  type: mitigated-by
+  targets:
+  - control:server-allowlisting
+  - control:tool-definition-pinning
+  - control:privilege-separation
+  - control:least-privilege-tools
+  - control:egress-control
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:tool-poisoning
+  type: maps-to
+  targets:
+  - requirement:mitre-atlas/AML.T0110
+  - requirement:mitre-atlas/AML.T0099
+  - requirement:owasp-agentic-top-10/ASI02
+  - requirement:owasp-agentic-top-10/ASI04
+  - requirement:owasp-mcp-top-10/MCP03:2025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:agent-identity-abuse
+  type: affects
+  targets:
+  - component:identity-provider
+  - component:agent-runtime
+  - component:mcp-server
+  - component:tool
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:agent-identity-abuse
+  type: mitigated-by
+  targets:
+  - control:delegated-credentials
+  - control:agent-identity
+  - control:least-privilege-tools
+  - control:secrets-isolation
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:agent-identity-abuse
+  type: maps-to
+  targets:
+  - requirement:mitre-atlas/AML.T0083
+  - requirement:mitre-atlas/AML.T0098
+  - requirement:owasp-agentic-top-10/ASI03
+  - requirement:owasp-mcp-top-10/MCP01:2025
+  - requirement:owasp-mcp-top-10/MCP02:2025
+  - requirement:owasp-mcp-top-10/MCP07:2025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:insecure-inter-agent-communication
+  type: affects
+  targets:
+  - component:agent-channel
+  - component:agent-runtime
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:insecure-inter-agent-communication
+  type: mitigated-by
+  targets:
+  - control:inter-agent-authentication
+  - control:agent-identity
+  - control:privilege-separation
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:insecure-inter-agent-communication
+  type: maps-to
+  targets:
+  - requirement:owasp-agentic-top-10/ASI07
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:cascading-agent-failure
+  type: affects
+  targets:
+  - component:agent-runtime
+  - component:agent-channel
+  - component:memory-store
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:cascading-agent-failure
+  type: mitigated-by
+  targets:
+  - control:circuit-breakers
+  - control:kill-switch
+  - control:runtime-telemetry
+  - control:context-isolation
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:cascading-agent-failure
+  type: maps-to
+  targets:
+  - requirement:mitre-atlas/AML.T0061
+  - requirement:mitre-atlas/AML.T0143
+  - requirement:owasp-agentic-top-10/ASI08
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:unexpected-code-execution
+  type: affects
+  targets:
+  - component:code-sandbox
+  - component:agent-runtime
+  - component:tool
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:unexpected-code-execution
+  type: mitigated-by
+  targets:
+  - control:sandboxed-execution
+  - control:least-privilege-tools
+  - control:egress-control
+  - control:human-approval
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:unexpected-code-execution
+  type: maps-to
+  targets:
+  - requirement:mitre-atlas/AML.T0050
+  - requirement:mitre-atlas/AML.T0105
+  - requirement:owasp-agentic-top-10/ASI05
+  - requirement:owasp-mcp-top-10/MCP05:2025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:ai-supply-chain-compromise
+  type: affects
+  targets:
+  - component:model-registry
+  - component:mcp-server
+  - component:tool
+  - component:training-pipeline
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:ai-supply-chain-compromise
+  type: mitigated-by
+  targets:
+  - control:artifact-verification
+  - control:ai-bom
+  - control:server-allowlisting
+  - control:tool-definition-pinning
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:ai-supply-chain-compromise
+  type: maps-to
+  targets:
+  - requirement:owasp-llm-top-10/LLM03:2025
+  - requirement:mitre-atlas/AML.T0010
+  - requirement:mitre-atlas/AML.T0109
+  - requirement:mitre-atlas/AML.T0115
+  - requirement:owasp-agentic-top-10/ASI04
+  - requirement:owasp-mcp-top-10/MCP04:2025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:unsafe-model-loading
+  type: affects
+  targets:
+  - component:model-registry
+  - component:model-endpoint
+  - component:training-pipeline
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:unsafe-model-loading
+  type: mitigated-by
+  targets:
+  - control:safe-model-formats
+  - control:artifact-verification
+  - control:sandboxed-execution
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:unsafe-model-loading
+  type: maps-to
+  targets:
+  - requirement:owasp-llm-top-10/LLM03:2025
+  - requirement:mitre-atlas/AML.T0011.000
+  - requirement:mitre-atlas/AML.T0148
+  - requirement:owasp-llm-top-10/LLM04:2025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:shadow-ai-integrations
+  type: affects
+  targets:
+  - component:mcp-server
+  - component:control-plane
+  - component:ai-gateway
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:shadow-ai-integrations
+  type: mitigated-by
+  targets:
+  - control:server-allowlisting
+  - control:central-policy
+  - control:runtime-telemetry
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:shadow-ai-integrations
+  type: maps-to
+  targets:
+  - requirement:owasp-mcp-top-10/MCP09:2025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:deepfake-impersonation
+  type: affects
+  targets:
+  - component:human-operator
+  - component:identity-provider
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:deepfake-impersonation
+  type: mitigated-by
+  targets:
+  - control:synthetic-media-detection
+  - control:out-of-band-verification
+  - control:content-provenance
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:deepfake-impersonation
+  type: maps-to
+  targets:
+  - requirement:mitre-atlas/AML.T0052.001
+  - requirement:mitre-atlas/AML.T0088
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:ai-enabled-social-engineering
+  type: affects
+  targets:
+  - component:human-operator
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:ai-enabled-social-engineering
+  type: mitigated-by
+  targets:
+  - control:out-of-band-verification
+  - control:abuse-monitoring
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:ai-enabled-social-engineering
+  type: maps-to
+  targets:
+  - requirement:mitre-atlas/AML.T0052.000
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:ai-enabled-fraud
+  type: affects
+  targets:
+  - component:model-endpoint
+  - component:human-operator
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:ai-enabled-fraud
+  type: mitigated-by
+  targets:
+  - control:abuse-monitoring
+  - control:out-of-band-verification
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:ai-enabled-fraud
+  type: maps-to
+  targets:
+  - requirement:mitre-atlas/AML.T0052.001
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: threat:ai-enabled-disinformation
+  type: affects
+  targets:
+  - component:human-operator
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:ai-enabled-disinformation
+  type: mitigated-by
+  targets:
+  - control:content-provenance
+  - control:abuse-monitoring
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:autonomous-offensive-operations
+  type: affects
+  targets:
+  - component:human-operator
+  - component:application-backend
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:autonomous-offensive-operations
+  type: mitigated-by
+  targets:
+  - control:abuse-monitoring
+  - control:runtime-telemetry
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:autonomous-offensive-operations
+  type: maps-to
+  targets:
+  - requirement:mitre-atlas/AML.T0103
+  - requirement:mitre-atlas/AML.T0116
+  - requirement:mitre-atlas/AML.T0117
+  - requirement:mitre-atlas/AML.T0124
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:privilege-separation
+  type: protects
+  targets:
+  - component:prompt-assembly
+  - component:agent-runtime
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:privilege-separation
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0030
+  - requirement:mitre-atlas/AML.M0032
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:input-screening
+  type: protects
+  targets:
+  - component:prompt-assembly
+  - component:retrieval-pipeline
+  - component:ai-gateway
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:input-screening
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0020
+  - requirement:mitre-atlas/AML.M0033
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:output-validation
+  type: protects
+  targets:
+  - component:application-backend
+  - component:human-operator
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:output-validation
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0033
+  - requirement:mitre-atlas/AML.M0020
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:least-privilege-tools
+  type: protects
+  targets:
+  - component:agent-runtime
+  - component:tool
+  - component:mcp-server
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:least-privilege-tools
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0026
+  - requirement:mitre-atlas/AML.M0028
+  - requirement:mitre-atlas/AML.M0037
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:human-approval
+  type: protects
+  targets:
+  - component:human-operator
+  - component:agent-runtime
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:human-approval
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0029
+  - requirement:nist-ai-rmf/MAP-3
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:sandboxed-execution
+  type: protects
+  targets:
+  - component:code-sandbox
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:sandboxed-execution
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0032
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:egress-control
+  type: protects
+  targets:
+  - component:agent-runtime
+  - component:tool
+  - component:code-sandbox
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:egress-control
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0032
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:context-isolation
+  type: protects
+  targets:
+  - component:memory-store
+  - component:vector-store
+  - component:prompt-assembly
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:context-isolation
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0032
+  - requirement:mitre-atlas/AML.M0031
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:retrieval-authorization
+  type: protects
+  targets:
+  - component:retrieval-pipeline
+  - component:vector-store
+  - component:knowledge-source
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:retrieval-authorization
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0027
+  - requirement:mitre-atlas/AML.M0028
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:data-provenance-validation
+  type: protects
+  targets:
+  - component:training-pipeline
+  - component:knowledge-source
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:data-provenance-validation
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0007
+  - requirement:mitre-atlas/AML.M0025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:memory-hygiene
+  type: protects
+  targets:
+  - component:memory-store
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:memory-hygiene
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0031
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:artifact-verification
+  type: protects
+  targets:
+  - component:model-registry
+  - component:training-pipeline
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:artifact-verification
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0013
+  - requirement:mitre-atlas/AML.M0014
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:safe-model-formats
+  type: protects
+  targets:
+  - component:model-registry
+  - component:model-endpoint
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:safe-model-formats
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0011
+  - requirement:mitre-atlas/AML.M0014
+  - requirement:mitre-atlas/AML.M0016
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:ai-bom
+  type: protects
+  targets:
+  - component:model-registry
+  - component:control-plane
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:ai-bom
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0023
+  - requirement:nist-ai-rmf/GOVERN-6
+  - requirement:nist-ai-rmf/MANAGE-3
+  - requirement:nist-ai-rmf/GOVERN-1
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:server-allowlisting
+  type: protects
+  targets:
+  - component:mcp-client
+  - component:mcp-server
+  - component:control-plane
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:server-allowlisting
+  type: implements
+  targets:
+  - requirement:nist-ai-rmf/GOVERN-6
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:tool-definition-pinning
+  type: protects
+  targets:
+  - component:mcp-client
+  - component:mcp-server
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:tool-definition-pinning
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0014
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:delegated-credentials
+  type: protects
+  targets:
+  - component:identity-provider
+  - component:mcp-server
+  - component:tool
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:delegated-credentials
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0027
+  - requirement:mitre-atlas/AML.M0026
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:agent-identity
+  type: protects
+  targets:
+  - component:identity-provider
+  - component:agent-runtime
+  - component:control-plane
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:agent-identity
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0026
+  - requirement:mitre-atlas/AML.M0027
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:secrets-isolation
+  type: protects
+  targets:
+  - component:tool
+  - component:prompt-assembly
+  - component:mcp-server
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:secrets-isolation
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0027
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:inter-agent-authentication
+  type: protects
+  targets:
+  - component:agent-channel
+  - component:agent-runtime
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:inter-agent-authentication
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0037
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:rate-and-cost-limits
+  type: protects
+  targets:
+  - component:ai-gateway
+  - component:model-endpoint
+  - component:agent-runtime
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:rate-and-cost-limits
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0004
+  - requirement:mitre-atlas/AML.M0036
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:circuit-breakers
+  type: protects
+  targets:
+  - component:agent-runtime
+  - component:agent-channel
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:circuit-breakers
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0036
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:kill-switch
+  type: protects
+  targets:
+  - component:control-plane
+  - component:agent-runtime
+  - component:identity-provider
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:kill-switch
+  type: implements
+  targets:
+  - requirement:nist-ai-rmf/MANAGE-2
+  - requirement:nist-ai-rmf/MANAGE-4
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:runtime-telemetry
+  type: protects
+  targets:
+  - component:agent-runtime
+  - component:ai-gateway
+  - component:mcp-server
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:runtime-telemetry
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0024
+  - requirement:mitre-atlas/AML.M0038
+  - requirement:nist-ai-rmf/MEASURE-3
+  - requirement:nist-ai-rmf/MEASURE-2
+  - requirement:nist-ai-rmf/MANAGE-4
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:adversarial-testing
+  type: protects
+  targets:
+  - component:foundation-model
+  - component:agent-runtime
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:adversarial-testing
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0035
+  - requirement:mitre-atlas/AML.M0008
+  - requirement:nist-ai-rmf/MEASURE-2
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:robust-training
+  type: protects
+  targets:
+  - component:foundation-model
+  - component:training-pipeline
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:robust-training
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0003
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:privacy-preserving-training
+  type: protects
+  targets:
+  - component:training-pipeline
+  - component:foundation-model
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:privacy-preserving-training
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0041
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:output-minimization
+  type: protects
+  targets:
+  - component:model-endpoint
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:output-minimization
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0002
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:central-policy
+  type: protects
+  targets:
+  - component:ai-gateway
+  - component:control-plane
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:central-policy
+  type: implements
+  targets:
+  - requirement:nist-ai-rmf/GOVERN-1
+  - requirement:mitre-atlas/AML.M0028
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:synthetic-media-detection
+  type: protects
+  targets:
+  - component:human-operator
+  - component:identity-provider
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:synthetic-media-detection
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0034
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: control:out-of-band-verification
+  type: protects
+  targets:
+  - component:human-operator
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:content-provenance
+  type: protects
+  targets:
+  - component:application-backend
+  - component:human-operator
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:abuse-monitoring
+  type: protects
+  targets:
+  - component:model-endpoint
+  - component:ai-gateway
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: control:abuse-monitoring
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0024
+  - requirement:mitre-atlas/AML.M0042
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
+    sources: []
+- source: incident:aml-cs0004
+  type: demonstrates
+  targets:
+  - threat:ai-enabled-fraud
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Read by an AI assistant in the MITRE ATLAS case study: fraudulent invoices worth 77 million
+      dollars after evading face recognition.'
+    sources:
+    - https://atlas.mitre.org/studies/AML.CS0004
+- source: incident:aml-cs0017
+  type: demonstrates
+  targets:
+  - threat:ai-enabled-fraud
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Read by an AI assistant in the MITRE ATLAS case study: false unemployment claims filed
+      after evading identity verification.'
+    sources:
+    - https://atlas.mitre.org/studies/AML.CS0017
+- source: incident:aml-cs0034
+  type: demonstrates
+  targets:
+  - threat:ai-enabled-fraud
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Read by an AI assistant in the MITRE ATLAS case study: a deepfake tool sold to open fraudulent
+      accounts.'
+    sources:
+    - https://atlas.mitre.org/studies/AML.CS0034
+- source: incident:aml-cs0002
+  type: demonstrates
+  targets:
+  - threat:adversarial-evasion
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the case poisons a shared malware dataset; it evades no model.
+    sources: []
+- source: incident:aml-cs0009
+  type: demonstrates
+  targets:
+  - threat:model-backdoor
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the chatbot learned abusive language; no trigger was planted.
+    sources: []
+- source: incident:aml-cs0025
+  type: demonstrates
+  targets:
+  - threat:model-backdoor
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the case shows dataset poisoning, not a trigger.
+    sources: []
+- source: incident:aml-cs0041
+  type: demonstrates
+  targets:
+  - threat:cascading-agent-failure
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the instructions spread through repositories, not between
+      agents.
+    sources: []
+- source: incident:aml-cs0060
+  type: demonstrates
+  targets:
+  - threat:unexpected-code-execution
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the script runs in the browser of a support agent, which
+      is improper output handling.
+    sources: []
+- source: incident:aml-cs0061
+  type: demonstrates
+  targets:
+  - threat:unexpected-code-execution
+  - threat:sensitive-information-disclosure
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but malware uses an AI service as a relay; the AI system is not
+      the victim.
+    sources: []
+- source: incident:aml-cs0068
+  type: demonstrates
+  targets:
+  - threat:unexpected-code-execution
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the attacking agents ran the commands; this is autonomous
+      offensive activity.
+    sources: []
+- source: incident:aml-cs0073
+  type: demonstrates
+  targets:
+  - threat:unexpected-code-execution
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the attacking agents ran the commands; this is autonomous
+      offensive activity.
+    sources: []
+- source: incident:aml-cs0074
+  type: demonstrates
+  targets:
+  - threat:unexpected-code-execution
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the attacking agents ran the commands; this is autonomous
+      offensive activity.
+    sources: []
+- source: incident:aml-cs0082
+  type: demonstrates
+  targets:
+  - threat:adversarial-evasion
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the trigger activates a planted backdoor, not an evasion.
+    sources: []
+- source: incident:aml-cs0078
+  type: demonstrates
+  targets:
+  - threat:unsafe-model-loading
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Read by an AI assistant in the MITRE ATLAS case study: the server loaded and ran code
+      from a model repository.'
+    sources:
+    - https://atlas.mitre.org/studies/AML.CS0078

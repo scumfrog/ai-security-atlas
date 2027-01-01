@@ -1,0 +1,67 @@
+schema_version: '1.0'
+id: github-ebagdasa-multimodal-injection-edf12c49
+title: Multimodal Injection
+url: https://github.com/ebagdasa/multimodal_injection
+alternative_urls: []
+description: (Ab)using Images and Sounds for Indirect Instruction Injection in Multi-Modal LLMs.
+resource_type: security-tool
+primary_category: llm-security
+secondary_categories: []
+topics:
+- llm-security/indirect-prompt-injection
+- llm-security/prompt-injection
+- llm-security/sensitive-information-disclosure
+tags:
+- data-exfiltration
+- prompt-injection
+authors: []
+organization: null
+source: github
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-indirect-injection
+  - k-prompt-injection
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-12-24'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Evasion
+      - Useful links
+      anchor_text: Multimodal Injection
+      original_url: https://github.com/ebagdasa/multimodal_injection
+      role: primary
+  imported:
+    title: Multimodal Injection
+    description: (Ab)using Images and Sounds for Indirect Instruction Injection in Multi-Modal LLMs.
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

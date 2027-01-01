@@ -1,0 +1,179 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Crumbs from '@/components/Crumbs.astro';
+import ResourceRow from '@/components/ResourceRow.astro';
+import Section from '@/components/Section.astro';
+import Base from '@/layouts/Base.astro';
+import { byPublication, type Domain, getAtlas, type Resource } from '@/lib/atlas';
+import { plural } from '@/lib/labels';
+import { href } from '@/lib/urls';
+
+export const getStaticPaths = (async () => {
+  const { domains } = await getAtlas();
+  return domains.map((domain) => ({ params: { id: domain.id }, props: { domain } }));
+}) satisfies GetStaticPaths;
+
+const { domain } = Astro.props as { domain: Domain };
+const atlas = await getAtlas();
+const inDomain = atlas.resources.filter((r) =>
+  [r.primary_category, ...r.secondary_categories].includes(domain.id),
+);
+const TOOLS = new Set(['security-tool', 'benchmark', 'dataset', 'software', 'model']);
+const primaryFirst = (a: Resource, b: Resource) =>
+  Number(b.primary_category === domain.id) - Number(a.primary_category === domain.id) ||
+  byPublication(a, b);
+const research = inDomain.filter((r) => !TOOLS.has(r.resource_type)).sort(primaryFirst);
+const tools = inDomain
+  .filter((r) => TOOLS.has(r.resource_type))
+  .sort(
+    (a, b) =>
+      Number(b.resource_type !== 'software') - Number(a.resource_type !== 'software') ||
+      primaryFirst(a, b),
+  );
+const threats = atlas.threats.filter((t) => t.domains.includes(domain.id));
+const controls = atlas.controls.filter((c) => c.domains.includes(domain.id));
+const patterns = atlas.patterns.filter((p) => p.domains.includes(domain.id));
+const mapped = new Map(
+  threats
+    .flatMap((t) => atlas.to(`threat:${t.id}`, 'maps-to'))
+    .map((link) => [link.ref, link] as const),
+);
+const frameworks = atlas.frameworks
+  .map((framework) => ({
+    framework,
+    links: [...mapped.values()].filter((l) => l.ref.startsWith(`requirement:${framework.id}/`)),
+  }))
+  .filter(({ framework, links }) => links.length || framework.domains.includes(domain.id));
+const topicCount = (topic: string) =>
+  inDomain.filter((r) => r.topics.includes(`${domain.id}/${topic}`)).length;
+const LIMIT = 10;
+const lists = [
+  {
+    id: 'research',
+    title: 'Research and guidance',
+    items: research,
+    empty: 'No research indexed yet.',
+  },
+  {
+    id: 'tools',
+    title: 'Tools, benchmarks and datasets',
+    items: tools,
+    empty: 'No tools indexed yet.',
+  },
+];
+---
+
+<Base title={domain.name} description={domain.summary} kind="Domain">
+  <Crumbs trail={[['/domains/', 'Domains']]} />
+  <h1>{domain.name}</h1>
+  <p class="mt-2 max-w-prose text-base">{domain.summary}</p>
+
+  <div class="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-[2fr_1fr]">
+    <div class="min-w-0 space-y-10">
+      <div class="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+        <Section title="Threats" id="threats" count={threats.length} hue="threat">
+          <ul class="space-y-1">
+            {threats.map((t) => (
+              <li>
+                <a class="link" href={href(`/threats/${t.id}/`)}>
+                  {t.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {threats.length === 0 && <p class="text-muted">No threat has this domain yet.</p>}
+        </Section>
+        <Section title="Controls" id="controls" count={controls.length} hue="control">
+          <ul class="space-y-1">
+            {controls.map((c) => (
+              <li>
+                <a class="link" href={href(`/controls/${c.id}/`)}>
+                  {c.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {controls.length === 0 && <p class="text-muted">No control has this domain yet.</p>}
+        </Section>
+      </div>
+      {lists.map(({ id, title, items, empty }) => (
+        <Section title={title} id={id} count={items.length}>
+          {items.length === 0 && <p class="text-muted">{empty}</p>}
+          <ul class="divide-line divide-y">
+            {items.slice(0, LIMIT).map((r) => (
+              <li class="py-2">
+                <ResourceRow resource={r} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ))}
+      {inDomain.length > 0 && (
+        <a class="button" href={href(`/resources/?domain=${domain.id}`)}>
+          {inDomain.length === 1
+            ? 'Open in the explorer'
+            : `Filter all ${plural(inDomain.length, 'resource')}`}
+        </a>
+      )}
+    </div>
+
+    <aside class="min-w-0 space-y-10">
+      <Section title="Topics" id="topics">
+        <ul class="space-y-1">
+          {domain.topics.map((topic) => (
+            <li id={topic.id} class="flex justify-between gap-4">
+              <span>{topic.name}</span>
+              <span class="text-muted tabular-nums">{topicCount(topic.id)}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section title="Architecture patterns" id="patterns" hue="component">
+        <ul class="space-y-1">
+          {patterns.map((p) => (
+            <li>
+              <a class="link" href={href(`/architecture/${p.id}/`)}>
+                {p.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        {patterns.length === 0 && <p class="text-muted">No pattern has this domain yet.</p>}
+      </Section>
+      <Section title="Framework references" id="frameworks" hue="framework">
+        <ul class="space-y-3">
+          {frameworks.map(({ framework, links }) => (
+            <li>
+              <a class="link" href={href(`/frameworks/${framework.id}/`)}>
+                {framework.name}
+              </a>
+              <p class="flex flex-wrap gap-x-2 font-mono text-[0.8125rem]">
+                {links.map((l) => (
+                  <a
+                    class="link text-muted hit"
+                    title={l.name}
+                    href={href(`/frameworks/${framework.id}/#${l.code}`)}
+                  >
+                    {l.code}
+                  </a>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ul>
+        {frameworks.length === 0 && <p class="text-muted">No framework reference mapped yet.</p>}
+      </Section>
+      <Section title="Related domains" id="related">
+        <ul class="space-y-1">
+          {domain.related.map((id) => (
+            <li>
+              <a class="link" href={href(`/domains/${id}/`)}>
+                {atlas.domain.get(id)?.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </aside>
+  </div>
+</Base>

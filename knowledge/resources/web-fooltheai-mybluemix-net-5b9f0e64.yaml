@@ -1,0 +1,74 @@
+schema_version: '1.0'
+id: web-fooltheai-mybluemix-net-5b9f0e64
+title: Fool the AI!
+url: https://fooltheai.mybluemix.net/
+alternative_urls: []
+description: Hackers can use backdoors to poison training data and cause an AI model to misclassify images.
+  Learn how IBM researchers can tell when data has been poisoned, and then guess what backdoors have been
+  hidden in these datasets. Can you guess the backdoor?
+resource_type: article
+primary_category: model-security
+secondary_categories: []
+topics:
+- model-security/model-backdoors
+- model-security/training-data-poisoning
+tags:
+- backdoor
+- poisoning
+authors: []
+organization: null
+source: ibm-research
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: unavailable
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-backdoor
+  - k-poisoning
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-03-04'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Backdoors
+      - Useful links
+      anchor_text: Fool the AI!
+      original_url: https://fooltheai.mybluemix.net/
+      role: primary
+  imported:
+    title: Fool the AI!
+    description: Hackers can use backdoors to poison training data and cause an AI model to misclassify
+      images. Learn how IBM researchers can tell when data has been poisoned, and then guess what backdoors
+      have been hidden in these datasets. Can you guess the backdoor?
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: 'Link check: The host no longer exists.'

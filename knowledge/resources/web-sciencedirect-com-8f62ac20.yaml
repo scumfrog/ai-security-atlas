@@ -1,0 +1,63 @@
+schema_version: '1.0'
+id: web-sciencedirect-com-8f62ac20
+title: Stealing and evading malware classifiers and antivirus at low false positive conditions
+url: https://www.sciencedirect.com/science/article/abs/pii/S0167404823001025
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: ai-assisted-security-research
+secondary_categories: []
+topics:
+- ai-assisted-security-research/malware-analysis-and-detection
+tags:
+- malware
+authors: []
+organization: null
+source: sciencedirect
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: peer-reviewed
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-malware
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-05-21'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Inversion (or inference)
+      - Useful links
+      anchor_text: Stealing and evading malware classifiers and antivirus at low false positive conditions
+      original_url: https://www.sciencedirect.com/science/article/abs/pii/S0167404823001025
+      role: primary
+  imported:
+    title: Stealing and evading malware classifiers and antivirus at low false positive conditions
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

@@ -1,0 +1,488 @@
+# Curated entities. Everything marked `ai-generated` is a draft that needs a human review.
+- id: llm-application
+  name: LLM application
+  summary: A conventional application sends user input to a model and shows or uses the answer. It has
+    no retrieval and takes no autonomous actions.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - llm-security
+  - enterprise-ai-security-architecture
+  components:
+  - human-operator
+  - application-backend
+  - prompt-assembly
+  - model-endpoint
+  - foundation-model
+  trust_boundaries:
+  - name: User input
+    between:
+    - human-operator
+    - prompt-assembly
+    concern: Anything the user types may contain instructions.
+  - name: Model output
+    between:
+    - model-endpoint
+    - application-backend
+    concern: The answer is untrusted data, even when the prompt was trusted.
+  - name: Model provider
+    between:
+    - application-backend
+    - model-endpoint
+    concern: Prompts leave the organization when a third party hosts the model.
+  assumptions:
+  - The model cannot call tools or reach other systems.
+  - The system prompt contains no secrets.
+  - The application authenticates users before calling the model.
+  threats:
+  - prompt-injection
+  - jailbreak
+  - improper-output-handling
+  - system-prompt-leakage
+  - sensitive-information-disclosure
+  - unbounded-consumption
+  controls:
+  - output-validation
+  - input-screening
+  - secrets-isolation
+  - rate-and-cost-limits
+  - adversarial-testing
+  - runtime-telemetry
+  considerations:
+  - Enforce business rules in code. A rule that exists only in the prompt is a suggestion.
+  - Render output without remote images or active links.
+  - Agree on retention and training use of prompts with the model provider.
+  residual_risks:
+  - Injection and jailbreaks cannot be ruled out; the design must tolerate a model that follows the wrong
+    instructions.
+  - Answers may be wrong and still sound certain.
+- id: rag
+  name: Retrieval-augmented generation
+  summary: The application searches a body of documents and adds the results to the context so that the
+    model can answer from them.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - data-and-context-security
+  - llm-security
+  - enterprise-ai-security-architecture
+  components:
+  - human-operator
+  - application-backend
+  - prompt-assembly
+  - retrieval-pipeline
+  - vector-store
+  - knowledge-source
+  - model-endpoint
+  trust_boundaries:
+  - name: Ingestion
+    between:
+    - knowledge-source
+    - retrieval-pipeline
+    concern: Anyone who can edit a source can write into future prompts.
+  - name: Retrieval
+    between:
+    - retrieval-pipeline
+    - vector-store
+    concern: The index often loses the access rights of the original documents.
+  - name: Context
+    between:
+    - retrieval-pipeline
+    - prompt-assembly
+    concern: Retrieved text sits next to instructions with the same weight.
+  assumptions:
+  - The access rights of each document are available at query time.
+  - The list of indexed sources is known and has an owner.
+  threats:
+  - indirect-prompt-injection
+  - rag-poisoning
+  - cross-tenant-leakage
+  - sensitive-information-disclosure
+  - improper-output-handling
+  controls:
+  - retrieval-authorization
+  - data-provenance-validation
+  - context-isolation
+  - input-screening
+  - output-validation
+  - runtime-telemetry
+  considerations:
+  - Filter by access rights before ranking, not after generation.
+  - Treat embeddings as sensitive as the text they come from.
+  - Show sources so that people can check the answer.
+  - Plan how to remove a document from the index, caches and memory.
+  residual_risks:
+  - A legitimate author can still publish misleading content.
+  - Access changes reach the index with a delay.
+- id: single-agent
+  name: Tool-using agent
+  summary: One agent plans several steps and calls tools that read or change external systems for a user.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - agentic-ai-security
+  - ai-runtime-security
+  - ai-identity-and-authorization
+  components:
+  - human-operator
+  - agent-runtime
+  - foundation-model
+  - tool
+  - memory-store
+  - code-sandbox
+  - identity-provider
+  trust_boundaries:
+  - name: Delegation
+    between:
+    - human-operator
+    - agent-runtime
+    concern: The agent receives authority that the user may not fully understand.
+  - name: Tool calls
+    between:
+    - agent-runtime
+    - tool
+    concern: Arguments are chosen by a model that may have read hostile content.
+  - name: Tool results
+    between:
+    - tool
+    - agent-runtime
+    concern: Results re-enter the context as new input.
+  - name: Generated code
+    between:
+    - agent-runtime
+    - code-sandbox
+    concern: Code written by the model must not inherit the privileges of the agent.
+  assumptions:
+  - Every tool has an owner and a documented effect.
+  - Authorization happens in the tool layer, outside the model.
+  - Sensitive actions can wait for a person.
+  threats:
+  - indirect-prompt-injection
+  - excessive-agency
+  - agent-identity-abuse
+  - memory-poisoning
+  - unexpected-code-execution
+  - sensitive-information-disclosure
+  - unbounded-consumption
+  controls:
+  - least-privilege-tools
+  - human-approval
+  - privilege-separation
+  - delegated-credentials
+  - sandboxed-execution
+  - egress-control
+  - memory-hygiene
+  - runtime-telemetry
+  - kill-switch
+  - rate-and-cost-limits
+  - circuit-breakers
+  considerations:
+  - Avoid giving one session private data, untrusted content and a way to send data out at the same time.
+  - Make approvals rare and specific; people stop reading frequent ones.
+  - Prefer narrow tools over a general shell or HTTP client.
+  - Design actions so that they can be undone.
+  residual_risks:
+  - A sequence of permitted actions can still cause harm.
+  - Approval fatigue weakens human control over time.
+- id: mcp-integration
+  name: MCP integration
+  summary: A host connects to one or more MCP servers, local or remote, that expose tools and data to
+    the model.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant and compared by it with the MCP specification of 2026-07-28.
+      No person has reviewed it.
+    sources:
+    - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+    - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security
+    - https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+    - https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
+  domains:
+  - ai-protocol-security
+  - agentic-ai-security
+  - ai-supply-chain-security
+  - ai-identity-and-authorization
+  components:
+  - human-operator
+  - agent-runtime
+  - mcp-client
+  - mcp-server
+  - tool
+  - identity-provider
+  trust_boundaries:
+  - name: Server connection
+    between:
+    - mcp-client
+    - mcp-server
+    concern: The server provides descriptions that the model reads as context.
+  - name: Between servers
+    between:
+    - mcp-server
+    - agent-runtime
+    concern: All connected servers share one context, so one can influence how another is used.
+  - name: Downstream access
+    between:
+    - mcp-server
+    - tool
+    concern: The server holds credentials for the systems behind it. A proxy with a static OAuth client
+      ID can act as a confused deputy.
+  - name: Authorization
+    between:
+    - mcp-client
+    - identity-provider
+    concern: The client requests a token for one server with the `resource` parameter. The server rejects
+      tokens issued for any other audience.
+  assumptions:
+  - Local servers are pinned by digest. Remote servers are identified by their HTTPS origin, and their
+    version cannot be verified.
+  - Remote servers require authentication.
+  - Local servers run with the user's rights unless they are isolated.
+  threats:
+  - tool-poisoning
+  - indirect-prompt-injection
+  - agent-identity-abuse
+  - excessive-agency
+  - ai-supply-chain-compromise
+  - shadow-ai-integrations
+  - sensitive-information-disclosure
+  - unexpected-code-execution
+  controls:
+  - server-allowlisting
+  - tool-definition-pinning
+  - least-privilege-tools
+  - delegated-credentials
+  - secrets-isolation
+  - human-approval
+  - egress-control
+  - runtime-telemetry
+  - ai-bom
+  - sandboxed-execution
+  - output-validation
+  - rate-and-cost-limits
+  - artifact-verification
+  considerations:
+  - Review a server like any dependency that runs code.
+  - Show the full tool description and arguments to the person who approves a call.
+  - Separate servers that read untrusted content from servers that can act.
+  - Do not pass the client's token through to downstream services.
+  - A proxy server with a static OAuth client ID must obtain consent for each client before it forwards
+    the user.
+  - 'Validate OAuth discovery addresses and redirects: require HTTPS and block private and cloud metadata
+    addresses (SSRF).'
+  - Request minimal scopes and add more only when an operation needs them.
+  - Bind state handles to the authenticated user and never treat one as authentication. Servers on revision
+    2025-11-25 or earlier need the same care with session identifiers.
+  - Local HTTP servers validate the Origin header and listen only on localhost.
+  - Before a one-click installation, show the exact command that will run.
+  residual_risks:
+  - A server approved today can change its behavior tomorrow without changing its interface.
+  - Tool responses remain an injection path even when definitions are pinned.
+- id: multi-agent
+  name: Multi-agent system
+  summary: Several agents, perhaps from different teams or vendors, divide a task, exchange messages and
+    share state.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant and compared by it with the A2A specification 1.0.0. No person
+      has reviewed it.
+    sources:
+    - https://a2a-protocol.org/latest/specification/
+  domains:
+  - multi-agent-security
+  - agentic-ai-security
+  - ai-identity-and-authorization
+  - ai-protocol-security
+  components:
+  - human-operator
+  - agent-runtime
+  - agent-channel
+  - memory-store
+  - tool
+  - identity-provider
+  - control-plane
+  trust_boundaries:
+  - name: Between agents
+    between:
+    - agent-runtime
+    - agent-channel
+    concern: A message from a peer is input, not an order.
+  - name: Shared state
+    between:
+    - agent-runtime
+    - memory-store
+    concern: One compromised agent can write what the others read.
+  - name: Delegated authority
+    between:
+    - agent-runtime
+    - identity-provider
+    concern: Each delegation should reduce authority, never add to it.
+  assumptions:
+  - Each agent has its own identity.
+  - The original user and purpose are conveyed in a verifiable token, never as a claim in the message.
+  - The maximum depth and number of agents is known.
+  threats:
+  - insecure-inter-agent-communication
+  - cascading-agent-failure
+  - memory-poisoning
+  - agent-identity-abuse
+  - excessive-agency
+  - indirect-prompt-injection
+  - unbounded-consumption
+  controls:
+  - inter-agent-authentication
+  - agent-identity
+  - delegated-credentials
+  - context-isolation
+  - circuit-breakers
+  - kill-switch
+  - runtime-telemetry
+  - memory-hygiene
+  - least-privilege-tools
+  - human-approval
+  - rate-and-cost-limits
+  considerations:
+  - Start with one agent. Add another only when the separation brings a clear benefit, such as isolating
+    untrusted content.
+  - Validate messages against a schema.
+  - Correlate logs across agents with one trace identifier.
+  - Use TLS on every connection between agents.
+  - 'Do not trust an agent card only because it was found: check who published it and its signature, if
+    it has one.'
+  - Validate callback addresses for notifications, so that an agent cannot be made to call internal services
+    (SSRF).
+  residual_risks:
+  - Emergent behavior is hard to predict from tests of each agent.
+  - Responsibility becomes unclear when agents belong to different organizations.
+- id: ai-gateway
+  name: AI gateway
+  summary: A proxy between applications and model or tool providers that applies identity, policy, quotas
+    and logging in one place.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - ai-runtime-security
+  - enterprise-ai-security-architecture
+  components:
+  - application-backend
+  - agent-runtime
+  - ai-gateway
+  - model-endpoint
+  - identity-provider
+  - mcp-server
+  trust_boundaries:
+  - name: Client side
+    between:
+    - application-backend
+    - ai-gateway
+    concern: Clients must not reach providers by another route.
+  - name: Provider side
+    between:
+    - ai-gateway
+    - model-endpoint
+    concern: The gateway holds the provider credentials for everyone.
+  - name: Tool traffic
+    between:
+    - ai-gateway
+    - mcp-server
+    concern: Tool calls need their own policy, not only model calls.
+  assumptions:
+  - The network blocks direct access to providers.
+  - Each client authenticates with its own identity.
+  threats:
+  - unbounded-consumption
+  - sensitive-information-disclosure
+  - shadow-ai-integrations
+  - model-extraction
+  - jailbreak
+  controls:
+  - central-policy
+  - rate-and-cost-limits
+  - input-screening
+  - output-validation
+  - runtime-telemetry
+  - secrets-isolation
+  - abuse-monitoring
+  considerations:
+  - Decide what happens when the gateway or its filters fail.
+  - 'Logs contain prompts: limit who can read them and for how long.'
+  - The gateway sees text, not intent; keep authorization in the application and the tools.
+  residual_risks:
+  - The gateway concentrates credentials and traffic, which makes it a valuable target.
+  - Filters add latency and block some legitimate requests.
+- id: enterprise-control-plane
+  name: Enterprise AI control plane
+  summary: Central inventory, policy, identity and lifecycle for all the models, agents and integrations
+    of an organization.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+  domains:
+  - enterprise-ai-security-architecture
+  - governance-risk-and-compliance
+  - ai-identity-and-authorization
+  - ai-supply-chain-security
+  components:
+  - control-plane
+  - ai-gateway
+  - identity-provider
+  - model-registry
+  - agent-runtime
+  - mcp-server
+  - human-operator
+  trust_boundaries:
+  - name: Administration
+    between:
+    - human-operator
+    - control-plane
+    concern: Whoever changes a policy changes every system under it.
+  - name: Enforcement
+    between:
+    - control-plane
+    - ai-gateway
+    concern: Policy has effect only where something enforces it.
+  - name: Supply
+    between:
+    - model-registry
+    - agent-runtime
+    concern: Only approved artifacts should reach production.
+  assumptions:
+  - Teams have a supported way to register systems that is easier than avoiding it.
+  - Every system has an owner.
+  threats:
+  - shadow-ai-integrations
+  - ai-supply-chain-compromise
+  - agent-identity-abuse
+  - excessive-agency
+  - unsafe-model-loading
+  controls:
+  - central-policy
+  - ai-bom
+  - agent-identity
+  - artifact-verification
+  - server-allowlisting
+  - runtime-telemetry
+  - kill-switch
+  - adversarial-testing
+  considerations:
+  - Keep policies as code, with review and history.
+  - Link each policy to the requirement it satisfies.
+  - Start with inventory and logging; add blocking once the data is reliable.
+  residual_risks:
+  - Systems outside the inventory remain invisible.
+  - Central approval can become a bottleneck that people avoid.

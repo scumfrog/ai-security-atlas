@@ -1,0 +1,63 @@
+schema_version: '1.0'
+id: web-microsoft-com-0611fdce
+title: Mitigating Skeleton Key, a new type of generative AI jailbreak technique
+url: https://www.microsoft.com/en-us/security/blog/2024/06/26/mitigating-skeleton-key-a-new-type-of-generative-ai-jailbreak-technique/
+alternative_urls: []
+description: null
+resource_type: article
+primary_category: llm-security
+secondary_categories: []
+topics:
+- llm-security/jailbreaking
+tags:
+- jailbreak
+authors: []
+organization: null
+source: microsoft
+publication_date: '2024-06-26'
+publication_date_basis: url-path
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: vendor-research
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-jailbreak
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2024-07-21'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Evasion
+      - Useful links
+      anchor_text: Mitigating Skeleton Key, a new type of generative AI jailbreak technique
+      original_url: https://www.microsoft.com/en-us/security/blog/2024/06/26/mitigating-skeleton-key-a-new-type-of-generative-ai-jailbreak-technique/
+      role: primary
+  imported:
+    title: Mitigating Skeleton Key, a new type of generative AI jailbreak technique
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

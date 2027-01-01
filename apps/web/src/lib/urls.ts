@@ -1,0 +1,30 @@
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+/** Site path that also works when the site is served under a base path. */
+export const href = (path: string): string => `${BASE}${path}`;
+
+const PAGES: Record<string, (id: string) => string> = {
+  resource: (id) => `/resources/${id}/`,
+  threat: (id) => `/threats/${id}/`,
+  control: (id) => `/controls/${id}/`,
+  pattern: (id) => `/architecture/${id}/`,
+  framework: (id) => `/frameworks/${id}/`,
+  component: (id) => `/architecture/#component-${id}`,
+  incident: (id) => `/incidents/#${id}`,
+  requirement: (id) => `/frameworks/${id.replace('/', '/#')}`,
+  topic: (id) => `/domains/${id.replace('/', '/#')}`,
+  domain: (id) => `/domains/${id}/`,
+};
+
+/** Page or anchor of an entity reference such as `threat:tool-poisoning`. */
+export const refHref = (ref: string): string => {
+  const [kind = '', id = ''] = split(ref);
+  const page = PAGES[kind];
+  if (!page) throw new Error(`No page for ${ref}`);
+  return href(page(id));
+};
+
+export const split = (ref: string): [string, string] => {
+  const at = ref.indexOf(':');
+  return [ref.slice(0, at), ref.slice(at + 1)];
+};

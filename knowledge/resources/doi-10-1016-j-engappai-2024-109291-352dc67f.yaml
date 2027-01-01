@@ -1,0 +1,62 @@
+schema_version: '1.0'
+id: doi-10-1016-j-engappai-2024-109291-352dc67f
+title: Enhanced automated code vulnerability repair using large language models
+url: https://doi.org/10.1016/j.engappai.2024.109291
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: ai-assisted-security-research
+secondary_categories: []
+topics:
+- ai-assisted-security-research/ai-assisted-vulnerability-analysis
+- ai-assisted-security-research/secure-software-development
+tags:
+- ai-coding
+authors: []
+organization: null
+source: doi
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-secure-coding
+  - k-vulnerability-research
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2025-06-15'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Misc
+      anchor_text: Enhanced automated code vulnerability repair using large language models
+      original_url: https://doi.org/10.1016/j.engappai.2024.109291
+      role: primary
+  imported:
+    title: Enhanced automated code vulnerability repair using large language models
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

@@ -1,0 +1,63 @@
+schema_version: '1.0'
+id: web-assets-global-website-files-com-313f91a0
+title: 'Tree of Attacks: Jailbreaking Black-Box LLMs Automatically'
+url: https://assets-global.website-files.com/62a8db3f7f80ab5d3420c03a/656eaaed8e762c7543693902_Robust_Intelligence_Blackbox_Attacks_on_LLMs.pdf
+alternative_urls: []
+description: null
+resource_type: research-paper
+primary_category: llm-security
+secondary_categories: []
+topics:
+- llm-security/jailbreaking
+tags:
+- jailbreak
+authors: []
+organization: null
+source: robust-intelligence
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: vendor-research
+confidence: unassessed
+technical_maturity: research
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-jailbreak
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-12-24'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Evasion
+      - Useful links
+      anchor_text: 'Tree of Attacks: Jailbreaking Black-Box LLMs Automatically'
+      original_url: https://assets-global.website-files.com/62a8db3f7f80ab5d3420c03a/656eaaed8e762c7543693902_Robust_Intelligence_Blackbox_Attacks_on_LLMs.pdf
+      role: primary
+  imported:
+    title: 'Tree of Attacks: Jailbreaking Black-Box LLMs Automatically'
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

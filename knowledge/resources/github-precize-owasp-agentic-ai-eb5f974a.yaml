@@ -1,0 +1,64 @@
+schema_version: '1.0'
+id: github-precize-owasp-agentic-ai-eb5f974a
+title: OWASP-Agentic-AI
+url: https://github.com/precize/OWASP-Agentic-AI
+alternative_urls: []
+description: Working to create the OWASP Top 10 for Agentic AI (AI Agent Security).
+resource_type: framework
+primary_category: agentic-ai-security
+secondary_categories:
+- governance-risk-and-compliance
+topics:
+- agentic-ai-security/agent-trust-boundaries
+- governance-risk-and-compliance/owasp-genai-security-project
+tags:
+- agents
+- owasp
+authors: []
+organization: null
+source: github
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-agent-security
+  - k-owasp
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2024-12-07'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Misc
+      anchor_text: OWASP-Agentic-AI
+      original_url: https://github.com/precize/OWASP-Agentic-AI
+      role: primary
+  imported:
+    title: OWASP-Agentic-AI
+    description: Working to create the OWASP Top 10 for Agentic AI (AI Agent Security).
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

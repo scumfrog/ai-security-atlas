@@ -1,0 +1,34 @@
+---
+import { href } from '@/lib/urls';
+
+const links = [
+  ['/domains/', 'Domains'],
+  ['/resources/', 'Resources'],
+  ['/threats/', 'Threats'],
+  ['/controls/', 'Controls'],
+  ['/architecture/', 'Architecture'],
+  ['/frameworks/', 'Frameworks'],
+  ['/incidents/', 'Incidents'],
+] as const;
+const path = Astro.url.pathname;
+---
+
+<ul class="flex flex-col gap-x-5 md:flex-row">
+  {links.map(([to, name]) => {
+    const current = path.startsWith(href(to));
+    return (
+      <li>
+        <a
+          href={href(to)}
+          aria-current={current ? 'page' : undefined}
+          class:list={[
+            'block border-b-2 py-2 hover:border-strong-line md:py-3.5',
+            current ? 'border-accent font-medium' : 'border-transparent',
+          ]}
+        >
+          {name}
+        </a>
+      </li>
+    );
+  })}
+</ul>

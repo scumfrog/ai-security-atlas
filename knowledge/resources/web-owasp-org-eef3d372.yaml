@@ -1,0 +1,63 @@
+schema_version: '1.0'
+id: web-owasp-org-eef3d372
+title: OWASP Top 10 for LLM
+url: https://owasp.org/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-2023-v1_0.pdf
+alternative_urls: []
+description: null
+resource_type: framework
+primary_category: llm-security
+secondary_categories:
+- governance-risk-and-compliance
+topics:
+- llm-security/model-behavioral-integrity
+- governance-risk-and-compliance/owasp-genai-security-project
+tags:
+- owasp
+authors: []
+organization: null
+source: owasp
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: official-documentation
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-llm-risk
+  - k-owasp
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2023-08-07'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Misc
+      anchor_text: OWASP Top 10 for LLM
+      original_url: https://owasp.org/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-2023-v1_0.pdf
+      role: primary
+  imported:
+    title: OWASP Top 10 for LLM
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

@@ -1,0 +1,65 @@
+schema_version: '1.0'
+id: github-promptfoo-promptfoo-728c467f
+title: promptfoo
+url: https://github.com/promptfoo/promptfoo
+alternative_urls: []
+description: Open-source LLM red teaming with 100+ attack types. AI Red teaming, pentesting, and vulnerability
+  scanning for LLMs.
+resource_type: security-tool
+primary_category: ai-red-teaming-and-evaluation
+secondary_categories: []
+topics:
+- ai-red-teaming-and-evaluation/security-evaluation-frameworks
+tags:
+- red-teaming
+authors: []
+organization: null
+source: github
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: not-assessed
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-red-teaming
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2025-12-12'
+    present: true
+    placements:
+    - heading_path:
+      - Abuse
+      - Adversarial Machine Learning
+      - Attacks
+      - Evasion
+      - Useful links
+      anchor_text: promptfoo
+      original_url: https://github.com/promptfoo/promptfoo
+      role: primary
+  imported:
+    title: promptfoo
+    description: Open-source LLM red teaming with 100+ attack types. AI Red teaming, pentesting, and vulnerability
+      scanning for LLMs.
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.

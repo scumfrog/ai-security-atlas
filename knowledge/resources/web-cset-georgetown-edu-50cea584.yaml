@@ -1,0 +1,60 @@
+schema_version: '1.0'
+id: web-cset-georgetown-edu-50cea584
+title: Revisiting AI Red-Teaming
+url: https://cset.georgetown.edu/article/revisiting-ai-red-teaming/
+alternative_urls: []
+description: null
+resource_type: article
+primary_category: ai-red-teaming-and-evaluation
+secondary_categories: []
+topics:
+- ai-red-teaming-and-evaluation/security-evaluation-frameworks
+tags:
+- red-teaming
+authors: []
+organization: null
+source: georgetown-cset
+publication_date: null
+publication_date_basis: null
+last_updated: null
+date_added: '2027-01-01'
+last_verified: null
+review_status: imported
+lifecycle_status: active
+evidence: original-research
+confidence: unassessed
+technical_maturity: unknown
+audience: []
+license:
+  record: CC-BY-SA-4.0
+  resource: null
+classification:
+  status: classified
+  method: deterministic-rules
+  rules:
+  - k-red-teaming
+provenance:
+  origin: upstream-import
+  statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized
+    and classified by deterministic rules.
+  upstream:
+    repository: https://github.com/jiep/offensive-ai-compilation
+    first_imported_revision: b3d4824e9e3f00c9206e4efb59834de096cee7d2
+    first_listed: '2024-10-05'
+    present: true
+    placements:
+    - heading_path:
+      - Use
+      - Misc
+      anchor_text: Revisiting AI Red-Teaming
+      original_url: https://cset.georgetown.edu/article/revisiting-ai-red-teaming/
+      role: primary
+  imported:
+    title: Revisiting AI Red-Teaming
+    description: null
+notes: []
+review_history:
+- date: '2027-01-01'
+  actor: upstream-importer
+  action: imported
+  note: Revision b3d4824e9e3f of Offensive AI Compilation.
