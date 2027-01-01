@@ -35,6 +35,13 @@ const indexed = kind ? { 'data-pagefind-body': true, 'data-pagefind-filter': `ki
       Skip to content
     </a>
     <header class="border-line bg-surface border-b">
+      <p class="border-line border-b px-4 py-2 text-center text-sm" data-draft-notice>
+        <strong>Draft.</strong> An AI assistant wrote the threats, controls, patterns and most links
+        between them. No person has reviewed them yet.{' '}
+        <a class="prose-link" href={href('/about/')}>
+          How far to trust this site
+        </a>
+      </p>
       <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 px-4 md:px-6">
         <a href={href('/')} class="py-3 font-semibold tracking-tight">
           AI Security Atlas
@@ -72,7 +79,16 @@ const indexed = kind ? { 'data-pagefind-body': true, 'data-pagefind-filter': `ki
           >
             Offensive AI Compilation
           </a>
-          , CC BY-SA 4.0. Changes were made.
+          ,{' '}
+          <a
+            class="prose-link"
+            href="https://creativecommons.org/licenses/by-sa/4.0/"
+            rel="license noopener noreferrer"
+          >
+            CC BY-SA 4.0
+          </a>
+          . Changes were made. Independent project, not affiliated with or endorsed by MITRE, OWASP
+          or NIST.
         </p>
         <a class="link" href={href('/about/')}>
           About and licenses

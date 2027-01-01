@@ -75,8 +75,8 @@ does not change them.
 - The explorer renders the whole list as HTML, so it can be read without JavaScript. With JavaScript it loads
   a small index and filters in the browser. Filters live in the address.
 - Pagefind indexes the detail pages at build time for the full-text search.
-- `SITE_URL` and `SITE_BASE` prepare the build for Vercel or GitHub Pages. Nothing deploys it. Before a
-  deployment, read the open items in the [roadmap](../roadmap/roadmap.md).
+- `SITE_URL` and `SITE_BASE` set the address. CI publishes `main` on GitHub Pages under `/ai-security-atlas/`
+  ([ADR 012](../adr/012-publish-on-github-pages.md)).
 
 ## Future ingestion (designed, not active)
 

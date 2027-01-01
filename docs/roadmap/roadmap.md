@@ -28,11 +28,12 @@ The value now depends on reviewed links, not on more code. In this order:
 
 ## Decisions for the owner
 
-- Whether and where to deploy.
+- When to remove the draft notice and `noindex`. Both wait for a person to review the curated content.
+- A public contact for corrections and removal requests. The repository is private, so readers cannot open issues.
 
 ## Known limits
 
-- No resource is verified, and 332 of 597 have no evidence level, because upstream does not give one.
+- No resource is verified, and 332 of 597 records have no evidence level, because upstream does not give one.
 - 432 resources have no publication date. Dates come only from arXiv or IACR numbers and from addresses that
   contain them.
 - Authors, organizations, licenses and technical maturity of the resources are mostly unknown.
@@ -42,9 +43,10 @@ The value now depends on reviewed links, not on more code. In this order:
 - `minimatch` has a moderate advisory (GHSA-p9q2-3w37-w9wr). It only runs in the linter, and the fixed version
   was younger than the 7-day cooldown.
 
-## Before a deployment
+## Gaps found by the review before publishing (2027-01-01)
 
-- The owner approves it in writing.
-- The host sends the headers that the threat model lists.
-- Set `SITE_URL` and `SITE_BASE`, and decide about `noindex` and `robots.txt`.
-- Review the attribution.
+- No threat covers overreliance on wrong answers (LLM09), human-agent trust exploitation (ASI09) or rogue agents
+  (ASI10).
+- Server-side request forgery appears only as a design consideration. It deserves its own threat and control.
+- NIST published a draft of version 2.0 of its AI risk framework on 2026-12-09. The catalog still uses version 1.0,
+  the final one.

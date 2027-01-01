@@ -12,7 +12,8 @@ our pipelines, our CI and the readers' browsers, and AI assistants read it while
 - Escaping at the exit, plus a CSP without inline code as a second barrier.
 - The pipelines do not open the links they import. The only network access is `git fetch` of one configured
   repository, in commands that CI does not run.
-- CI jobs have read permission and no secrets, and deploy nothing.
+- CI jobs have read permission and no secrets. Only the job that publishes the site can write, and only to Pages
+  ([ADR 012](012-publish-on-github-pages.md)).
 - Referenced tools, exploits and models are never downloaded.
 
 The [threat model](../security/threat-model.md) has the details and the conditions for future network access.
@@ -26,5 +27,5 @@ The [threat model](../security/threat-model.md) has the details and the conditio
 
 ## Consequences
 
-- Dead links are not detected yet.
+- Dead links are not detected automatically. A manual review on 2027-01-01 marked nine as unavailable.
 - Descriptions lose the formatting they had upstream.

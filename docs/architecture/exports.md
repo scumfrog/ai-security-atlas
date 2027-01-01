@@ -6,7 +6,7 @@
 ## Envelope
 
 Every file is a JSON object with `export`, `export_version` and `items`, plus the versions of the schema and
-the taxonomy and the licenses. Read `index.json` first: it lists each file with its item count and SHA-256.
+the taxonomy, the licenses and the attribution. Read `index.json` first: it lists each file with its item count and SHA-256.
 
 `knowledge_revision` is a hash of the content. It changes only when the knowledge changes, so a consumer can
 use it to skip work. Files carry no build time.
@@ -33,7 +33,9 @@ use it to skip work. Files carry no build time.
 - `null` means unknown. It never means "none" or "not applicable".
 - `similar_resources` is a navigation aid computed from shared topics. It is not a relationship.
 - Text fields are plain text from third parties. Escape them.
-- Keep the attribution: the content is CC BY-SA 4.0.
+- Keep the `attribution` object of the envelope: the content is CC BY-SA 4.0, except the third parties it lists.
+- Do not link to a resource whose `lifecycle_status` is `unavailable`: the address may belong to somebody else now.
+- Rejected records and relationships are not exported.
 
 ## Versions
 
@@ -42,4 +44,7 @@ use it to skip work. Files carry no build time.
 - `schema_version` follows the YAML records in `knowledge/` and the files in `schemas/`.
 - `taxonomy_version` follows semantic versioning. Removing or renaming a domain or topic is a major change.
 
-RSS and Atom feeds do not exist yet. They need a public address to be useful.
+Version 1.1 added `attribution` to every file and `lifecycle_status` to the recent lists.
+
+The public address is <https://deangellabs.github.io/ai-security-atlas/exports/v1/index.json>. RSS and Atom feeds
+do not exist yet.

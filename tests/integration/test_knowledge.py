@@ -67,7 +67,8 @@ def test_exports_are_deterministic_and_consistent(knowledge: Knowledge) -> None:
     first, second = export.build(knowledge), export.build(knowledge)
     assert first == second
     stats = first["stats.json"]["items"][0]
-    assert stats["resources"] == len(knowledge.resources) == first["resources.json"]["count"]
+    published = [r for r in knowledge.resources if r.review_status is not m.ReviewStatus.REJECTED]
+    assert stats["resources"] == len(published) == first["resources.json"]["count"]
     primary = sum(d["primary"] for d in stats["by_domain"])
     assert primary + stats["unclassified_resources"] == stats["resources"]
     assert stats["verified_resources"] == 0
@@ -90,3 +91,43 @@ def test_graph_connects_research_to_requirements(knowledge: Knowledge) -> None:
     for edge in edges:
         if edge.review_status == "verified":
             assert edge.origin == "official-catalog"
+
+
+def test_rejected_content_is_not_exported(knowledge: Knowledge) -> None:
+    resource = next(
+        e.source.split(":")[1] for e in compile_edges(knowledge) if e.type == "describes"
+    )
+    records = [
+        r.model_copy(update={"review_status": m.ReviewStatus.REJECTED}) if r.id == resource else r
+        for r in knowledge.resources
+    ]
+    exports = export.build(broken(knowledge, resources=records))
+    assert resource not in str(exports)
+
+
+def test_a_rejected_edge_overrules_the_derived_one(knowledge: Knowledge) -> None:
+    derived = next(e for e in compile_edges(knowledge) if e.type == "demonstrates")
+    group = m.RelationshipGroup(
+        source=derived.source,
+        type=m.RelationType.DEMONSTRATES,
+        targets=[derived.target],
+        review_status=m.ReviewStatus.REJECTED,
+        provenance=m.Provenance(origin=m.Origin.AI_GENERATED, statement="Wrong."),
+    )
+    others = [
+        g
+        for g in knowledge.relationships
+        if not (g.source == derived.source and g.type is m.RelationType.DEMONSTRATES)
+    ]
+    edges = compile_edges(broken(knowledge, relationships=[*others, group]))
+    ends = {(e.source, e.type, e.target) for e in edges}
+    assert (derived.source, derived.type, derived.target) not in ends
+
+
+def test_every_export_carries_its_attribution(knowledge: Knowledge) -> None:
+    """The files are public and the repository is not: each one must stand on its own."""
+    for content in export.build(knowledge).values():
+        attribution = content["attribution"]
+        assert attribution["license_url"].startswith("https://creativecommons.org/licenses/by-sa/")
+        assert "Escribano" in attribution["adapted_from"]["creators"]
+        assert "MITRE" in attribution["third_party"][0]["notice"]

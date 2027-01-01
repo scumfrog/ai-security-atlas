@@ -1,7 +1,7 @@
 # Threat model of the platform
 
 Scope: the pipelines, the repository, its CI and the static site. Reviewed on 2027-01-01 against the code. It
-needs a new review before the first deployment and before any automatic ingestion.
+was reviewed again that day for the first publication, and needs another review before any automatic ingestion.
 
 ## Assets
 
@@ -11,7 +11,8 @@ needs a new review before the first deployment and before any automatic ingestio
 | Provenance and attribution | Trust and license compliance depend on them |
 | Repository and CI | A way to change everything else |
 | Readers' browsers | They open pages built from third-party text |
-| Privacy of the repository | The project is not public |
+| Privacy of the repository | Only the built site is public |
+| Reputation of the publisher | The site carries the name of the organization |
 
 ## Trust boundaries
 
@@ -36,11 +37,14 @@ needs a new review before the first deployment and before any automatic ingestio
 | 6 | An invented mapping looks official | 2, 7 | Identifiers must exist in a versioned catalog. Machine origins cannot be marked as reviewed. The site labels them |
 | 7 | Instructions hidden in imported text control an assistant | 1, 7 | No model runs in the pipelines. AGENTS.md says imported text is data. The gate accepts only known identifiers in a strict schema |
 | 8 | A linked page attacks the reader | 4 | Links show their host and use `noopener noreferrer`. The site loads nothing from other hosts |
-| 9 | A pull request steals credentials | 5 | Our jobs have read-only permission, no secrets, and do not keep the token. Nothing deploys |
+| 9 | A pull request steals credentials | 5 | Our jobs have read-only permission, no secrets, and do not keep the token. The jobs that publish do not run for pull requests |
 | 10 | A compromised action or package | 5, 6 | Actions pinned by commit, lockfiles with hashes, 7-day cooldown, install scripts off except esbuild, known-malware and vulnerability checks |
 | 11 | A secret enters the repository | 5 | gitleaks in pre-commit and CI |
-| 12 | The project becomes public by accident | all | Private repository, no deployment workflow, push to upstream disabled, `noindex` and `robots.txt` in the build |
+| 12 | The repository becomes public by accident | all | Private repository, push to upstream disabled. Only the contents of `dist` are published |
 | 13 | A search query injects markup | 3 | Queries and results are written as text. A browser test covers it |
+| 14 | Somebody publishes a modified site | 5, 6 | Only `main` publishes, after every check. The job with write access runs no code from the repository, and the `github-pages` environment accepts only `main` |
+| 15 | A linked address changes owner | 4 | Links were reviewed by hand on 2027-01-01. Dead ones are shown without a link and harmful ones are rejected |
+| 16 | Readers or search engines take the draft as reviewed advice | 3 | Draft notice and `noindex` on every page, both covered by tests, and a status on every link |
 
 ## Requirements for future network access
 
@@ -65,9 +69,11 @@ fetches other addresses, link checks included, must have all of these first:
 
 - **Nobody has reviewed the curated content.** An AI assistant drafted the threats, controls, patterns and
   most links. The labels say so, but a reader can ignore them. This is the largest risk today.
-- **Links can rot or change owner.** There is no link check yet.
-- **The CSP is in a `<meta>` tag**, which cannot carry `frame-ancestors`. The future host must send
-  `Content-Security-Policy: frame-ancestors 'none'` and `X-Content-Type-Options: nosniff` as headers.
+- **Links can rot or change owner.** The review of 2027-01-01 found two that had. There is no automatic check yet.
+- **The CSP is in a `<meta>` tag**, which cannot carry `frame-ancestors`. GitHub Pages cannot send
+  that header or `X-Content-Type-Options`. Another site can embed ours, but there is no login, form or user data to
+  steal. Accepted in ADR 012.
+- **The JSON files can be indexed.** They cannot carry `noindex`, and `robots.txt` has no effect under a subpath.
 - **Pagefind needs `wasm-unsafe-eval`.** It allows WebAssembly but not `eval`.
 - **Organization workflows** (automerge, change type) have more permissions than ours. Their repository
   controls them.

@@ -53,7 +53,15 @@ const assessment: [string, string][] = [
   <Crumbs trail={[['/resources/', 'Resources']]} />
   <h1 class="max-w-[46ch] wrap-anywhere">{r.title}</h1>
   <p class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2" data-pagefind-ignore>
-    <External url={r.url} text={`Open on ${new URL(r.url).hostname}`} class="button text-accent" />
+    {r.lifecycle_status === 'unavailable' ? (
+      <strong data-unavailable>The original is no longer at its address</strong>
+    ) : (
+      <External
+        url={r.url}
+        text={`Open on ${new URL(r.url).hostname}`}
+        class="button text-accent"
+      />
+    )}
     <Status status={r.review_status} />
   </p>
 
@@ -64,7 +72,7 @@ const assessment: [string, string][] = [
           <>
             <p class="max-w-prose text-base">{r.description}</p>
             <p class="text-muted mt-2 text-sm" data-pagefind-ignore>
-              Imported text. Nobody has written an analysis yet.
+              Description from the original list. Nobody has checked it or written an analysis yet.
             </p>
           </>
         ) : (

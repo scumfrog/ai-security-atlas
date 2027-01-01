@@ -23,5 +23,6 @@ licenses for software. The project is private and may become open source.
 ## Consequences
 
 - Every export carries its license and attribution.
-- Before publishing, somebody must review the terms of the OWASP MCP Top 10 again.
+- OWASP publishes two licenses for the MCP Top 10: CC BY-NC-SA 4.0 on its page and CC BY-SA 4.0 in `LICENSE.md`. We
+  assume the stricter one, and our license excludes its titles (checked on 2027-01-01).
 - This is an engineering decision, not legal advice.

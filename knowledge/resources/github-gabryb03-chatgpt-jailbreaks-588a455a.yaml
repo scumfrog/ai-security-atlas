@@ -20,8 +20,8 @@ publication_date_basis: null
 last_updated: null
 date_added: '2027-01-01'
 last_verified: null
-review_status: imported
-lifecycle_status: active
+review_status: rejected
+lifecycle_status: unavailable
 evidence: not-assessed
 confidence: unassessed
 technical_maturity: unknown
@@ -66,3 +66,8 @@ review_history:
   actor: ai-assistant
   action: updated
   note: 'Type corrected from security-tool to dataset: the entry is not a security tool.'
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: rejected
+  note: GitHub blocked the repository for breaking its terms, and the address now redirects to a list
+    of sexual deepfake tools. Left out of the exports and the site.

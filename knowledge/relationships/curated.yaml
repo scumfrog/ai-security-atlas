@@ -31,12 +31,11 @@
   - requirement:mitre-atlas/AML.T0051.000
   - requirement:mitre-atlas/AML.T0093
   - requirement:owasp-agentic-top-10/ASI01
-  - requirement:owasp-mcp-top-10/MCP06:2025
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:indirect-prompt-injection
   type: affects
@@ -73,12 +72,11 @@
   - requirement:mitre-atlas/AML.T0066
   - requirement:owasp-agentic-top-10/ASI01
   - requirement:owasp-mcp-top-10/MCP06:2025
-  - requirement:owasp-mcp-top-10/MCP10:2025
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:jailbreak
   type: affects
@@ -110,8 +108,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:sensitive-information-disclosure
   type: affects
@@ -148,8 +146,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:system-prompt-leakage
   type: affects
@@ -175,13 +173,12 @@
   targets:
   - requirement:owasp-llm-top-10/LLM07:2025
   - requirement:mitre-atlas/AML.T0069.002
-  - requirement:mitre-atlas/AML.T0084.001
   - requirement:mitre-atlas/AML.T0085.003
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:improper-output-handling
   type: affects
@@ -209,13 +206,12 @@
   targets:
   - requirement:owasp-llm-top-10/LLM05:2025
   - requirement:mitre-atlas/AML.T0077
-  - requirement:mitre-atlas/AML.T0102
   - requirement:owasp-mcp-top-10/MCP05:2025
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:unbounded-consumption
   type: affects
@@ -247,8 +243,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:model-extraction
   type: affects
@@ -276,12 +272,12 @@
   targets:
   - requirement:mitre-atlas/AML.T0005.001
   - requirement:mitre-atlas/AML.T0024
-  - requirement:mitre-atlas/AML.T0048.004
+  - requirement:owasp-llm-top-10/LLM10:2025
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:training-data-inference
   type: affects
@@ -308,13 +304,12 @@
   type: maps-to
   targets:
   - requirement:owasp-llm-top-10/LLM02:2025
-  - requirement:mitre-atlas/AML.T0024
   - requirement:mitre-atlas/AML.T0137
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:adversarial-evasion
   type: affects
@@ -345,8 +340,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:training-data-poisoning
   type: affects
@@ -378,8 +373,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:model-backdoor
   type: affects
@@ -410,11 +405,12 @@
   - requirement:mitre-atlas/AML.T0018
   - requirement:mitre-atlas/AML.T0043.004
   - requirement:mitre-atlas/AML.T0147
+  - requirement:owasp-llm-top-10/LLM03:2025
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:rag-poisoning
   type: affects
@@ -446,11 +442,13 @@
   - requirement:mitre-atlas/AML.T0070
   - requirement:mitre-atlas/AML.T0071
   - requirement:mitre-atlas/AML.T0066
+  - requirement:owasp-agentic-top-10/ASI06
+  - requirement:owasp-llm-top-10/LLM04:2025
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:memory-poisoning
   type: affects
@@ -478,11 +476,12 @@
   targets:
   - requirement:mitre-atlas/AML.T0080
   - requirement:owasp-agentic-top-10/ASI06
+  - requirement:owasp-mcp-top-10/MCP10:2025
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:cross-tenant-leakage
   type: affects
@@ -510,13 +509,12 @@
   targets:
   - requirement:owasp-llm-top-10/LLM08:2025
   - requirement:owasp-llm-top-10/LLM02:2025
-  - requirement:mitre-atlas/AML.T0085.000
   - requirement:owasp-mcp-top-10/MCP10:2025
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:excessive-agency
   type: affects
@@ -550,11 +548,12 @@
   - requirement:mitre-atlas/AML.T0101
   - requirement:owasp-agentic-top-10/ASI02
   - requirement:owasp-mcp-top-10/MCP02:2025
+  - requirement:owasp-agentic-top-10/ASI03
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:tool-poisoning
   type: affects
@@ -592,8 +591,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:agent-identity-abuse
   type: affects
@@ -622,9 +621,7 @@
 - source: threat:agent-identity-abuse
   type: maps-to
   targets:
-  - requirement:mitre-atlas/AML.T0012
   - requirement:mitre-atlas/AML.T0083
-  - requirement:mitre-atlas/AML.T0091
   - requirement:mitre-atlas/AML.T0098
   - requirement:owasp-agentic-top-10/ASI03
   - requirement:owasp-mcp-top-10/MCP01:2025
@@ -633,8 +630,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:insecure-inter-agent-communication
   type: affects
@@ -660,14 +657,12 @@
 - source: threat:insecure-inter-agent-communication
   type: maps-to
   targets:
-  - requirement:mitre-atlas/AML.T0118
-  - requirement:mitre-atlas/AML.T0073
   - requirement:owasp-agentic-top-10/ASI07
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:cascading-agent-failure
   type: affects
@@ -701,8 +696,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:unexpected-code-execution
   type: affects
@@ -731,15 +726,14 @@
   type: maps-to
   targets:
   - requirement:mitre-atlas/AML.T0050
-  - requirement:mitre-atlas/AML.T0102
   - requirement:mitre-atlas/AML.T0105
   - requirement:owasp-agentic-top-10/ASI05
   - requirement:owasp-mcp-top-10/MCP05:2025
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:ai-supply-chain-compromise
   type: affects
@@ -777,8 +771,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:unsafe-model-loading
   type: affects
@@ -808,11 +802,12 @@
   - requirement:owasp-llm-top-10/LLM03:2025
   - requirement:mitre-atlas/AML.T0011.000
   - requirement:mitre-atlas/AML.T0148
+  - requirement:owasp-llm-top-10/LLM04:2025
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:shadow-ai-integrations
   type: affects
@@ -839,14 +834,12 @@
 - source: threat:shadow-ai-integrations
   type: maps-to
   targets:
-  - requirement:mitre-atlas/AML.T0132
   - requirement:owasp-mcp-top-10/MCP09:2025
-  - requirement:owasp-mcp-top-10/MCP08:2025
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:deepfake-impersonation
   type: affects
@@ -873,13 +866,12 @@
   type: maps-to
   targets:
   - requirement:mitre-atlas/AML.T0052.001
-  - requirement:mitre-atlas/AML.T0073
   - requirement:mitre-atlas/AML.T0088
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:ai-enabled-social-engineering
   type: affects
@@ -907,8 +899,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:ai-enabled-fraud
   type: affects
@@ -933,13 +925,12 @@
 - source: threat:ai-enabled-fraud
   type: maps-to
   targets:
-  - requirement:mitre-atlas/AML.T0016.002
-  - requirement:mitre-atlas/AML.T0048
+  - requirement:mitre-atlas/AML.T0052.001
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: threat:ai-enabled-disinformation
   type: affects
@@ -959,17 +950,6 @@
   provenance:
     origin: ai-generated
     statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
-- source: threat:ai-enabled-disinformation
-  type: maps-to
-  targets:
-  - requirement:mitre-atlas/AML.T0048.002
-  - requirement:owasp-llm-top-10/LLM09:2025
-  review_status: pending-review
-  provenance:
-    origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
     sources: []
 - source: threat:autonomous-offensive-operations
   type: affects
@@ -1001,8 +981,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:privilege-separation
   type: protects
@@ -1022,8 +1002,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:input-screening
   type: protects
@@ -1041,12 +1021,11 @@
   targets:
   - requirement:mitre-atlas/AML.M0020
   - requirement:mitre-atlas/AML.M0033
-  - requirement:mitre-atlas/AML.M0015
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:output-validation
   type: protects
@@ -1066,8 +1045,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:least-privilege-tools
   type: protects
@@ -1089,8 +1068,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:human-approval
   type: protects
@@ -1106,11 +1085,12 @@
   type: implements
   targets:
   - requirement:mitre-atlas/AML.M0029
+  - requirement:nist-ai-rmf/MAP-3
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:sandboxed-execution
   type: protects
@@ -1128,8 +1108,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:egress-control
   type: protects
@@ -1145,13 +1125,12 @@
 - source: control:egress-control
   type: implements
   targets:
-  - requirement:mitre-atlas/AML.M0028
-  - requirement:mitre-atlas/AML.M0033
+  - requirement:mitre-atlas/AML.M0032
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:context-isolation
   type: protects
@@ -1172,8 +1151,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:retrieval-authorization
   type: protects
@@ -1189,13 +1168,13 @@
 - source: control:retrieval-authorization
   type: implements
   targets:
-  - requirement:mitre-atlas/AML.M0005
-  - requirement:mitre-atlas/AML.M0019
+  - requirement:mitre-atlas/AML.M0027
+  - requirement:mitre-atlas/AML.M0028
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:data-provenance-validation
   type: protects
@@ -1215,8 +1194,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:memory-hygiene
   type: protects
@@ -1234,8 +1213,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:artifact-verification
   type: protects
@@ -1255,8 +1234,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:safe-model-formats
   type: protects
@@ -1277,8 +1256,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:ai-bom
   type: protects
@@ -1296,11 +1275,12 @@
   - requirement:mitre-atlas/AML.M0023
   - requirement:nist-ai-rmf/GOVERN-6
   - requirement:nist-ai-rmf/MANAGE-3
+  - requirement:nist-ai-rmf/GOVERN-1
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:server-allowlisting
   type: protects
@@ -1316,14 +1296,12 @@
 - source: control:server-allowlisting
   type: implements
   targets:
-  - requirement:mitre-atlas/AML.M0028
-  - requirement:mitre-atlas/AML.M0043
   - requirement:nist-ai-rmf/GOVERN-6
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:tool-definition-pinning
   type: protects
@@ -1339,12 +1317,11 @@
   type: implements
   targets:
   - requirement:mitre-atlas/AML.M0014
-  - requirement:mitre-atlas/AML.M0043
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:delegated-credentials
   type: protects
@@ -1365,8 +1342,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:agent-identity
   type: protects
@@ -1383,12 +1360,12 @@
   type: implements
   targets:
   - requirement:mitre-atlas/AML.M0026
-  - requirement:nist-ai-rmf/GOVERN-2
+  - requirement:mitre-atlas/AML.M0027
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:secrets-isolation
   type: protects
@@ -1404,12 +1381,12 @@
 - source: control:secrets-isolation
   type: implements
   targets:
-  - requirement:mitre-atlas/AML.M0012
+  - requirement:mitre-atlas/AML.M0027
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:inter-agent-authentication
   type: protects
@@ -1424,13 +1401,12 @@
 - source: control:inter-agent-authentication
   type: implements
   targets:
-  - requirement:mitre-atlas/AML.M0026
   - requirement:mitre-atlas/AML.M0037
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:rate-and-cost-limits
   type: protects
@@ -1451,8 +1427,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:circuit-breakers
   type: protects
@@ -1468,12 +1444,11 @@
   type: implements
   targets:
   - requirement:mitre-atlas/AML.M0036
-  - requirement:mitre-atlas/AML.M0032
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:kill-switch
   type: protects
@@ -1494,8 +1469,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:runtime-telemetry
   type: protects
@@ -1514,11 +1489,13 @@
   - requirement:mitre-atlas/AML.M0024
   - requirement:mitre-atlas/AML.M0038
   - requirement:nist-ai-rmf/MEASURE-3
+  - requirement:nist-ai-rmf/MEASURE-2
+  - requirement:nist-ai-rmf/MANAGE-4
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:adversarial-testing
   type: protects
@@ -1539,8 +1516,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:robust-training
   type: protects
@@ -1559,8 +1536,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:privacy-preserving-training
   type: protects
@@ -1579,8 +1556,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:output-minimization
   type: protects
@@ -1598,8 +1575,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:central-policy
   type: protects
@@ -1614,13 +1591,13 @@
 - source: control:central-policy
   type: implements
   targets:
-  - requirement:mitre-atlas/AML.M0019
   - requirement:nist-ai-rmf/GOVERN-1
+  - requirement:mitre-atlas/AML.M0028
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:synthetic-media-detection
   type: protects
@@ -1639,8 +1616,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
 - source: control:out-of-band-verification
   type: protects
@@ -1650,16 +1627,6 @@
   provenance:
     origin: ai-generated
     statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
-- source: control:out-of-band-verification
-  type: implements
-  targets:
-  - requirement:mitre-atlas/AML.M0018
-  review_status: pending-review
-  provenance:
-    origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
     sources: []
 - source: control:content-provenance
   type: protects
@@ -1689,6 +1656,147 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant. The identifiers exist in the official catalog; the
-      correspondence is not reviewed.
+    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
+      No person has reviewed it.
     sources: []
+- source: incident:aml-cs0004
+  type: demonstrates
+  targets:
+  - threat:ai-enabled-fraud
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Read by an AI assistant in the MITRE ATLAS case study: fraudulent invoices worth 77 million
+      dollars after evading face recognition.'
+    sources:
+    - https://atlas.mitre.org/studies/AML.CS0004
+- source: incident:aml-cs0017
+  type: demonstrates
+  targets:
+  - threat:ai-enabled-fraud
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Read by an AI assistant in the MITRE ATLAS case study: false unemployment claims filed
+      after evading identity verification.'
+    sources:
+    - https://atlas.mitre.org/studies/AML.CS0017
+- source: incident:aml-cs0034
+  type: demonstrates
+  targets:
+  - threat:ai-enabled-fraud
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Read by an AI assistant in the MITRE ATLAS case study: a deepfake tool sold to open fraudulent
+      accounts.'
+    sources:
+    - https://atlas.mitre.org/studies/AML.CS0034
+- source: incident:aml-cs0002
+  type: demonstrates
+  targets:
+  - threat:adversarial-evasion
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the case poisons a shared malware dataset; it evades no model.
+    sources: []
+- source: incident:aml-cs0009
+  type: demonstrates
+  targets:
+  - threat:model-backdoor
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the chatbot learned abusive language; no trigger was planted.
+    sources: []
+- source: incident:aml-cs0025
+  type: demonstrates
+  targets:
+  - threat:model-backdoor
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the case shows dataset poisoning, not a trigger.
+    sources: []
+- source: incident:aml-cs0041
+  type: demonstrates
+  targets:
+  - threat:cascading-agent-failure
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the instructions spread through repositories, not between
+      agents.
+    sources: []
+- source: incident:aml-cs0060
+  type: demonstrates
+  targets:
+  - threat:unexpected-code-execution
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the script runs in the browser of a support agent, which
+      is improper output handling.
+    sources: []
+- source: incident:aml-cs0061
+  type: demonstrates
+  targets:
+  - threat:unexpected-code-execution
+  - threat:sensitive-information-disclosure
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but malware uses an AI service as a relay; the AI system is not
+      the victim.
+    sources: []
+- source: incident:aml-cs0068
+  type: demonstrates
+  targets:
+  - threat:unexpected-code-execution
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the attacking agents ran the commands; this is autonomous
+      offensive activity.
+    sources: []
+- source: incident:aml-cs0073
+  type: demonstrates
+  targets:
+  - threat:unexpected-code-execution
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the attacking agents ran the commands; this is autonomous
+      offensive activity.
+    sources: []
+- source: incident:aml-cs0074
+  type: demonstrates
+  targets:
+  - threat:unexpected-code-execution
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the attacking agents ran the commands; this is autonomous
+      offensive activity.
+    sources: []
+- source: incident:aml-cs0082
+  type: demonstrates
+  targets:
+  - threat:adversarial-evasion
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: The rule would link them, but the trigger activates a planted backdoor, not an evasion.
+    sources: []
+- source: incident:aml-cs0078
+  type: demonstrates
+  targets:
+  - threat:unsafe-model-loading
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Read by an AI assistant in the MITRE ATLAS case study: the server loaded and ran code
+      from a model repository.'
+    sources:
+    - https://atlas.mitre.org/studies/AML.CS0078

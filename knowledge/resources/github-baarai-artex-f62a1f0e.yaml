@@ -54,9 +54,14 @@ provenance:
     title: ARTEX
     description: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed
       findings.
-notes: []
+notes:
+- 'MITRE ATLAS documents attacks carried out with this tool: AML.CS0083 and AML.CS0084.'
 review_history:
 - date: '2027-01-01'
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-01'
+  actor: ai-assistant
+  action: updated
+  note: Note added from MITRE ATLAS 2026.12.

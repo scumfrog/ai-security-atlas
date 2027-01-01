@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, test } from './fixtures';
+import { expect, items, test } from './fixtures';
 
 // Reads the built files directly: 700 pages are too many to visit one by one.
 test('every internal link and anchor exists', () => {
@@ -29,4 +29,26 @@ test('every internal link and anchor exists', () => {
     }
   expect([...broken]).toEqual([]);
   expect(pages.size).toBeGreaterThan(600);
+});
+
+test('every page says it is a draft and asks not to be indexed', () => {
+  const wrong = readdirSync('dist', { recursive: true, encoding: 'utf8' }).filter((file) => {
+    if (!file.endsWith('.html')) return false;
+    const html = readFileSync(join('dist', file), 'utf8');
+    return !html.includes('data-draft-notice') || !html.includes('content="noindex, nofollow"');
+  });
+  expect(wrong).toEqual([]);
+});
+
+test('no page links to an address that is no longer the original', () => {
+  const gone = items<{ url: string; lifecycle_status: string }>('resources')
+    .filter((r) => r.lifecycle_status === 'unavailable')
+    .map((r) => `href="${r.url}"`);
+  expect(gone.length).toBeGreaterThan(0);
+  const linked = readdirSync('dist', { recursive: true, encoding: 'utf8' }).filter((file) => {
+    if (!file.endsWith('.html')) return false;
+    const html = readFileSync(join('dist', file), 'utf8');
+    return gone.some((href) => html.includes(href));
+  });
+  expect(linked).toEqual([]);
 });

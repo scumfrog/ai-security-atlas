@@ -118,7 +118,7 @@
   layer: agent
 - id: mcp-client
   name: MCP client
-  summary: The side of the Model Context Protocol that runs in the host and connects to servers.
+  summary: The side of the Model Context Protocol that runs in the host. Each client connects to one server.
   review_status: pending-review
   provenance:
     origin: ai-generated

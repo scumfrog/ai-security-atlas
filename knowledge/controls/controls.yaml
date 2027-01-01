@@ -77,7 +77,8 @@
 - id: human-approval
   name: Require human approval for consequential actions
   summary: Stop before irreversible or sensitive actions and show a person exactly what will happen, with
-    the real parameters.
+    the real parameters. MCP asks hosts for user consent before any tool call; pre-approve only low-risk
+    tools.
   review_status: pending-review
   provenance:
     origin: ai-generated
@@ -91,9 +92,9 @@
   verification: Trigger each sensitive action and check that it cannot complete without approval, including
     after retries.
 - id: sandboxed-execution
-  name: Run generated code in a sandbox
-  summary: Execute model-written code in a disposable environment without credentials, host access or
-    open network.
+  name: Run generated code and local servers in a sandbox
+  summary: Run model-written code and third-party local servers in an isolated environment with only the
+    files, credentials and network they need.
   review_status: pending-review
   provenance:
     origin: ai-generated
@@ -244,7 +245,8 @@
   verification: Pick a deployed system and find every AI component it uses in the inventory.
 - id: server-allowlisting
   name: Approve MCP servers and integrations
-  summary: Let clients connect only to reviewed servers, identified by a verifiable origin and version.
+  summary: Let clients connect only to reviewed servers. Identify local servers by digest and remote servers
+    by their HTTPS origin; the name and version that a server reports about itself prove nothing.
   review_status: pending-review
   provenance:
     origin: ai-generated
@@ -331,8 +333,8 @@
   verification: Scan prompts, traces and memory for test credentials planted in the tool layer.
 - id: inter-agent-authentication
   name: Authenticate and limit messages between agents
-  summary: Verify the sender and integrity of each message, and check the requested action against the
-    original user's authority, not the peer's claim.
+  summary: Encrypt the channel, verify the sender, integrity and freshness of each message, and check
+    the requested action against the original user's authority, not the peer's claim.
   review_status: pending-review
   provenance:
     origin: ai-generated
@@ -347,6 +349,7 @@
   - ai-protocol-security/protocol-authentication
   function: prevent
   verification: Send a forged message and a valid one that exceeds the delegated scope; both must be refused.
+    Replay a captured valid message and check that it is rejected.
 - id: rate-and-cost-limits
   name: Limit rate, tokens and cost
   summary: Set quotas for requests, tokens, tool calls and spending by user, agent and task.
@@ -451,7 +454,7 @@
   verification: Report accuracy under adaptive attack next to clean accuracy.
 - id: privacy-preserving-training
   name: Train with privacy guarantees
-  summary: Use differential privacy, minimization and deduplication so that the model does not reveal
+  summary: Use differential privacy, minimization and deduplication to limit what the model reveals about
     individual records.
   review_status: pending-review
   provenance:

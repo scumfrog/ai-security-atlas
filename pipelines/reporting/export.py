@@ -12,13 +12,58 @@ from pipelines import models as m
 from pipelines.reporting.graph import Edge, compile_edges
 from pipelines.store import Knowledge, to_plain, write_json
 
-EXPORT_VERSION = "1.0"
+EXPORT_VERSION = "1.1"
 RECENT_LIMIT = 50
 SIMILAR_LIMIT = 6
 
 LICENSES = {
     "knowledge": "CC-BY-SA-4.0, adapted from Offensive AI Compilation",
     "mitre-atlas": "Apache-2.0, copyright MITRE",
+}
+# Travels in every file, so that each one meets CC BY-SA 4.0 section 3 on its own.
+ATTRIBUTION = {
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "adapted_from": {
+        "title": "Offensive AI Compilation",
+        "creators": "José Ignacio Escribano, Miguel Hernández and contributors",
+        "url": "https://github.com/jiep/offensive-ai-compilation",
+    },
+    "changes": (
+        "Entries split into records, links normalized, duplicates merged, some titles and links "
+        "corrected, everything reclassified; threats, controls, patterns and mappings added."
+    ),
+    "warranty": "Provided as is, without warranties of any kind; see the license.",
+    "endorsement": "Not affiliated with or endorsed by the sources named here.",
+    "third_party": [
+        {
+            "name": "MITRE ATLAS 2026.12",
+            "notice": "Copyright 2021-2026 MITRE",
+            "license": "Apache-2.0",
+            "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "url": "https://github.com/mitre-atlas/atlas-data",
+            "changes": "Format changed; descriptions left out.",
+        },
+        {
+            "name": (
+                "OWASP Top 10 for LLM Applications 2025 and "
+                "OWASP Top 10 for Agentic Applications 2026"
+            ),
+            "notice": "OWASP GenAI Security Project",
+            "license": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "url": "https://genai.owasp.org/",
+            "changes": "Identifiers and titles only.",
+        },
+        {
+            "name": "OWASP MCP Top 10 2025 (beta)",
+            "notice": "OWASP Foundation. Not covered by the CC BY-SA license of this file.",
+            "license": "CC-BY-NC-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "url": "https://owasp.org/www-project-mcp-top-10/",
+            "changes": "Identifiers and titles only.",
+        },
+    ],
 }
 
 
@@ -63,6 +108,7 @@ def _related(
 
 
 def _resources(knowledge: Knowledge, edges: list[Edge]) -> list[dict[str, Any]]:
+    records = [r for r in knowledge.resources if r.review_status is not m.ReviewStatus.REJECTED]
     sources = {s.id: s for s in knowledge.sources}
     audiences = {d.id: d.audience for d in knowledge.taxonomy.domains}
     by_source: dict[str, list[Edge]] = defaultdict(list)
@@ -72,9 +118,9 @@ def _resources(knowledge: Knowledge, edges: list[Edge]) -> list[dict[str, Any]]:
         if edge.type == m.RelationType.MAPS_TO.value:
             framework = edge.target.partition(":")[2].partition("/")[0]
             mapped[edge.source.partition(":")[2]].add(framework)
-    similar = _similar(knowledge.resources)
+    similar = _similar(records)
     items = []
-    for record in sorted(knowledge.resources, key=lambda r: r.id):
+    for record in sorted(records, key=lambda r: r.id):
         source = sources[record.source]
         items.append(
             {
@@ -117,6 +163,7 @@ def _brief(item: dict[str, Any]) -> dict[str, Any]:
         "publication_date",
         "date_added",
         "review_status",
+        "lifecycle_status",
     )
     return {name: item[name] for name in fields}
 
@@ -132,9 +179,7 @@ def _stats(knowledge: Knowledge, resources: list[dict[str, Any]], edges: list[Ed
         "topics": sum(len(d.topics) for d in knowledge.taxonomy.domains),
         "sources": len(used_sources),
         "verified_resources": status[m.ReviewStatus.VERIFIED.value],
-        "awaiting_verification": sum(
-            n for s, n in status.items() if s not in {"verified", "rejected"}
-        ),
+        "awaiting_verification": sum(n for s, n in status.items() if s != "verified"),
         "unclassified_resources": primary[None],
         "threats": len(knowledge.threats),
         "controls": len(knowledge.controls),
@@ -193,6 +238,7 @@ def build(knowledge: Knowledge) -> dict[str, dict[str, Any]]:
         "knowledge_revision": revision,
         "upstream_revision": knowledge.upstream.revision,
         "licenses": LICENSES,
+        "attribution": ATTRIBUTION,
     }
     return {
         f"{name}.json": {"export": name, **envelope, "count": len(items), "items": items}

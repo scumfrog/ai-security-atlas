@@ -31,7 +31,11 @@ MITRE ATLAS is a trademark of The MITRE Corporation.
 
 - OWASP Top 10 for LLM Applications 2025 and OWASP Top 10 for Agentic Applications 2026, by the OWASP GenAI
   Security Project: CC BY-SA 4.0. Used: identifiers and titles.
-- OWASP MCP Top 10 2025 (beta): CC BY-NC-SA 4.0. Used: identifiers and titles only, as references.
+- OWASP MCP Top 10 2025 (beta): OWASP publishes CC BY-NC-SA 4.0 on the project page and CC BY-SA 4.0 in
+  `LICENSE.md`. We assume the first. Used: identifiers and titles only. The license of this project does not cover
+  them.
+
+OWASP is a trademark of the OWASP Foundation. None of these publishers endorses this project.
 
 ## NIST, ISO/IEC and the European Union
 
@@ -43,7 +47,8 @@ MITRE ATLAS is a trademark of The MITRE Corporation.
 ## Fonts
 
 IBM Plex Sans and IBM Plex Mono, copyright IBM Corp., under the SIL Open Font License 1.1, packaged by
-Fontsource.
+Fontsource. The site serves the license texts in `apps/web/public/licenses/`, with those of Apache 2.0 and of the
+MIT software that it contains.
 
 ## Linked resources
 

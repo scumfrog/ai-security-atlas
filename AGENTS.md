@@ -45,6 +45,7 @@ docs/           architecture, security, roadmap; decisions in docs/adr
 ## Knowledge rules
 
 - Unknown stays null. Never infer a publication date from an ingestion date.
+- A `rejected` record or relationship stays in Git with its reason and never reaches the exports.
 - Never invent a framework identifier. It must exist in `knowledge/frameworks/`, with its version.
 - `ai-generated` and `rule-derived` content cannot be `reviewed` or `verified`. When a person approves it,
   they change the origin to `editorial` and add a review event.
@@ -64,7 +65,8 @@ docs/           architecture, security, roadmap; decisions in docs/adr
 
 ## Prohibited without the owner's explicit approval
 
-- Making the repository public, deploying the site or publishing its content.
+- Making the repository public, or publishing the site anywhere other than GitHub Pages (ADR 012).
+- Removing the draft notice or `noindex` from the site.
 - Pushing to `upstream` (its push URL is disabled) or merging its layout and workflows.
 - Changing the license of imported material.
 - Turning on automatic ingestion, model providers or automatic merging of knowledge.

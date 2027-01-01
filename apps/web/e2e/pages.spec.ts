@@ -7,6 +7,7 @@ const PAGES = [
   '/domains/ai-protocol-security/',
   '/resources/?domain=llm-security',
   '/resources/arxiv-2310-17688/',
+  '/resources/web-this-voice-does-not-exist-com-228b8b0c/',
   '/threats/',
   '/threats/tool-poisoning/',
   '/controls/',

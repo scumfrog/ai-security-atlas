@@ -11,8 +11,8 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# Third-party actions are pinned by commit. No job here has secrets or write access, and
-# nothing is deployed.
+# Third-party actions are pinned by commit. No job has secrets. Only `deploy` can write, and only
+# to GitHub Pages; it runs for `main`, after every other job has passed (ADR 012).
 permissions:
   contents: read
 
@@ -78,3 +78,44 @@ jobs:
           pnpm --dir apps/web run e2e
       - name: Known vulnerabilities
         run: pnpm --dir apps/web audit --audit-level high
+
+  # Built again because GitHub Pages serves the site under /<repository>/.
+  pages:
+    name: Build for GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [supply-chain, knowledge, web]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE_URL: https://deangellabs.github.io
+      SITE_BASE: /ai-security-atlas
+    steps:
+      - *checkout
+      - *uv
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: apps/web/package.json
+      - run: uv run --locked --no-dev python -m pipelines export
+      - run: pnpm --dir apps/web install --frozen-lockfile
+      - run: pnpm --dir apps/web run build
+      - name: Every page asks search engines not to index it
+        run: test -z "$(grep -rL --include='*.html' 'content="noindex, nofollow"' apps/web/dist)"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: apps/web/dist
+
+  deploy:
+    name: Publish to GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

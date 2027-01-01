@@ -114,7 +114,16 @@ def _demonstrated(knowledge: Knowledge, stored: list[Edge]) -> Iterator[Edge]:
 
 
 def compile_edges(knowledge: Knowledge) -> list[Edge]:
-    """All edges, sorted. A curated edge replaces a rule-derived one with the same ends."""
+    """All edges, sorted. A curated edge replaces a rule-derived one with the same ends.
+
+    A rejected edge, or an edge of a rejected resource, is left out. That is how an editor
+    overrules the derivation without changing the rule.
+    """
+    hidden = {
+        f"resource:{r.id}"
+        for r in knowledge.resources
+        if r.review_status is m.ReviewStatus.REJECTED
+    }
     stored = list(_stored(knowledge.relationships))
     edges: dict[tuple[str, str, str], Edge] = {}
     for edge in [
@@ -127,4 +136,9 @@ def compile_edges(knowledge: Knowledge) -> list[Edge]:
         current = edges.get(key)
         if current is None or current.origin == m.Origin.RULE_DERIVED.value:
             edges[key] = edge
-    return [edges[key] for key in sorted(edges)]
+    return [
+        edges[key]
+        for key in sorted(edges)
+        if edges[key].review_status != m.ReviewStatus.REJECTED.value
+        and not hidden & {edges[key].source, edges[key].target}
+    ]

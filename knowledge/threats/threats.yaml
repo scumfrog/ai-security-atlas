@@ -18,7 +18,8 @@
 - id: indirect-prompt-injection
   name: Indirect prompt injection
   summary: Malicious instructions hidden in content that the system retrieves or receives, such as a web
-    page, an email, a document or a tool result. The user who triggers the attack never sees it.
+    page, an email, a document or a tool result. The user who triggers the attack often does not notice
+    it.
   review_status: pending-review
   provenance:
     origin: ai-generated
@@ -135,8 +136,8 @@
   - model-security/privacy-preserving-machine-learning
 - id: adversarial-evasion
   name: Adversarial evasion
-  summary: Small or physically realizable changes to an input make a model give a wrong answer while a
-    person notices nothing unusual.
+  summary: Small or physically realizable changes to an input make a model give a wrong answer, often
+    without a person noticing.
   review_status: pending-review
   provenance:
     origin: ai-generated
@@ -243,8 +244,9 @@
   - ai-identity-and-authorization/least-privilege
 - id: tool-poisoning
   name: Tool poisoning
-  summary: A tool or MCP server carries hostile instructions in its description, its implementation or
-    its responses. The model reads them as trusted context and acts on them.
+  summary: A tool or MCP server carries hostile instructions in its description or responses, or malicious
+    code in its implementation. The model treats descriptions and responses as trusted context; malicious
+    code runs directly.
   review_status: pending-review
   provenance:
     origin: ai-generated

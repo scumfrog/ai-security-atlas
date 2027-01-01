@@ -5,7 +5,8 @@ cases with threats, affected components, controls, evaluation tools and framewor
 says where every record and every link comes from.
 
 It starts from [Offensive AI Compilation](https://github.com/jiep/offensive-ai-compilation), imported
-at a pinned revision. This repository is private and nothing is deployed.
+at a pinned revision. This repository is private. The site is public, as a draft:
+<https://deangellabs.github.io/ai-security-atlas/>.
 
 ## Start
 

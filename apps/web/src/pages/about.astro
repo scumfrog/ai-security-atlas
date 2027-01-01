@@ -52,7 +52,9 @@ const sources = [
       An old paper is not obsolete because of its age, so records keep their place until someone
       marks them as superseded. When a publication date is unknown, it stays unknown.
     </p>
-    <h2 class="pt-4">Licenses</h2>
+    <h2 id="licenses" class="pt-4">
+      Licenses
+    </h2>
     <p>
       The resource list is adapted from{' '}
       <External
@@ -62,15 +64,38 @@ const sources = [
       by José Ignacio Escribano, Miguel Hernández and its contributors, under{' '}
       <External url="https://creativecommons.org/licenses/by-sa/4.0/" text="CC BY-SA 4.0" />. We
       normalized its links, removed duplicates, corrected some titles and classified every entry.
-      The knowledge base keeps the same license. The source code is under Apache-2.0.
+      The knowledge base keeps the same license. It is provided as is, without warranties.
     </p>
     <p>
-      MITRE ATLAS data is © MITRE, under the Apache License 2.0. OWASP and NIST identifiers belong
-      to their publishers; each{' '}
+      MITRE ATLAS data: Copyright 2021-2026 MITRE, under the{' '}
+      <a class="prose-link" href={href('/licenses/Apache-2.0.txt')}>
+        Apache License 2.0
+      </a>
+      . We changed the format and left out the descriptions. The titles of the OWASP Top 10 for LLM
+      Applications and for Agentic Applications come from the OWASP GenAI Security Project, under CC
+      BY-SA 4.0. Our license does not cover the titles of the OWASP MCP Top 10. The NIST labels are
+      our own words. Each{' '}
       <a class="prose-link" href={href('/frameworks/')}>
         framework page
       </a>{' '}
-      gives the terms.
+      gives its terms.
+    </p>
+    <p>
+      The site uses the IBM Plex fonts, under the{' '}
+      <a class="prose-link" href={href('/licenses/OFL-1.1.txt')}>
+        SIL Open Font License
+      </a>
+      , and software under the{' '}
+      <a class="prose-link" href={href('/licenses/MIT.txt')}>
+        MIT License
+      </a>
+      .
+    </p>
+    <h2 class="pt-4">Independence</h2>
+    <p>
+      This is an independent project. It is not affiliated with or endorsed by MITRE, OWASP, NIST or
+      the authors of Offensive AI Compilation. MITRE ATLAS™ is a trademark of The MITRE Corporation.
+      OWASP is a trademark of the OWASP Foundation.
     </p>
   </div>
   <h2 id="sources" class="mt-12 mb-2">
