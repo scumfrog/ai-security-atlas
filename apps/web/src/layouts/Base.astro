@@ -2,7 +2,7 @@
 import '@/styles/global.css';
 import Nav from '@/components/Nav.astro';
 import SearchForm from '@/components/SearchForm.astro';
-import { href } from '@/lib/urls';
+import { href, REPORT_URL } from '@/lib/urls';
 
 interface Props {
   title: string;
@@ -95,6 +95,9 @@ const indexed = kind ? { 'data-pagefind-body': true, 'data-pagefind-filter': `ki
         </a>
         <a class="link" href={href('/data/')}>
           Data exports
+        </a>
+        <a class="link" href={REPORT_URL} rel="noopener noreferrer">
+          Report an error
         </a>
         <button type="button" class="link cursor-pointer" data-theme-toggle hidden></button>
       </div>

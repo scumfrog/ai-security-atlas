@@ -113,6 +113,14 @@ test('pages ask not to be indexed and carry a policy without inline code', async
   expect(policy).not.toContain('unsafe-inline');
 });
 
+test('a reader can report an error', async ({ page }) => {
+  await page.goto('/threats/');
+  await expect(page.getByRole('link', { name: 'Report an error' })).toHaveAttribute(
+    'href',
+    'https://github.com/scumfrog/ai-security-atlas/issues/new/choose',
+  );
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('the whole list can still be read', async ({ page }) => {

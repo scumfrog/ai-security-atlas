@@ -1,0 +1,22 @@
+name: Correction or removal
+description: Something is wrong, a link is dead or harmful, or something should not be here.
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or record
+      description: The address on the site, or the identifier of the record.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: This issue is public. Do not include personal data or secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Where we can check it, if there is one.

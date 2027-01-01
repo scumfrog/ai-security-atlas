@@ -1,10 +1,8 @@
-## Qué cambia y por qué
+## What changes and why
 
 
-<!-- Solo obligatorio en change:major y change:hotfix (lo exige review-gate): -->
-## Revisión de riesgo
+## Checklist
 
-- [ ] Impacto evaluado: qué se rompe si esto falla y a quién afecta
-- [ ] Plan de vuelta atrás: release anterior / revert, y si hay migraciones, cómo se deshacen
-- [ ] Pruebas hechas: CI verde (y NONPROD verificado si el proyecto lo tiene)
-- [ ] Cambios sensibles revisados (workflows, Dockerfiles, compose, auth, migraciones), si los hay
+- [ ] `make check` passes, and new behavior has a test
+- [ ] Every new claim, date or framework identifier has a source that I have read
+- [ ] The summaries are my own words, not copied from the source

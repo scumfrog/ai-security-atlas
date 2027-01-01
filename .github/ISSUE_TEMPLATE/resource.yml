@@ -1,0 +1,16 @@
+name: Suggest a resource
+description: A paper, tool, incident, standard or piece of research that is missing.
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Address of the original source
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What it adds
+      description: In your own words. Say if you wrote it or work for its publisher.
+    validations:
+      required: true

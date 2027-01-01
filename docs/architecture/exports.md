@@ -46,5 +46,5 @@ use it to skip work. Files carry no build time.
 
 Version 1.1 added `attribution` to every file and `lifecycle_status` to the recent lists.
 
-The public address is <https://deangellabs.github.io/ai-security-atlas/exports/v1/index.json>. RSS and Atom feeds
+The public address is <https://scumfrog.github.io/ai-security-atlas/exports/v1/index.json>. RSS and Atom feeds
 do not exist yet.

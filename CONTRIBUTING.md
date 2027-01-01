@@ -1,6 +1,9 @@
 # Contributing
 
-The repository is private for now, so this guide is for its collaborators.
+To report an error or suggest a resource,
+[open an issue](https://github.com/scumfrog/ai-security-atlas/issues/new/choose). To change something yourself,
+open a pull request. Code enters under Apache-2.0 and knowledge under CC BY-SA 4.0, as [NOTICE](NOTICE) explains.
+Say so if you wrote or sell what you propose.
 
 ## Add or correct a resource
 

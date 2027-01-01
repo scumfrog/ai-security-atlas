@@ -29,7 +29,6 @@ The value now depends on reviewed links, not on more code. In this order:
 ## Decisions for the owner
 
 - When to remove the draft notice and `noindex`. Both wait for a person to review the curated content.
-- A public contact for corrections and removal requests. The repository is private, so readers cannot open issues.
 
 ## Known limits
 

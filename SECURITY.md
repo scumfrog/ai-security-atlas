@@ -2,9 +2,9 @@
 
 ## Report a problem
 
-Do not open an issue for a vulnerability. Write directly to the repository owner. Say what you found, how
-to reproduce it and what it allows. There is no bounty. If the project becomes public, turn on GitHub's
-private vulnerability reporting first and update this section.
+Do not open an issue for a vulnerability.
+[Report it in private](https://github.com/scumfrog/ai-security-atlas/security/advisories/new). Say what you
+found, how to reproduce it and what it allows. There is no bounty.
 
 ## Scope
 
