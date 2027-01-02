@@ -52,6 +52,7 @@ docs/           architecture, security, roadmap; decisions in docs/adr
 - Correct records by hand: the importer keeps edits. Set `classification.method: manual` to keep a category.
 - `relationships/rule-derived.yaml`, `sources/discovered.yaml` and `reports/` are generated.
 - Old research is not obsolete because of its age.
+- `must`, `should` and `may` in a pattern are the words of the cited source, never our opinion (ADR 015).
 
 ## Security
 

@@ -67,3 +67,22 @@ def test_text_helpers() -> None:
     assert clean_text("a\u200b  b\n\u202ec\x00") == "a b c"
     assert words("Prompt-Injection, (LLM)") == " prompt injection llm "
     assert slugify("Détección de IA!") == "deteccion-de-ia"
+
+
+def test_a_normative_level_needs_a_source_and_a_scope() -> None:
+    cited = {
+        "origin": "ai-generated",
+        "statement": "x",
+        "sources": ["https://example.org/spec"],
+    }
+    m.Guidance.model_validate({"text": "x"})
+    m.Guidance.model_validate(
+        {"text": "x", "level": "must", "applies_to": "Servers", "provenance": cited}
+    )
+    for broken in (
+        {"level": "must"},
+        {"level": "should", "provenance": cited},
+        {"level": "may", "applies_to": "Servers", "provenance": {**cited, "sources": []}},
+    ):
+        with pytest.raises(ValidationError):
+            m.Guidance.model_validate({"text": "x", **broken})

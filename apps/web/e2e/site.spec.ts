@@ -147,6 +147,21 @@ test('a link approved by a person is told apart from the proposals', async ({ pa
   await expect(row('MCP03')).toContainText('Pending review');
 });
 
+test('each recommendation shows its level, scope and source', async ({ page }) => {
+  await page.goto('/architecture/mcp-integration/');
+  const row = (text: string) =>
+    page
+      .getByRole('region', { name: 'Design considerations' })
+      .getByRole('listitem')
+      .filter({ hasText: text });
+  await expect(row('Validate the Origin header')).toContainText('Must');
+  await expect(row('Listen only on loopback')).toContainText('Should');
+  await expect(row('Listen only on loopback')).toContainText('run locally');
+  await expect(row('same model context')).toContainText('Design guidance');
+  await expect(row('unverified metadata').getByRole('link')).toHaveAttribute('href', /discover$/);
+  await expect(row('unverified metadata')).toContainText('Reviewed');
+});
+
 test('a reader can report an error', async ({ page }) => {
   await page.goto('/threats/');
   await expect(page.getByRole('link', { name: 'Report an error' })).toHaveAttribute(

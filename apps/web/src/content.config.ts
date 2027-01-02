@@ -157,7 +157,15 @@ const patterns = defineCollection({
     assumptions: z.array(z.string()),
     threats: z.array(z.string()),
     controls: z.array(z.string()),
-    considerations: z.array(z.string()),
+    guidance: z.array(
+      z.object({
+        text: z.string(),
+        level: z.enum(['must', 'should', 'may', 'design-guidance']),
+        applies_to: z.string().nullable(),
+        review_status: reviewStatus,
+        provenance,
+      }),
+    ),
     residual_risks: z.array(z.string()),
   }),
 });

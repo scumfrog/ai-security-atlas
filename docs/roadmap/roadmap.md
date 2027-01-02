@@ -17,8 +17,8 @@ The value now depends on reviewed links, not on more code. In this order:
 
 1. **Review the MCP and agent path.** Check the threats, controls and mappings behind the "MCP integration"
    pattern with a person, and mark them as reviewed. It is small and covers the most requested question.
-   The owner approved part 1 of issue #3 on 2027-01-02: 12 links are reviewed. The texts of the threats, controls and
-   patterns wait for parts 2 to 5.
+   The owner approved part 1 of issue #3 on 2027-01-02: 12 links are reviewed. Of part 2, the
+   owner approved seven statements and asked for changes in five, which wait for approval. Parts 3 to 5 are open.
 2. **Fill the empty domains.** Identity, data and context, runtime, protocols and supply chain have almost no
    resources, because upstream does not cover them. Add primary sources by hand: the MCP and A2A
    specifications, OAuth guidance for agents, NIST and CISA publications.

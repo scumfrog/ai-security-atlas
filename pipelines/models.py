@@ -323,6 +323,24 @@ class TrustBoundary(Strict):
     concern: Text
 
 
+class Guidance(Strict):
+    """One recommendation of a pattern. ADR 015 explains the levels."""
+
+    text: Text
+    # `must`, `should` and `may` are the words of the cited source. The rest is our own advice.
+    level: Literal["must", "should", "may", "design-guidance"] = "design-guidance"
+    applies_to: Text | None = None
+    review_status: ReviewStatus = ReviewStatus.PENDING_REVIEW
+    provenance: Provenance | None = None  # null: the provenance of the pattern
+
+    @model_validator(mode="after")
+    def _normative_needs_a_source(self) -> Guidance:
+        cited = self.provenance is not None and self.provenance.sources
+        if self.level != "design-guidance" and not (cited and self.applies_to):
+            raise ValueError(f"'{self.level}' needs a source and `applies_to`")
+        return self
+
+
 class Pattern(Curated):
     domains: Annotated[list[Slug], Field(min_length=1)]
     components: Annotated[list[Slug], Field(min_length=1)]
@@ -330,7 +348,7 @@ class Pattern(Curated):
     assumptions: Annotated[list[Text], Field(min_length=1)]
     threats: Annotated[list[Slug], Field(min_length=1)]
     controls: Annotated[list[Slug], Field(min_length=1)]
-    considerations: Annotated[list[Text], Field(min_length=1)]
+    considerations: Annotated[list[Guidance], Field(min_length=1)]
     residual_risks: Annotated[list[Text], Field(min_length=1)]
 
 

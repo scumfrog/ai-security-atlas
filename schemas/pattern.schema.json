@@ -1,6 +1,63 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
+    "Guidance": {
+      "additionalProperties": false,
+      "description": "One recommendation of a pattern. ADR 015 explains the levels.",
+      "properties": {
+        "text": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "level": {
+          "default": "design-guidance",
+          "enum": [
+            "must",
+            "should",
+            "may",
+            "design-guidance"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "applies_to": {
+          "anyOf": [
+            {
+              "maxLength": 4000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Applies To"
+        },
+        "review_status": {
+          "$ref": "#/$defs/ReviewStatus",
+          "default": "pending-review"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provenance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Guidance",
+      "type": "object"
+    },
     "Origin": {
       "enum": [
         "upstream-import",
@@ -176,9 +233,7 @@
     },
     "considerations": {
       "items": {
-        "maxLength": 4000,
-        "minLength": 1,
-        "type": "string"
+        "$ref": "#/$defs/Guidance"
       },
       "minItems": 1,
       "title": "Considerations",
