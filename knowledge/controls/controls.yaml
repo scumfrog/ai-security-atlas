@@ -465,9 +465,10 @@
   - ai-identity-and-authorization/delegated-authorization
   - agentic-ai-security/task-delegation
   function: prevent
-  verification: 'Let an agent with read and write access delegate only reading. From the sub-agent, try to write, to
-    pass the grant to a third agent and to act after the first grant is revoked. Every attempt must
-    be refused, also when the user could do it.'
+  verification: 'Let an agent with read and write access delegate only reading, and check that the sub-agent can
+    read. From the sub-agent, try to write, to pass the grant to a third agent and to act after the
+    first grant is revoked. Every one of these attempts must be refused, also when the user could do
+    it.'
 - id: agent-identity
   name: Give every agent its own identity
   summary: 'Give each agent a distinct, governed identity that is not a person, suited to its trust boundary
@@ -510,7 +511,7 @@
   function: prevent
   verification: Scan prompts, traces and memory for test credentials planted in the tool layer.
 - id: inter-agent-authentication
-  name: Authenticate and limit messages between agents
+  name: Secure and authorize communication between agents
   summary: 'Encrypt the communication between agents, and verify the identity of the sender and the integrity
     and freshness of each message. Authorize each requested action against the effective
     permissions: what the user, the calling agent, the verified delegation chain, the task and the

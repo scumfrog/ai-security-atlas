@@ -55,8 +55,10 @@ The value now depends on reviewed links, not on more code. In this order:
   have to be linked by hand. AML.CS0054 was read for both and does not show either: the agent read credentials but did
   not use them, and nothing says that its permissions exceeded its purpose.
 - `demonstrates` does not tell an attempt from an attack that worked. AML.CS0047 is an attempt.
-- Controls that the owner proposed for a later iteration: `approval-binding`, `telemetry-protection` and
-  `memory-recovery`.
+- Next controls, in the order of the owner: `approval-binding`, `telemetry-protection` and `memory-recovery`. Then the
+  levels of the threats, together with the difference between an attempt and an attack that worked.
+- No single control implements AML.M0028 in full, which is correct. Check `least-privilege-tools` against AML.M0026 and
+  `retrieval-authorization` against AML.M0027 in the same way.
 - The threats mix weaknesses, techniques, events and impacts. Telling them apart would describe attack chains (ADR 016).
 - NIST published a draft of version 2.0 of its AI risk framework on 2026-12-09. The catalog still uses version 1.0,
   the final one.

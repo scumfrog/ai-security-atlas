@@ -1449,7 +1449,6 @@
   type: implements
   targets:
   - requirement:mitre-atlas/AML.M0026
-  - requirement:mitre-atlas/AML.M0028
   review_status: pending-review
   provenance:
     origin: ai-generated
@@ -1457,6 +1456,17 @@
       assistant after the review of part 4 of issue 3. No person has approved it yet.'
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0026
+- source: control:least-privilege-tools
+  type: partially-implements
+  targets:
+  - requirement:mitre-atlas/AML.M0028
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Covers the limits on operations and resources. The entry also asks to authenticate the caller, to
+      enforce delegated access downstream and to isolate access between users. Corrected by an AI
+      assistant after the review of pull request 11. No person has approved it yet.'
+    sources:
     - https://atlas.mitre.org/mitigations/AML.M0028
 - source: control:least-privilege-tools
   type: partially-implements
@@ -1584,13 +1594,24 @@
   type: implements
   targets:
   - requirement:mitre-atlas/AML.M0027
-  - requirement:mitre-atlas/AML.M0028
   review_status: pending-review
   provenance:
     origin: ai-generated
     statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
       No person has reviewed it.
     sources: []
+- source: control:retrieval-authorization
+  type: partially-implements
+  targets:
+  - requirement:mitre-atlas/AML.M0028
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Covers the authorization of what is retrieved for a user. The entry covers every tool, and also
+      caller authentication and isolation. Corrected by an AI assistant after the review of pull
+      request 11. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0028
 - source: control:data-provenance-validation
   type: protects
   targets:
@@ -2115,15 +2136,17 @@
     statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
     sources: []
 - source: control:central-policy
-  type: implements
+  type: supports
   targets:
   - requirement:mitre-atlas/AML.M0028
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'A single enforcement point helps, but does not ensure that the policies authorize each user,
+      resource and operation. Corrected by an AI assistant after the review of pull request 11. No
+      person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0028
 - source: control:central-policy
   type: supports
   targets:
@@ -2772,8 +2795,9 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: 'Shows the use of authority that the objective does not need. Proposed by an AI assistant at the
-      request of the reviewer on 2027-01-02. No person has approved it yet.'
+    statement: 'Shows excess authority only when the agent uses it outside its objective. An agent can hold too
+      much authority for its whole life and never deviate. Corrected by an AI assistant after the
+      review of pull request 11. No person has approved it yet.'
     sources: []
 - source: threat:tool-misuse
   type: detected-by
