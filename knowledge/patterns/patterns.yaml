@@ -184,6 +184,7 @@
   - egress-control
   - memory-hygiene
   - runtime-telemetry
+  - scope-drift-detection
   - kill-switch
   - rate-and-cost-limits
   - execution-limits
@@ -525,9 +526,11 @@
   - circuit-breakers
   - kill-switch
   - runtime-telemetry
+  - scope-drift-detection
   - memory-hygiene
   - least-privilege-tools
   - runtime-action-authorization
+  - delegation-boundaries
   - human-approval
   - rate-and-cost-limits
   - egress-control

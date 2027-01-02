@@ -2276,6 +2276,19 @@
       its tools. The case shows an attempt. Found in the review of pull request 10.'
     sources:
     - https://aws.amazon.com/security/security-bulletins/AWS-2025-015/
+- source: incident:aml-cs0047
+  type: demonstrates
+  targets:
+  - threat:prompt-injection
+  - threat:autonomous-offensive-operations
+  review_status: rejected
+  provenance:
+    origin: editorial
+    statement: 'The rule would link them, but a syntax error stopped the malicious code. Nothing shows that the
+      model processed the instructions or acted on its own. Rejected by Guillermo de Angel on
+      2027-01-02. The case still shows a supply chain compromise.'
+    sources:
+    - https://aws.amazon.com/security/security-bulletins/AWS-2025-015/
 - source: incident:aml-cs0060
   type: demonstrates
   targets:
@@ -2549,14 +2562,16 @@
       3. No person has approved it yet.'
     sources: []
 - source: control:runtime-action-authorization
-  type: implements
+  type: partially-implements
   targets:
   - requirement:mitre-atlas/AML.M0028
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: 'The mitigation asks to authorize each action on its target resource, outside the model. Proposed by
-      an AI assistant after the review of part 3 of issue 3. No person has approved it yet.'
+    statement: 'The control decides on each action. The entry also asks to isolate credentials, sessions and
+      authorization context between users, and to enforce the limits in downstream services.
+      Corrected by an AI assistant at the request of the reviewer on 2027-01-02. No person has
+      approved it yet.'
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0028
 - source: control:integration-discovery
@@ -2597,11 +2612,11 @@
   type: partially-implements
   targets:
   - requirement:mitre-atlas/AML.M0036
-  review_status: pending-review
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
-      of part 4 of issue 3. No person has approved it yet.'
+    origin: editorial
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant. Reviewed and
+      approved by Guillermo de Angel on 2027-01-02, in part 4 of issue 3.'
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0036
 - source: threat:unbounded-consumption
@@ -2623,4 +2638,150 @@
     origin: ai-generated
     statement: 'Bounds retries, parallel work and delegation, which spread a failure. Proposed by an AI assistant
       after the review of part 4 of issue 3. No person has approved it yet.'
+    sources: []
+- source: incident:aml-cs0024
+  type: demonstrates
+  targets:
+  - threat:cascading-agent-failure
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'One message starts a chain in which each email assistant leaks data and infects the next one. The authors
+      simulated 20 hops in a test environment, and the success rate falls after the 11th. Proposed by an AI
+      assistant at the request of the reviewer on 2027-01-02. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/studies/AML.CS0024
+    - https://arxiv.org/abs/2403.02817
+- source: incident:aml-cs0024
+  type: demonstrates
+  targets:
+  - threat:indirect-prompt-injection
+  - threat:sensitive-information-disclosure
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The assistant retrieves an email that carries the instructions, and its automatic reply contains
+      personal data from other messages. Proposed by an AI assistant at the request of the reviewer
+      on 2027-01-02. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/studies/AML.CS0024
+    - https://arxiv.org/abs/2403.02817
+- source: incident:aml-cs0054
+  type: demonstrates
+  targets:
+  - threat:tool-misuse
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Hidden instructions made the agent use its own file tool, within its permissions, to read
+      credentials that the task did not need. Proposed by an AI assistant at the request of the
+      reviewer on 2027-01-02. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/studies/AML.CS0054
+    - https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks
+- source: control:delegation-boundaries
+  type: protects
+  targets:
+  - component:agent-runtime
+  - component:agent-channel
+  - component:identity-provider
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Components that create, carry or check a delegation. Proposed by an AI assistant at the request of
+      the reviewer on 2027-01-02. No person has approved it yet.'
+    sources: []
+- source: control:delegation-boundaries
+  type: partially-implements
+  targets:
+  - requirement:mitre-atlas/AML.M0037
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Covers the limits that pass to sub-agents and delegated tasks. The entry also covers the authority
+      that one agent acquires by itself. Proposed by an AI assistant at the request of the reviewer
+      on 2027-01-02. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0037
+- source: control:scope-drift-detection
+  type: protects
+  targets:
+  - component:agent-runtime
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The component that plans and acts. Proposed by an AI assistant at the request of the reviewer on
+      2027-01-02. No person has approved it yet.'
+    sources: []
+- source: control:scope-drift-detection
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0038
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The control does what the entry asks, at the level of detail of the entry. Proposed by an AI
+      assistant at the request of the reviewer on 2027-01-02. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0038
+- source: threat:agent-identity-abuse
+  type: mitigated-by
+  targets:
+  - control:delegation-boundaries
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'A sub-agent cannot receive or reuse more authority than the task needs. Proposed by an AI assistant
+      at the request of the reviewer on 2027-01-02. No person has approved it yet.'
+    sources: []
+- source: threat:excessive-agency
+  type: mitigated-by
+  targets:
+  - control:delegation-boundaries
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Delegation does not widen the authority of the agents that take part. Proposed by an AI assistant
+      at the request of the reviewer on 2027-01-02. No person has approved it yet.'
+    sources: []
+- source: threat:insecure-inter-agent-communication
+  type: impact-limited-by
+  targets:
+  - control:delegation-boundaries
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'A forged message can still arrive, but it cannot obtain more than the verified delegation allows.
+      Proposed by an AI assistant at the request of the reviewer on 2027-01-02. No person has
+      approved it yet.'
+    sources: []
+- source: threat:indirect-prompt-injection
+  type: detected-by
+  targets:
+  - control:scope-drift-detection
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'An injected goal shows as a plan that no longer fits the authorized objective. Proposed by an AI
+      assistant at the request of the reviewer on 2027-01-02. No person has approved it yet.'
+    sources: []
+- source: threat:excessive-agency
+  type: detected-by
+  targets:
+  - control:scope-drift-detection
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Shows the use of authority that the objective does not need. Proposed by an AI assistant at the
+      request of the reviewer on 2027-01-02. No person has approved it yet.'
+    sources: []
+- source: threat:tool-misuse
+  type: detected-by
+  targets:
+  - control:scope-drift-detection
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Shows the use of permitted tools for something outside the objective. Proposed by an AI assistant
+      at the request of the reviewer on 2027-01-02. No person has approved it yet.'
     sources: []

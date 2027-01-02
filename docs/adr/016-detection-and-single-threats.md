@@ -30,6 +30,6 @@ The review of the threats of the MCP and agent path found two habits that overst
 
 - The exports move to version 1.4.
 - Cases follow only `maps-to`, so some threats lose cases that showed an earlier step. Identity abuse and cascading
-  failure have none left. That is a gap to fill by reading the cases, not by loosening the mapping.
+  failure had none left on the day of the decision. That is a gap to fill by reading the cases, not by loosening the mapping.
 - `abuse-monitoring`, `synthetic-media-detection` and `adversarial-testing` are outside the reviewed path and still
   use `mitigated-by`.
