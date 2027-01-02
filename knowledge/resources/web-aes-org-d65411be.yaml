@@ -1,7 +1,7 @@
 schema_version: '1.0'
 id: web-aes-org-d65411be
 title: 'Fighting AI with AI: Fake Speech Detection Using Deep Learning'
-url: https://www.aes.org/e-lib/online/browse.cfm?elib=20479
+url: https://par.nsf.gov/biblio/10109075
 alternative_urls: []
 description: null
 resource_type: research-paper
@@ -67,3 +67,7 @@ review_history:
   actor: upstream-importer
   action: imported
   note: Revision b3d4824e9e3f of Offensive AI Compilation.
+- date: '2027-01-02'
+  actor: ai-assistant
+  action: updated
+  note: The original address no longer works. Replaced with the same work at https://par.nsf.gov/biblio/10109075.
