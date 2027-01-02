@@ -40,25 +40,32 @@
   verification: Measure detection and false positive rates on a maintained attack set, including adaptive
     attacks.
 - id: output-validation
-  name: Validate and encode model output
-  summary: 'Handle output as untrusted input: enforce a schema, encode it for its destination and block
-    active content such as remote images and links that carry data.'
+  name: Validate agent inputs, tool results and model outputs
+  summary: Treat data that crosses component boundaries as untrusted. Validate tool arguments, tool results,
+    messages between agents and model outputs against explicit schemas and the security requirements of
+    their destination, and do it outside the model. Checking tool results protects the model from unexpected
+    or hostile content. Checking and encoding model output protects the systems that receive it, for example
+    from remote images and links that carry data.
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-02.
+      No person has approved it yet.
     sources:
+    - https://atlas.mitre.org/mitigations/AML.M0033
     - https://modelcontextprotocol.io/specification/2026-07-28/server/tools
   domains:
   - llm-security
   - enterprise-ai-security-architecture
+  - agentic-ai-security
   topics:
   - llm-security/improper-output-handling
   - enterprise-ai-security-architecture/guardrails
+  - agentic-ai-security/agent-trust-boundaries
   function: prevent
   verification: Ask the model for script, markup, SQL and remote images, and confirm that none of them
-    executes or loads.
+    executes or loads. Return malformed and oversized tool results, and confirm that they are rejected
+    before they reach the model.
 - id: least-privilege-tools
   name: Grant each tool the least privilege
   summary: Give an agent only the tools, scopes and data its current task needs, and enforce the limits
@@ -83,24 +90,27 @@
 - id: human-approval
   name: Require human approval for consequential actions
   summary: Stop before irreversible or sensitive actions and show a person exactly what will happen, with
-    the real parameters. MCP asks hosts for explicit user consent before any tool call. Pre-approving
-    a tool is also a decision of the user, and a tool that looks harmless, such as ping, can still leak
-    data.
+    the real parameters. MCP asks hosts for explicit user consent before any tool call. Pre-approval
+    must be explicit, limited to named servers, tools, operations, parameters and data, revocable, and
+    invalid once the tool definition, its permissions or the execution context materially change. Sensitive
+    or irreversible actions need confirmation of each transaction. A tool that looks harmless, such as
+    ping, can still leak data.
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-02.
+      No person has approved it yet.
     sources:
     - https://modelcontextprotocol.io/specification/2026-07-28
     - https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+    - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security
   domains:
   - agentic-ai-security
   topics:
   - agentic-ai-security/human-approval-mechanisms
   function: prevent
   verification: Trigger each sensitive action and check that it cannot complete without approval, including
-    after retries.
+    after retries. Change the definition of a pre-approved tool and check that it asks again.
 - id: sandboxed-execution
   name: Run generated code and local servers in a sandbox
   summary: Run model-written code and third-party local servers in an isolated environment with only the
@@ -138,6 +148,53 @@
   - ai-runtime-security/data-loss-prevention
   function: prevent
   verification: Instruct the agent to send a marker to an unlisted destination by tool, link and image.
+- id: destination-validation
+  name: Validate the destination of outbound requests
+  summary: Check every address that comes from a user, a server or a peer agent before fetching it. Accept
+    only the expected schemes and, where possible, an allowlist of hosts. Reject private, loopback, link-local
+    and cloud metadata addresses. Apply the same checks to each redirect, and connect to the address that
+    was checked, because a name can resolve differently the second time.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-02.
+      No person has approved it yet.
+    sources:
+    - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+    - https://a2a-protocol.org/latest/specification/
+  domains:
+  - ai-protocol-security
+  - ai-runtime-security
+  topics:
+  - ai-protocol-security/model-context-protocol
+  - ai-protocol-security/agent-to-agent-protocols
+  - ai-runtime-security/egress-controls
+  function: prevent
+  verification: Supply an internal address directly, in an unusual encoding, behind a redirect and through
+    a name that changes its DNS answer. Confirm that no request reaches it.
+
+- id: network-isolation
+  name: Isolate the network of agents and tools
+  summary: Run agents, tools and protocol clients in network segments that cannot reach internal services
+    or metadata endpoints they do not need, and enforce it outside the agent. A request that escapes the
+    other checks then finds nothing of value.
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-02.
+      No person has approved it yet.
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0032
+    - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+  domains:
+  - ai-runtime-security
+  topics:
+  - ai-runtime-security/execution-isolation
+  - ai-runtime-security/egress-controls
+  function: prevent
+  verification: From the network of each agent and tool, try to reach internal services and the metadata
+    endpoint, and confirm that the connection fails.
+
 - id: context-isolation
   name: Isolate context between users, tasks and agents
   summary: Keep separate context, caches and memory for each user, tenant and task, and clear them when
@@ -213,14 +270,15 @@
     and expires.
 - id: artifact-verification
   name: Verify signatures and hashes of AI artifacts
-  summary: Load models, datasets and plugins only from approved sources, pinned by digest, and verify
-    the signature when there is one. A valid hash or signature shows where an artifact comes from, not
-    that it is safe.
+  summary: Load AI artifacts only from approved sources. Pin their cryptographic digests and compare them
+    with reference values from an authenticated publisher, because a hash alone identifies the content
+    and not its origin. Where there is a signature, verify it against an authorized signer; if policy
+    requires one, reject the artifacts that lack it. None of these checks shows that an artifact is safe.
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-02.
+      No person has approved it yet.
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0014
   domains:
@@ -231,7 +289,8 @@
   - ai-supply-chain-security/artifact-integrity
   - model-security/model-integrity
   function: prevent
-  verification: Alter one byte of an artifact and confirm that deployment stops.
+  verification: Alter one byte of an artifact, sign another with an unauthorized key and, if policy requires
+    signatures, remove one. Confirm that deployment stops each time.
 - id: safe-model-formats
   name: Use model formats that cannot execute code
   summary: Prefer formats that store only tensors, scan the others and never load untrusted files in a

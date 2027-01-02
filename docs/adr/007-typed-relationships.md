@@ -1,5 +1,7 @@
 # 007. Typed relationships without a graph database
 
+[ADR 014](014-strength-of-relationships.md) adds types that separate direct links from weaker ones.
+
 ## Context
 
 The aim is a security knowledge graph: start at a risk and reach the research, the affected components, the

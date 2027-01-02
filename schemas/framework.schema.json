@@ -58,7 +58,8 @@
             "technique",
             "mitigation",
             "risk",
-            "category"
+            "category",
+            "weakness"
           ],
           "title": "Kind",
           "type": "string"
@@ -147,6 +148,7 @@
     "coverage": {
       "enum": [
         "catalogued",
+        "partial",
         "reference-only"
       ],
       "title": "Coverage",

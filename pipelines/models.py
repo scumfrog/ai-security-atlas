@@ -339,7 +339,7 @@ class Requirement(Strict):
 
     id: Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9.:_-]*$", max_length=60)]
     title: Title
-    kind: Literal["tactic", "technique", "mitigation", "risk", "category"]
+    kind: Literal["tactic", "technique", "mitigation", "risk", "category", "weakness"]
     url: SafeUrl
     parent: str | None = None
     groups: list[str] = []
@@ -359,7 +359,7 @@ class Framework(Strict):
     version: Text
     url: SafeUrl
     summary: Text
-    coverage: Literal["catalogued", "reference-only"]
+    coverage: Literal["catalogued", "partial", "reference-only"]
     title_basis: Literal["official", "atlas-label"] = "official"
     license_note: Text
     catalog_source: CatalogSource
@@ -430,7 +430,10 @@ class RelationType(StrEnum):
     MITIGATED_BY = "mitigated-by"
     PROTECTS = "protects"
     IMPLEMENTS = "implements"
+    IMPACT_LIMITED_BY = "impact-limited-by"
     MAPS_TO = "maps-to"
+    RELATED_TO = "related-to"
+    ENABLES = "enables"
     EMPLOYS = "employs"
     DEMONSTRATES = "demonstrates"
     EVALUATES = "evaluates"
@@ -441,7 +444,8 @@ class RelationType(StrEnum):
     REQUIRES = "requires"
 
 
-# Allowed (source kind, target kind) pairs per relationship type.
+# Allowed (source kind, target kind) pairs per relationship type. ADR 014 says when to use
+# `maps-to`, `related-to` or `enables`, and `mitigated-by` or `impact-limited-by`.
 RELATION_SIGNATURES: dict[RelationType, set[tuple[str, str]]] = {
     RelationType.DESCRIBES: {
         ("resource", kind)
@@ -452,7 +456,10 @@ RELATION_SIGNATURES: dict[RelationType, set[tuple[str, str]]] = {
     RelationType.MITIGATED_BY: {("threat", "control"), ("requirement", "requirement")},
     RelationType.PROTECTS: {("control", "component")},
     RelationType.IMPLEMENTS: {("control", "requirement")},
+    RelationType.IMPACT_LIMITED_BY: {("threat", "control")},
     RelationType.MAPS_TO: {("threat", "requirement")},
+    RelationType.RELATED_TO: {("threat", "requirement")},
+    RelationType.ENABLES: {("requirement", "threat")},
     RelationType.EMPLOYS: {("incident", "requirement")},
     RelationType.DEMONSTRATES: {("incident", "threat")},
     RelationType.EVALUATES: {("resource", "control"), ("resource", "threat")},

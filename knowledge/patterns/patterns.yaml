@@ -268,6 +268,8 @@
   - secrets-isolation
   - human-approval
   - egress-control
+  - destination-validation
+  - network-isolation
   - runtime-telemetry
   - ai-bom
   - sandboxed-execution
@@ -362,6 +364,8 @@
   - human-approval
   - rate-and-cost-limits
   - egress-control
+  - destination-validation
+  - network-isolation
   considerations:
   - Start with one agent. Add another only when the separation brings a clear benefit, such as isolating
     untrusted content.

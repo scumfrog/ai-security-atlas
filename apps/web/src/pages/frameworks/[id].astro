@@ -21,6 +21,7 @@ const KINDS = [
   ['tactic', 'Tactics'],
   ['technique', 'Techniques'],
   ['mitigation', 'Mitigations'],
+  ['weakness', 'Weaknesses'],
 ] as const;
 const groups = KINDS.map(([kind, title]) => ({
   kind,
@@ -29,7 +30,13 @@ const groups = KINDS.map(([kind, title]) => ({
     .filter((r) => r.kind === kind)
     .map((r) => {
       const ref = `requirement:${f.id}/${r.id}`;
-      const ours = [...atlas.from(ref, 'maps-to'), ...atlas.from(ref, 'implements')];
+      const as = (links: Link[], relation = '') => links.map((link) => ({ link, relation }));
+      const ours = [
+        ...as(atlas.from(ref, 'maps-to')),
+        ...as(atlas.from(ref, 'implements')),
+        ...as(atlas.to(ref, 'enables'), 'can enable'),
+        ...as(atlas.from(ref, 'related-to'), 'related to'),
+      ];
       return { requirement: r, ours };
     }),
 })).filter(({ rows }) => rows.length);
@@ -74,6 +81,11 @@ const hue = (link: Link) => (link.ref.startsWith('control:') ? 'text-control' : 
       Its clauses are not in the atlas, so nothing maps to it yet.
     </p>
   )}
+  {f.coverage === 'partial' && (
+    <p class="border-strong-line text-muted mt-6 max-w-prose border border-dashed px-3 py-2">
+      The atlas holds only the entries that it refers to. The official list is much longer.
+    </p>
+  )}
   <div class="mt-10 space-y-10" data-pagefind-ignore>
     {groups.map(({ kind, title, rows }) => (
       <section aria-labelledby={kind}>
@@ -90,7 +102,7 @@ const hue = (link: Link) => (link.ref.startsWith('control:') ? 'text-control' : 
                 </th>
                 {rows.some((row) => row.ours.length) && (
                   <th scope="col" class="pr-0!">
-                    Mapped here (proposed)
+                    Linked here (proposed)
                   </th>
                 )}
               </tr>
@@ -105,8 +117,9 @@ const hue = (link: Link) => (link.ref.startsWith('control:') ? 'text-control' : 
                   {rows.some((row) => row.ours.length) && (
                     <td class="pr-0!">
                       <ul class="flex flex-wrap gap-x-4">
-                        {ours.map((link) => (
+                        {ours.map(({ link, relation }) => (
                           <li>
+                            {relation && <span class="text-muted">{relation} </span>}
                             <a
                               class:list={['hit underline-offset-3 hover:underline', hue(link)]}
                               href={refHref(link.ref)}

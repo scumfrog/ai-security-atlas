@@ -123,6 +123,19 @@ test('a curated record links the sources it was compared with', async ({ page })
   await expect(page.locator('[data-sources] a')).toHaveCount(2);
 });
 
+test('weaker links are shown apart from direct ones, with the reason', async ({ page }) => {
+  await page.goto('/threats/server-side-request-forgery/');
+  const section = (name: string) => page.getByRole('region', { name });
+  await expect(section('Framework references').first()).toContainText('CWE-918');
+  await expect(section('Related framework references')).toContainText('AML.T0122');
+  await expect(section('Related framework references')).toContainText('any remote service');
+  await expect(section('Controls that limit the impact')).toContainText('Isolate the network');
+  await page.goto('/frameworks/mitre-atlas/');
+  await expect(page.locator('[id="AML.T0099"]')).toContainText(
+    'can enable Indirect prompt injection',
+  );
+});
+
 test('a reader can report an error', async ({ page }) => {
   await page.goto('/threats/');
   await expect(page.getByRole('link', { name: 'Report an error' })).toHaveAttribute(

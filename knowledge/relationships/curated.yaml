@@ -72,7 +72,6 @@
   - requirement:mitre-atlas/AML.T0066
   - requirement:owasp-agentic-top-10/ASI01
   - requirement:owasp-mcp-top-10/MCP06:2025
-  - requirement:mitre-atlas/AML.T0099
   review_status: pending-review
   provenance:
     origin: ai-generated
@@ -1029,6 +1028,7 @@
 - source: control:output-validation
   type: protects
   targets:
+  - component:agent-runtime
   - component:application-backend
   - component:human-operator
   review_status: pending-review
@@ -1816,22 +1816,117 @@
   type: mitigated-by
   targets:
   - control:egress-control
+  - control:destination-validation
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: 'Proposed by an AI assistant from the sources listed, on 2027-01-01: both ask to block
-      private and metadata addresses. No person has reviewed it.'
+    statement: 'Proposed by an AI assistant from the sources listed, on 2027-01-02: both ask to block
+      private addresses. No person has approved it yet.'
     sources:
     - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
     - https://a2a-protocol.org/latest/specification/
 - source: threat:server-side-request-forgery
   type: maps-to
   targets:
+  - requirement:cwe/CWE-918
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Proposed by an AI assistant on 2027-01-02. No person has approved it yet. CWE-918 is
+      this weakness.'
+    sources:
+    - https://cwe.mitre.org/data/definitions/918.html
+- source: threat:server-side-request-forgery
+  type: related-to
+  targets:
   - requirement:mitre-atlas/AML.T0122
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: 'Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      The technique is broader: it gives a server-side request vulnerability as one example. No person
-      has reviewed it.'
-    sources: []
+    statement: 'Proposed by an AI assistant on 2027-01-02. No person has approved it yet. The technique
+      covers the exploitation of any remote service and gives a server-side request vulnerability as one
+      example.'
+    sources:
+    - https://atlas.mitre.org/techniques/AML.T0122
+- source: threat:server-side-request-forgery
+  type: impact-limited-by
+  targets:
+  - control:network-isolation
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Proposed by an AI assistant on 2027-01-02. No person has approved it yet. The request
+      still leaves, but it cannot reach internal services.'
+    sources:
+    - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+    - https://atlas.mitre.org/mitigations/AML.M0032
+- source: threat:insecure-inter-agent-communication
+  type: impact-limited-by
+  targets:
+  - control:privilege-separation
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Proposed by an AI assistant on 2027-01-02. No person has approved it yet. It does not
+      protect the channel. It limits what a forged message can trigger.'
+    sources:
+    - https://genai.owasp.org/agentic-applications-2026/asi07-insecure-inter-agent-communication/
+    - https://atlas.mitre.org/mitigations/AML.M0030
+- source: requirement:mitre-atlas/AML.T0099
+  type: enables
+  targets:
+  - threat:indirect-prompt-injection
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Proposed by an AI assistant on 2027-01-02. No person has approved it yet. Poisoned data
+      may carry instructions that become an indirect prompt injection. It may also carry only false
+      information, which is not an injection.'
+    sources:
+    - https://atlas.mitre.org/techniques/AML.T0099
+- source: threat:indirect-prompt-injection
+  type: mitigated-by
+  targets:
+  - control:output-validation
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Proposed by an AI assistant on 2027-01-02. No person has approved it yet. ATLAS lists
+      AML.M0033 as a mitigation of AML.T0051.001.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0033
+- source: control:destination-validation
+  type: protects
+  targets:
+  - component:mcp-client
+  - component:agent-runtime
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Proposed by an AI assistant on 2027-01-02. No person has approved it yet.'
+    sources:
+    - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+    - https://a2a-protocol.org/latest/specification/
+- source: control:network-isolation
+  type: protects
+  targets:
+  - component:mcp-client
+  - component:agent-runtime
+  - component:tool
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Proposed by an AI assistant on 2027-01-02. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0032
+- source: control:network-isolation
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0032
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Proposed by an AI assistant on 2027-01-02. No person has approved it yet. The mitigation
+      is broader: it also covers identities, data and execution.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0032

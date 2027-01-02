@@ -12,7 +12,7 @@ from pipelines import models as m
 from pipelines.reporting.graph import Edge, compile_edges
 from pipelines.store import Knowledge, to_plain, write_json
 
-EXPORT_VERSION = "1.1"
+EXPORT_VERSION = "1.2"
 RECENT_LIMIT = 50
 SIMILAR_LIMIT = 6
 
@@ -62,6 +62,14 @@ ATTRIBUTION = {
             "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
             "url": "https://owasp.org/www-project-mcp-top-10/",
             "changes": "Identifiers and titles only.",
+        },
+        {
+            "name": "CWE 4.22",
+            "notice": "Copyright 2006-2027 The MITRE Corporation",
+            "license": "CWE Terms of Use",
+            "license_url": "https://cwe.mitre.org/about/termsofuse.html",
+            "url": "https://cwe.mitre.org/",
+            "changes": "Identifiers and titles only, for the entries in use.",
         },
     ],
 }
@@ -222,7 +230,9 @@ def build(knowledge: Knowledge) -> dict[str, dict[str, Any]]:
         "sources": [to_plain(s) for s in sorted(knowledge.sources, key=lambda s: s.id)],
         "relationships": [e.to_dict() for e in edges],
         "framework-mappings": [
-            e.to_dict() for e in edges if e.type in {"maps-to", "implements", "documents"}
+            e.to_dict()
+            for e in edges
+            if e.type in {"maps-to", "related-to", "enables", "implements", "documents"}
         ],
         "recently-added": [_brief(i) for i in _recent(resources)],
         "recently-updated": [_brief(i) for i in _updated(resources)],

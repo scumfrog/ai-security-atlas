@@ -152,7 +152,7 @@ def _frameworks(knowledge: Knowledge) -> list[str]:
         known = {r.id for r in framework.requirements}
         problems += _duplicates(owner, (r.id for r in framework.requirements))
         problems += _unknown(owner, "domain", framework.domains, domains)
-        if (framework.coverage == "catalogued") != bool(known):
+        if (framework.coverage == "reference-only") == bool(known):
             problems.append(f"{owner}: coverage does not match its requirements")
         for requirement in framework.requirements:
             links = [*requirement.groups, *requirement.mitigates]

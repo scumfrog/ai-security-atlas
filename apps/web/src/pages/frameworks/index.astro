@@ -4,11 +4,12 @@ import { getAtlas } from '@/lib/atlas';
 import { href } from '@/lib/urls';
 
 const { frameworks, edges } = await getAtlas();
-const mapped = (id: string) =>
+/** Entries that a threat or control here refers to. `enables` starts at the framework entry. */
+const linked = (id: string) =>
   new Set(
     edges
-      .filter((e) => ['maps-to', 'implements'].includes(e.type))
-      .map((e) => e.target)
+      .filter((e) => ['maps-to', 'implements', 'related-to', 'enables'].includes(e.type))
+      .map((e) => (e.type === 'enables' ? e.source : e.target))
       .filter((target) => target.startsWith(`requirement:${id}/`)),
   ).size;
 const sorted = [...frameworks].sort((a, b) => b.requirements.length - a.requirements.length);
@@ -30,7 +31,7 @@ const sorted = [...frameworks].sort((a, b) => b.requirements.length - a.requirem
             Entries
           </th>
           <th scope="col" class="pr-0! text-right">
-            Mapped
+            Linked
           </th>
         </tr>
       </thead>
@@ -46,7 +47,7 @@ const sorted = [...frameworks].sort((a, b) => b.requirements.length - a.requirem
             <td>{f.version}</td>
             <td class="text-right tabular-nums">{f.requirements.length || 'None'}</td>
             <td class="pr-0! text-right tabular-nums">
-              {f.requirements.length ? mapped(f.id) : ''}
+              {f.requirements.length ? linked(f.id) : ''}
             </td>
           </tr>
         ))}
