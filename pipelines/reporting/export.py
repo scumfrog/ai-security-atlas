@@ -13,6 +13,15 @@ from pipelines.reporting.graph import Edge, compile_edges
 from pipelines.store import Knowledge, to_plain, write_json
 
 EXPORT_VERSION = "1.4"
+FRAMEWORK_EDGES = {
+    "maps-to",
+    "related-to",
+    "enables",
+    "implements",
+    "partially-implements",
+    "supports",
+    "documents",
+}
 RECENT_LIMIT = 50
 SIMILAR_LIMIT = 6
 
@@ -238,11 +247,7 @@ def build(knowledge: Knowledge) -> dict[str, dict[str, Any]]:
         "vulnerabilities": [to_plain(v) for v in knowledge.vulnerabilities],
         "sources": [to_plain(s) for s in sorted(knowledge.sources, key=lambda s: s.id)],
         "relationships": [e.to_dict() for e in edges],
-        "framework-mappings": [
-            e.to_dict()
-            for e in edges
-            if e.type in {"maps-to", "related-to", "enables", "implements", "documents"}
-        ],
+        "framework-mappings": [e.to_dict() for e in edges if e.type in FRAMEWORK_EDGES],
         "recently-added": [_brief(i) for i in _recent(resources)],
         "recently-updated": [_brief(i) for i in _updated(resources)],
         "stats": [_stats(knowledge, resources, edges)],

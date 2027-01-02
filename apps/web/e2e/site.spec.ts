@@ -158,6 +158,17 @@ test('detection is shown apart from the controls that reduce a threat', async ({
   await expect(row).toContainText('Reviewed');
 });
 
+test('a control says how much of a framework entry it covers', async ({ page }) => {
+  await page.goto('/controls/runtime-telemetry/');
+  const section = (id: string) => page.locator(`section[aria-labelledby="${id}"]`);
+  await expect(page.getByText('No threat linked yet.')).toHaveCount(0);
+  await expect(section('frameworks')).toContainText('AML.M0024');
+  await expect(section('partial')).toContainText('MEASURE-2.4');
+  await expect(section('supports')).toContainText('MANAGE-4.1');
+  await page.goto('/frameworks/nist-ai-rmf/');
+  await expect(page.locator('[id="GOVERN-6"]')).toContainText('implemented in part by');
+});
+
 test('each recommendation shows its level, scope and source', async ({ page }) => {
   await page.goto('/architecture/mcp-integration/');
   const row = (text: string) =>

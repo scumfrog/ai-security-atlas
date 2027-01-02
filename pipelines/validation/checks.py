@@ -173,7 +173,24 @@ def _relationships(knowledge: Knowledge) -> list[str]:
         owner = f"relationship {group.source} {group.type.value}"
         problems += _unknown(owner, "entity", [group.source, *group.targets], index)
         problems += _human_review(owner, group.review_status, group.provenance)
-    return problems + _pattern_links(knowledge)
+    return problems + _pattern_links(knowledge) + _whole_categories(knowledge)
+
+
+def _whole_categories(knowledge: Knowledge) -> list[str]:
+    """One control never does everything that a framework category asks for (ADR 017)."""
+    categories = {
+        f"requirement:{f.id}/{r.id}"
+        for f in knowledge.frameworks
+        for r in f.requirements
+        if r.kind == "category"
+    }
+    return [
+        f"relationship {g.source} implements: {target} is a whole category"
+        for g in knowledge.relationships
+        if g.type is m.RelationType.IMPLEMENTS
+        for target in g.targets
+        if target in categories
+    ]
 
 
 def _pattern_links(knowledge: Knowledge) -> list[str]:

@@ -18,13 +18,15 @@ export const getStaticPaths = (async () => {
 const { control } = Astro.props as { control: Control };
 const atlas = await getAtlas();
 const ref = `control:${control.id}`;
+const weaker =
+  atlas.from(ref, 'impact-limited-by').length + atlas.from(ref, 'detected-by').length > 0;
 const sections = [
   [
     'Threats it reduces',
     'threats',
     'threat',
     atlas.from(ref, 'mitigated-by'),
-    'No threat linked yet.',
+    weaker ? null : 'No threat linked yet.',
   ],
   [
     'Threats whose impact it limits',
@@ -42,11 +44,26 @@ const sections = [
     'No component linked yet.',
   ],
   [
-    'Framework references',
+    'Framework entries it implements',
     'frameworks',
     'framework',
     atlas.to(ref, 'implements'),
-    'No reference mapped yet.',
+    'None in full.',
+  ],
+  [
+    'Framework entries it implements in part',
+    'partial',
+    'framework',
+    atlas.to(ref, 'partially-implements'),
+    null,
+  ],
+  ['Framework entries it supports', 'supports', 'framework', atlas.to(ref, 'supports'), null],
+  [
+    'Related framework references',
+    'related',
+    'framework',
+    atlas.to(ref, 'related-to', 'requirement'),
+    null,
   ],
   ['Tools that evaluate it', 'tools', 'tool', atlas.from(ref, 'evaluates'), 'No tool linked yet.'],
   [

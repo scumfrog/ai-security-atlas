@@ -50,6 +50,8 @@
         "mitigated-by",
         "protects",
         "implements",
+        "partially-implements",
+        "supports",
         "impact-limited-by",
         "detected-by",
         "maps-to",

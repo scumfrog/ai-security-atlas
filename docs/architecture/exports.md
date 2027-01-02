@@ -54,7 +54,9 @@ Version 1.3 added `guidance` to the patterns: each recommendation with its norma
 status ([ADR 015](../adr/015-normative-levels.md)). Do not turn a `should` or a `design-guidance` into a requirement.
 
 Version 1.4 added the edge type `detected-by` ([ADR 016](../adr/016-detection-and-single-threats.md)). Do not count it
-as prevention. The threat `excessive-agency` no longer covers the misuse of tools, which is now `tool-misuse`.
+as prevention. The threat `excessive-agency` no longer covers the misuse of tools, which is now `tool-misuse`. It also
+added `partially-implements` and `supports` from a control to a requirement, and the requirement kind `subcategory`
+([ADR 017](../adr/017-what-a-control-does-for-a-framework.md)). Count only `implements` as coverage.
 
 The public address is <https://scumfrog.github.io/ai-security-atlas/exports/v1/index.json>. RSS and Atom feeds
 do not exist yet.

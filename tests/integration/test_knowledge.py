@@ -164,16 +164,32 @@ def test_a_control_that_only_detects_is_not_counted_as_mitigation(knowledge: Kno
     assert "mitigated-by" not in telemetry
 
 
-def test_a_threat_has_one_kind_of_link_to_each_requirement_and_control(
+def test_a_control_cannot_implement_a_whole_category(knowledge: Knowledge) -> None:
+    def problems(kind: m.RelationType) -> list[str]:
+        group = m.RelationshipGroup(
+            source="control:ai-bom",
+            type=kind,
+            targets=["requirement:nist-ai-rmf/GOVERN-6"],
+            review_status=m.ReviewStatus.PENDING_REVIEW,
+            provenance=m.Provenance(origin=m.Origin.AI_GENERATED, statement="Test."),
+        )
+        return checks.validate(broken(knowledge, relationships=[group]))
+
+    assert any("whole category" in p for p in problems(m.RelationType.IMPLEMENTS))
+    assert not any("whole category" in p for p in problems(m.RelationType.SUPPORTS))
+
+
+def test_two_entities_have_one_strength_of_link(
     knowledge: Knowledge,
 ) -> None:
     seen: dict[tuple[str, str], str] = {}
     kinds = {"maps-to", "related-to", "mitigated-by", "impact-limited-by", "detected-by"}
+    kinds |= {"implements", "partially-implements", "supports"}
     for edge in compile_edges(knowledge):
         pair = (edge.source, edge.target)
         if edge.type == "enables":
             pair = (edge.target, edge.source)
-        elif edge.type not in kinds or not edge.source.startswith("threat:"):
+        elif edge.type not in kinds or not edge.source.startswith(("threat:", "control:")):
             continue
         assert pair not in seen, f"{pair}: {seen.get(pair)} and {edge.type}"
         seen[pair] = edge.type

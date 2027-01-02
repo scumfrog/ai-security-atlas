@@ -1361,13 +1361,24 @@
   type: implements
   targets:
   - requirement:mitre-atlas/AML.M0030
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The control does what the entry asks, at the level of detail of the entry. Proposed by an AI
+      assistant after the review of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0030
+- source: control:privilege-separation
+  type: partially-implements
+  targets:
   - requirement:mitre-atlas/AML.M0032
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0032
 - source: control:input-screening
   type: protects
   targets:
@@ -1405,13 +1416,24 @@
   type: implements
   targets:
   - requirement:mitre-atlas/AML.M0033
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The control does what the entry asks, at the level of detail of the entry. Proposed by an AI
+      assistant after the review of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0033
+- source: control:output-validation
+  type: partially-implements
+  targets:
   - requirement:mitre-atlas/AML.M0020
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0020
 - source: control:least-privilege-tools
   type: protects
   targets:
@@ -1428,13 +1450,27 @@
   targets:
   - requirement:mitre-atlas/AML.M0026
   - requirement:mitre-atlas/AML.M0028
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The control does what the entry asks, at the level of detail of the entry. Proposed by an AI
+      assistant after the review of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0026
+    - https://atlas.mitre.org/mitigations/AML.M0028
+- source: control:least-privilege-tools
+  type: partially-implements
+  targets:
+  - requirement:mitre-atlas/AML.M0027
   - requirement:mitre-atlas/AML.M0037
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0027
+    - https://atlas.mitre.org/mitigations/AML.M0037
 - source: control:human-approval
   type: protects
   targets:
@@ -1449,13 +1485,24 @@
   type: implements
   targets:
   - requirement:mitre-atlas/AML.M0029
-  - requirement:nist-ai-rmf/MAP-3
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control does what the entry asks, at the level of detail of the entry. Proposed by an AI
+      assistant after the review of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0029
+- source: control:human-approval
+  type: supports
+  targets:
+  - requirement:nist-ai-rmf/MAP-3.5
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The control helps to meet the entry or gives evidence for it, and does not meet it. Proposed by an
+      AI assistant after the review of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
 - source: control:sandboxed-execution
   type: protects
   targets:
@@ -1466,15 +1513,16 @@
     statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
     sources: []
 - source: control:sandboxed-execution
-  type: implements
+  type: partially-implements
   targets:
   - requirement:mitre-atlas/AML.M0032
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0032
 - source: control:egress-control
   type: protects
   targets:
@@ -1487,15 +1535,16 @@
     statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
     sources: []
 - source: control:egress-control
-  type: implements
+  type: partially-implements
   targets:
   - requirement:mitre-atlas/AML.M0032
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0032
 - source: control:context-isolation
   type: protects
   targets:
@@ -1508,16 +1557,18 @@
     statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
     sources: []
 - source: control:context-isolation
-  type: implements
+  type: partially-implements
   targets:
-  - requirement:mitre-atlas/AML.M0032
   - requirement:mitre-atlas/AML.M0031
+  - requirement:mitre-atlas/AML.M0032
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0031
+    - https://atlas.mitre.org/mitigations/AML.M0032
 - source: control:retrieval-authorization
   type: protects
   targets:
@@ -1571,15 +1622,16 @@
     statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
     sources: []
 - source: control:memory-hygiene
-  type: implements
+  type: partially-implements
   targets:
   - requirement:mitre-atlas/AML.M0031
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0031
 - source: control:artifact-verification
   type: protects
   targets:
@@ -1593,14 +1645,25 @@
 - source: control:artifact-verification
   type: implements
   targets:
-  - requirement:mitre-atlas/AML.M0013
   - requirement:mitre-atlas/AML.M0014
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control does what the entry asks, at the level of detail of the entry. Proposed by an AI
+      assistant after the review of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0014
+- source: control:artifact-verification
+  type: partially-implements
+  targets:
+  - requirement:mitre-atlas/AML.M0013
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0013
 - source: control:safe-model-formats
   type: protects
   targets:
@@ -1637,15 +1700,36 @@
   type: implements
   targets:
   - requirement:mitre-atlas/AML.M0023
-  - requirement:nist-ai-rmf/GOVERN-6
-  - requirement:nist-ai-rmf/MANAGE-3
-  - requirement:nist-ai-rmf/GOVERN-1
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control does what the entry asks, at the level of detail of the entry. Proposed by an AI
+      assistant after the review of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0023
+- source: control:ai-bom
+  type: partially-implements
+  targets:
+  - requirement:nist-ai-rmf/GOVERN-1.6
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+- source: control:ai-bom
+  type: supports
+  targets:
+  - requirement:nist-ai-rmf/GOVERN-6
+  - requirement:nist-ai-rmf/MANAGE-3
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The control helps to meet the entry or gives evidence for it, and does not meet it. Proposed by an
+      AI assistant after the review of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
 - source: control:server-allowlisting
   type: protects
   targets:
@@ -1658,15 +1742,16 @@
     statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
     sources: []
 - source: control:server-allowlisting
-  type: implements
+  type: partially-implements
   targets:
   - requirement:nist-ai-rmf/GOVERN-6
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
 - source: control:tool-definition-pinning
   type: protects
   targets:
@@ -1678,15 +1763,16 @@
     statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
     sources: []
 - source: control:tool-definition-pinning
-  type: implements
+  type: partially-implements
   targets:
   - requirement:mitre-atlas/AML.M0014
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0014
 - source: control:delegated-credentials
   type: protects
   targets:
@@ -1699,16 +1785,18 @@
     statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
     sources: []
 - source: control:delegated-credentials
-  type: implements
+  type: partially-implements
   targets:
-  - requirement:mitre-atlas/AML.M0027
   - requirement:mitre-atlas/AML.M0026
+  - requirement:mitre-atlas/AML.M0027
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0026
+    - https://atlas.mitre.org/mitigations/AML.M0027
 - source: control:agent-identity
   type: protects
   targets:
@@ -1721,16 +1809,18 @@
     statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
     sources: []
 - source: control:agent-identity
-  type: implements
+  type: partially-implements
   targets:
   - requirement:mitre-atlas/AML.M0026
   - requirement:mitre-atlas/AML.M0027
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0026
+    - https://atlas.mitre.org/mitigations/AML.M0027
 - source: control:secrets-isolation
   type: protects
   targets:
@@ -1743,15 +1833,16 @@
     statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
     sources: []
 - source: control:secrets-isolation
-  type: implements
+  type: partially-implements
   targets:
   - requirement:mitre-atlas/AML.M0027
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0027
 - source: control:inter-agent-authentication
   type: protects
   targets:
@@ -1763,15 +1854,31 @@
     statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
     sources: []
 - source: control:inter-agent-authentication
-  type: implements
+  type: partially-implements
   targets:
+  - requirement:mitre-atlas/AML.M0032
   - requirement:mitre-atlas/AML.M0037
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0032
+    - https://atlas.mitre.org/mitigations/AML.M0037
+- source: control:inter-agent-authentication
+  type: supports
+  targets:
+  - requirement:mitre-atlas/AML.M0026
+  - requirement:mitre-atlas/AML.M0027
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The control helps to meet the entry or gives evidence for it, and does not meet it. Proposed by an
+      AI assistant after the review of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0026
+    - https://atlas.mitre.org/mitigations/AML.M0027
 - source: control:rate-and-cost-limits
   type: protects
   targets:
@@ -1787,13 +1894,24 @@
   type: implements
   targets:
   - requirement:mitre-atlas/AML.M0004
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The control does what the entry asks, at the level of detail of the entry. Proposed by an AI
+      assistant after the review of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0004
+- source: control:rate-and-cost-limits
+  type: partially-implements
+  targets:
   - requirement:mitre-atlas/AML.M0036
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0036
 - source: control:circuit-breakers
   type: protects
   targets:
@@ -1805,15 +1923,16 @@
     statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
     sources: []
 - source: control:circuit-breakers
-  type: implements
+  type: partially-implements
   targets:
   - requirement:mitre-atlas/AML.M0036
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0036
 - source: control:kill-switch
   type: protects
   targets:
@@ -1828,14 +1947,25 @@
 - source: control:kill-switch
   type: implements
   targets:
-  - requirement:nist-ai-rmf/MANAGE-2
-  - requirement:nist-ai-rmf/MANAGE-4
+  - requirement:nist-ai-rmf/MANAGE-2.4
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control does what the entry asks, at the level of detail of the entry. Proposed by an AI
+      assistant after the review of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+- source: control:kill-switch
+  type: supports
+  targets:
+  - requirement:nist-ai-rmf/MANAGE-4.1
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The control helps to meet the entry or gives evidence for it, and does not meet it. Proposed by an
+      AI assistant after the review of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
 - source: control:runtime-telemetry
   type: protects
   targets:
@@ -1851,16 +1981,38 @@
   type: implements
   targets:
   - requirement:mitre-atlas/AML.M0024
-  - requirement:mitre-atlas/AML.M0038
-  - requirement:nist-ai-rmf/MEASURE-3
-  - requirement:nist-ai-rmf/MEASURE-2
-  - requirement:nist-ai-rmf/MANAGE-4
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    statement: 'The control does what the entry asks, at the level of detail of the entry. Proposed by an AI
+      assistant after the review of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0024
+- source: control:runtime-telemetry
+  type: partially-implements
+  targets:
+  - requirement:mitre-atlas/AML.M0038
+  - requirement:nist-ai-rmf/MEASURE-2.4
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+    - https://atlas.mitre.org/mitigations/AML.M0038
+- source: control:runtime-telemetry
+  type: supports
+  targets:
+  - requirement:nist-ai-rmf/MEASURE-3
+  - requirement:nist-ai-rmf/MANAGE-4.1
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The control helps to meet the entry or gives evidence for it, and does not meet it. Proposed by an
+      AI assistant after the review of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
 - source: control:adversarial-testing
   type: protects
   targets:
@@ -1876,13 +2028,23 @@
   targets:
   - requirement:mitre-atlas/AML.M0035
   - requirement:mitre-atlas/AML.M0008
-  - requirement:nist-ai-rmf/MEASURE-2
   review_status: pending-review
   provenance:
     origin: ai-generated
     statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
       No person has reviewed it.
     sources: []
+- source: control:adversarial-testing
+  type: supports
+  targets:
+  - requirement:nist-ai-rmf/MEASURE-2
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The control helps to meet the entry or gives evidence for it, and does not meet it. Proposed by an
+      AI assistant after the review of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
 - source: control:robust-training
   type: protects
   targets:
@@ -1955,7 +2117,6 @@
 - source: control:central-policy
   type: implements
   targets:
-  - requirement:nist-ai-rmf/GOVERN-1
   - requirement:mitre-atlas/AML.M0028
   review_status: pending-review
   provenance:
@@ -1963,6 +2124,17 @@
     statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
       No person has reviewed it.
     sources: []
+- source: control:central-policy
+  type: supports
+  targets:
+  - requirement:nist-ai-rmf/GOVERN-1
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The control helps to meet the entry or gives evidence for it, and does not meet it. Proposed by an
+      AI assistant after the review of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
 - source: control:synthetic-media-detection
   type: protects
   targets:
@@ -2286,14 +2458,14 @@
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0032
 - source: control:network-isolation
-  type: implements
+  type: partially-implements
   targets:
   - requirement:mitre-atlas/AML.M0032
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: 'Proposed by an AI assistant on 2027-01-02. No person has approved it yet. The mitigation
-      is broader: it also covers identities, data and execution.'
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0032
 - source: pattern:mcp-integration
@@ -2386,4 +2558,58 @@
     origin: ai-generated
     statement: 'Components that an unknown integration weakens. Proposed by an AI assistant after the review of
       part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: control:destination-validation
+  type: related-to
+  targets:
+  - requirement:mitre-atlas/AML.M0037
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The entry restricts destinations and protocols too, but to stop an agent from widening its
+      authority. Proposed by an AI assistant after the review of part 4 of issue 3. No person has
+      approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0037
+- source: control:execution-limits
+  type: protects
+  targets:
+  - component:agent-runtime
+  - component:tool
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Components that a runaway workflow exhausts. Proposed by an AI assistant after the review of part 4
+      of issue 3. No person has approved it yet.'
+    sources: []
+- source: control:execution-limits
+  type: partially-implements
+  targets:
+  - requirement:mitre-atlas/AML.M0036
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The control covers an identifiable part of the entry. Proposed by an AI assistant after the review
+      of part 4 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0036
+- source: threat:unbounded-consumption
+  type: mitigated-by
+  targets:
+  - control:execution-limits
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Ends the loops that amplify the consumption. Proposed by an AI assistant after the review of part 4
+      of issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:cascading-agent-failure
+  type: mitigated-by
+  targets:
+  - control:execution-limits
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Bounds retries, parallel work and delegation, which spread a failure. Proposed by an AI assistant
+      after the review of part 4 of issue 3. No person has approved it yet.'
     sources: []

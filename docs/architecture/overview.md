@@ -53,15 +53,16 @@ Edges are typed and directed, and `RELATION_SIGNATURES` says which kinds each ty
 | `mitigated-by` | threat; requirement | control; requirement |
 | `impact-limited-by`, `detected-by` | threat | control |
 | `protects` | control | component |
-| `implements` | control | requirement |
-| `maps-to`, `related-to` | threat | requirement |
+| `implements`, `partially-implements`, `supports` | control | requirement |
+| `maps-to` | threat | requirement |
+| `related-to` | threat, control | requirement |
 | `enables` | requirement | threat |
 | `employs`, `demonstrates` | incident | requirement; threat |
 | `composed-of`, `exposed-to`, `requires` | pattern | component; threat; control |
 
 `maps-to` and `mitigated-by` are direct. `related-to`, `enables`, `impact-limited-by` and `detected-by` are weaker.
 [ADR 014](../adr/014-strength-of-relationships.md) and [ADR 016](../adr/016-detection-and-single-threats.md) say when
-to use each.
+to use each. [ADR 017](../adr/017-what-a-control-does-for-a-framework.md) grades what a control covers.
 
 Each edge has its own provenance and review status. The compiled graph is `relationships.json`. It has the
 shape of an edge table (`source`, `type`, `target` and attributes), so PostgreSQL or a graph database can

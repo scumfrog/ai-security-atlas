@@ -186,6 +186,7 @@
   - runtime-telemetry
   - kill-switch
   - rate-and-cost-limits
+  - execution-limits
   - circuit-breakers
   - secrets-isolation
   - output-validation
@@ -520,6 +521,7 @@
   - agent-identity
   - delegated-credentials
   - context-isolation
+  - execution-limits
   - circuit-breakers
   - kill-switch
   - runtime-telemetry

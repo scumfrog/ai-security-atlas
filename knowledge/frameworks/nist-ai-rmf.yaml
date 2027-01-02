@@ -3,7 +3,7 @@ name: NIST AI Risk Management Framework
 publisher: NIST
 version: "1.0"
 url: https://www.nist.gov/itl/ai-risk-management-framework
-summary: "Voluntary framework organized in four functions: Govern, Map, Measure and Manage. This catalog stops at category level."
+summary: "Voluntary framework organized in four functions: Govern, Map, Measure and Manage. This catalog has every category, and only the subcategories that a control refers to."
 coverage: catalogued
 title_basis: atlas-label
 license_note: "US Government work. Category identifiers are official; the labels here are short descriptions written for this project."
@@ -13,6 +13,7 @@ catalog_source:
 domains: [governance-risk-and-compliance]
 requirements:
 - { id: "GOVERN-1", title: "Policies and processes for AI risk management", kind: category, url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
+- { id: "GOVERN-1.6", title: "Inventory of AI systems", kind: subcategory, parent: "GOVERN-1", url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
 - { id: "GOVERN-2", title: "Accountability structures and roles", kind: category, url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
 - { id: "GOVERN-3", title: "Workforce diversity, equity, inclusion and accessibility", kind: category, url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
 - { id: "GOVERN-4", title: "Organizational culture that considers and communicates AI risk", kind: category, url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
@@ -21,13 +22,17 @@ requirements:
 - { id: "MAP-1", title: "Context established and understood", kind: category, url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
 - { id: "MAP-2", title: "Categorization of the AI system", kind: category, url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
 - { id: "MAP-3", title: "Capabilities, usage, goals, benefits and costs", kind: category, url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
+- { id: "MAP-3.5", title: "Processes for human oversight", kind: subcategory, parent: "MAP-3", url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
 - { id: "MAP-4", title: "Risks and benefits of all components, including third-party", kind: category, url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
 - { id: "MAP-5", title: "Impacts to individuals, groups, organizations and society", kind: category, url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
 - { id: "MEASURE-1", title: "Methods and metrics identified and applied", kind: category, url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
 - { id: "MEASURE-2", title: "Evaluation for trustworthy characteristics", kind: category, url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
+- { id: "MEASURE-2.4", title: "Monitoring of the system in production", kind: subcategory, parent: "MEASURE-2", url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
 - { id: "MEASURE-3", title: "Tracking of identified AI risks over time", kind: category, url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
 - { id: "MEASURE-4", title: "Feedback about the efficacy of measurement", kind: category, url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
 - { id: "MANAGE-1", title: "AI risks prioritized, responded to and managed", kind: category, url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
 - { id: "MANAGE-2", title: "Strategies to maximize benefits and minimize negative impacts", kind: category, url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
+- { id: "MANAGE-2.4", title: "Mechanisms to disengage or deactivate AI systems", kind: subcategory, parent: "MANAGE-2", url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
 - { id: "MANAGE-3", title: "Third-party AI risks and benefits managed", kind: category, url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
 - { id: "MANAGE-4", title: "Risk treatments documented and monitored", kind: category, url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }
+- { id: "MANAGE-4.1", title: "Monitoring plans after deployment, with incident response", kind: subcategory, parent: "MANAGE-4", url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" }

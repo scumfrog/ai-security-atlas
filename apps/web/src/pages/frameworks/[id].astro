@@ -18,6 +18,7 @@ const documents = atlas.from(`framework:${f.id}`, 'documents');
 const KINDS = [
   ['risk', 'Risks'],
   ['category', 'Categories'],
+  ['subcategory', 'Subcategories'],
   ['tactic', 'Tactics'],
   ['technique', 'Techniques'],
   ['mitigation', 'Mitigations'],
@@ -33,7 +34,9 @@ const groups = KINDS.map(([kind, title]) => ({
       const as = (links: Link[], relation = '') => links.map((link) => ({ link, relation }));
       const ours = [
         ...as(atlas.from(ref, 'maps-to')),
-        ...as(atlas.from(ref, 'implements')),
+        ...as(atlas.from(ref, 'implements'), 'implemented by'),
+        ...as(atlas.from(ref, 'partially-implements'), 'implemented in part by'),
+        ...as(atlas.from(ref, 'supports'), 'supported by'),
         ...as(atlas.to(ref, 'enables'), 'can enable'),
         ...as(atlas.from(ref, 'related-to'), 'related to'),
       ];
