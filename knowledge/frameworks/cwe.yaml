@@ -1,0 +1,16 @@
+id: cwe
+name: CWE
+publisher: The MITRE Corporation
+version: "4.22"
+url: https://cwe.mitre.org/
+summary: "Common Weakness Enumeration, a list of software and hardware weaknesses. Only the entries that a threat here refers to are catalogued."
+coverage: partial
+title_basis: official
+license_note: "Copyright 2006-2027 The MITRE Corporation. Used under the CWE Terms of Use. Only identifiers and titles are used."
+catalog_source:
+  url: https://cwe.mitre.org/data/definitions/918.html
+  revision: "4.22"
+  retrieved: 2027-01-02
+domains: [ai-protocol-security, ai-runtime-security]
+requirements:
+- { id: "CWE-918", title: "Server-Side Request Forgery", kind: weakness, url: "https://cwe.mitre.org/data/definitions/918.html" }

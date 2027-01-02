@@ -51,11 +51,16 @@ Edges are typed and directed, and `RELATION_SIGNATURES` says which kinds each ty
 | `supersedes` | resource | resource |
 | `affects` | threat, vulnerability | component |
 | `mitigated-by` | threat; requirement | control; requirement |
+| `impact-limited-by` | threat | control |
 | `protects` | control | component |
 | `implements` | control | requirement |
-| `maps-to` | threat | requirement |
+| `maps-to`, `related-to` | threat | requirement |
+| `enables` | requirement | threat |
 | `employs`, `demonstrates` | incident | requirement; threat |
 | `composed-of`, `exposed-to`, `requires` | pattern | component; threat; control |
+
+`maps-to` and `mitigated-by` are direct. `related-to`, `enables` and `impact-limited-by` are weaker, and
+[ADR 014](../adr/014-strength-of-relationships.md) says when to use each.
 
 Each edge has its own provenance and review status. The compiled graph is `relationships.json`. It has the
 shape of an edge table (`source`, `type`, `target` and attributes), so PostgreSQL or a graph database can

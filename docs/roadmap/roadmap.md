@@ -1,6 +1,6 @@
 # Roadmap
 
-State on 2027-01-01.
+State on 2027-01-02.
 
 | Phase | State |
 | --- | --- |
@@ -45,7 +45,8 @@ The value now depends on reviewed links, not on more code. In this order:
 ## Gaps found by the review before publishing (2027-01-01)
 
 - No threat covers overreliance on wrong answers (LLM09), human-agent trust exploitation (ASI09) or rogue agents
-  (ASI10).
-- Server-side request forgery appears only as a design consideration. It deserves its own threat and control.
+  (ASI10). Proposed identifiers for the last two: `human-agent-trust-exploitation` and `rogue-agent-behavior`. ASI09
+  goes first, because an agent can manipulate the person who has to approve its actions.
+- The edges outside the MCP and agent path were not checked against the definitions of ADR 014.
 - NIST published a draft of version 2.0 of its AI risk framework on 2026-12-09. The catalog still uses version 1.0,
   the final one.

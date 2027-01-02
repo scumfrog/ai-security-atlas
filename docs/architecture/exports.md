@@ -19,7 +19,7 @@ use it to skip work. Files carry no build time.
 | `taxonomy.json` | Domains and topics |
 | `threats.json`, `controls.json`, `components.json`, `patterns.json` | Curated entities |
 | `frameworks.json` | Framework catalogs with their versioned requirements |
-| `framework-mappings.json` | Edges between our entities and framework requirements |
+| `framework-mappings.json` | Edges between our entities and framework requirements. Only `maps-to` is a direct match of a threat |
 | `incidents.json`, `vulnerabilities.json` | Documented cases; vulnerabilities is empty for now |
 | `relationships.json` | The whole graph as a list of edges |
 | `sources.json` | Publishers |
@@ -45,6 +45,10 @@ use it to skip work. Files carry no build time.
 - `taxonomy_version` follows semantic versioning. Removing or renaming a domain or topic is a major change.
 
 Version 1.1 added `attribution` to every file and `lifecycle_status` to the recent lists.
+
+Version 1.2 added the edge types `related-to`, `enables` and `impact-limited-by`, the framework coverage
+`partial` and the requirement kind `weakness`. In an `enables` edge, the framework requirement is the source.
+Ignore the edge types that you do not know.
 
 The public address is <https://scumfrog.github.io/ai-security-atlas/exports/v1/index.json>. RSS and Atom feeds
 do not exist yet.

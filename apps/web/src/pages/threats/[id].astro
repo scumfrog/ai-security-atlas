@@ -5,11 +5,12 @@ import Draft from '@/components/Draft.astro';
 import Links from '@/components/Links.astro';
 import Section from '@/components/Section.astro';
 import Sources from '@/components/Sources.astro';
+import Status from '@/components/Status.astro';
 import Trace from '@/components/Trace.astro';
 import Base from '@/layouts/Base.astro';
 import { getAtlas, type Threat } from '@/lib/atlas';
 import { traceOf } from '@/lib/trace';
-import { href } from '@/lib/urls';
+import { href, refHref } from '@/lib/urls';
 
 export const getStaticPaths = (async () => {
   const { threats } = await getAtlas();
@@ -19,7 +20,29 @@ export const getStaticPaths = (async () => {
 const { threat } = Astro.props as { threat: Threat };
 const atlas = await getAtlas();
 const columns = await traceOf(threat.id);
-const patterns = atlas.from(`threat:${threat.id}`, 'exposed-to', 'pattern');
+const ref = `threat:${threat.id}`;
+const patterns = atlas.from(ref, 'exposed-to', 'pattern');
+/* Weaker links than the ones in the trace. Most threats have none, so an empty one is left out. */
+const weaker = [
+  {
+    title: 'Controls that limit the impact',
+    id: 'impact',
+    hue: 'control',
+    links: atlas.to(ref, 'impact-limited-by'),
+  },
+  {
+    title: 'Techniques that can enable it',
+    id: 'enablers',
+    hue: 'framework',
+    links: atlas.from(ref, 'enables'),
+  },
+  {
+    title: 'Related framework references',
+    id: 'related',
+    hue: 'framework',
+    links: atlas.to(ref, 'related-to'),
+  },
+] as const;
 ---
 
 <Base title={threat.name} description={threat.summary} kind="Threat">
@@ -48,6 +71,26 @@ const patterns = atlas.from(`threat:${threat.id}`, 'exposed-to', 'pattern');
       {columns.map(({ title, anchor, hue, links, empty }) => (
         <Section title={title} id={anchor} count={links.length} hue={hue}>
           <Links links={links} empty={empty} />
+        </Section>
+      ))}
+      {weaker.map(({ title, id, hue, links }) => links.length > 0 && (
+        <Section title={title} id={id} count={links.length} hue={hue}>
+          <ul class="divide-line divide-y">
+            {links.map(({ ref: other, name, code, edge }) => (
+              <li class="py-1.5">
+                <span class="flex items-baseline gap-3">
+                  <a class="link min-w-0 wrap-anywhere" href={refHref(other)}>
+                    {code && <span class="font-mono text-[0.8125rem]">{code} </span>}
+                    {name}
+                  </a>
+                  <span class="ml-auto shrink-0">
+                    <Status status={edge.review_status} origin={edge.origin} />
+                  </span>
+                </span>
+                <span class="text-muted block text-sm">{edge.statement}</span>
+              </li>
+            ))}
+          </ul>
         </Section>
       ))}
       <Section title="Architecture patterns" id="patterns" count={patterns.length}>

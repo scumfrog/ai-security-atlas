@@ -131,3 +131,29 @@ def test_every_export_carries_its_attribution(knowledge: Knowledge) -> None:
         assert attribution["license_url"].startswith("https://creativecommons.org/licenses/by-sa/")
         assert "Escribano" in attribution["adapted_from"]["creators"]
         assert "MITRE" in attribution["third_party"][0]["notice"]
+
+
+def test_only_direct_mappings_pass_a_case_on_to_a_threat(knowledge: Knowledge) -> None:
+    """The cases of a broader technique are not evidence of the threat (ADR 014)."""
+    incident = next(i for i in knowledge.incidents if i.employs)
+    threat = f"threat:{knowledge.threats[0].id}"
+
+    def demonstrated(kind: m.RelationType) -> bool:
+        group = m.RelationshipGroup(
+            source=threat,
+            type=kind,
+            targets=[incident.employs[0]],
+            review_status=m.ReviewStatus.PENDING_REVIEW,
+            provenance=m.Provenance(origin=m.Origin.AI_GENERATED, statement="Test."),
+        )
+        edges = compile_edges(broken(knowledge, relationships=[group]))
+        ends = {(e.source, e.type, e.target) for e in edges}
+        return (f"incident:{incident.id}", "demonstrates", threat) in ends
+
+    assert demonstrated(m.RelationType.MAPS_TO)
+    assert not demonstrated(m.RelationType.RELATED_TO)
+
+
+def test_weaker_framework_links_are_exported_as_mappings(knowledge: Knowledge) -> None:
+    items = export.build(knowledge)["framework-mappings.json"]["items"]
+    assert {"maps-to", "related-to", "enables", "implements"} <= {e["type"] for e in items}

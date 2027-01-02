@@ -37,6 +37,16 @@ MITRE ATLAS is a trademark of The MITRE Corporation.
 
 OWASP is a trademark of the OWASP Foundation. None of these publishers endorses this project.
 
+## CWE
+
+- Copyright 2006-2027, The MITRE Corporation. CWE is a trademark of The MITRE Corporation.
+- Source: <https://cwe.mitre.org/>, version 4.22. Used: the identifier and title of the entries in use.
+- [CWE Terms of Use](https://cwe.mitre.org/about/termsofuse.html): "CWE is free to use by any organization or
+  individual for any research, development, and/or commercial purposes, per these CWE Terms of Use. Accordingly, The
+  MITRE Corporation hereby grants you a non-exclusive, royalty-free license to use CWE for research, development, and
+  commercial purposes. Any copy you make for such purposes is authorized on the condition that you reproduce MITRE's
+  copyright designation and this license in any such copy." It is provided "as is", without warranty of any kind.
+
 ## NIST, ISO/IEC and the European Union
 
 - NIST AI RMF 1.0 is a work of the United States Government. Used: category identifiers. The short labels
