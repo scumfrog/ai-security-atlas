@@ -2265,6 +2265,17 @@
     statement: The rule would link them, but the instructions spread through repositories, not between
       agents.
     sources: []
+- source: incident:aml-cs0047
+  type: demonstrates
+  targets:
+  - threat:tool-misuse
+  review_status: rejected
+  provenance:
+    origin: ai-generated
+    statement: 'The rule would link them, but a syntax error stopped the malicious code, so the agent never used
+      its tools. The case shows an attempt. Found in the review of pull request 10.'
+    sources:
+    - https://aws.amazon.com/security/security-bulletins/AWS-2025-015/
 - source: incident:aml-cs0060
   type: demonstrates
   targets:

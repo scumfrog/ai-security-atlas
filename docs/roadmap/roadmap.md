@@ -52,7 +52,9 @@ The value now depends on reviewed links, not on more code. In this order:
   goes first, because an agent can manipulate the person who has to approve its actions.
 - The edges outside the MCP and agent path were not checked against the definitions of ADR 014 and ADR 016.
 - Identity abuse and cascading failure have no documented case. Read the cases to find one that shows the event and
-  not only an earlier step.
+  not only an earlier step. Candidates: AML.CS0024 for cascading failure, and AML.CS0054 for tool poisoning, tool
+  misuse and disclosure. Excessive agency maps to no ATLAS technique, so its cases have to be linked by hand.
+- `demonstrates` does not tell an attempt from an attack that worked. AML.CS0047 is an attempt.
 - Controls that the owner proposed for a next iteration: `delegation-boundaries` and `scope-drift-detection` first, then
   `approval-binding`, `telemetry-protection` and `memory-recovery`.
 - The threats mix weaknesses, techniques, events and impacts. Telling them apart would describe attack chains (ADR 016).
