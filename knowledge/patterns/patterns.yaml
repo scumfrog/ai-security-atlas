@@ -1,4 +1,4 @@
-# Curated entities. Everything marked `ai-generated` is a draft that needs a human review.
+# Curated entities. Everything marked ai-generated is a draft that needs a human review.
 - id: llm-application
   name: LLM application
   summary: A conventional application sends user input to a model and shows or uses the answer. It has
@@ -52,9 +52,9 @@
   - adversarial-testing
   - runtime-telemetry
   considerations:
-  - Enforce business rules in code. A rule that exists only in the prompt is a suggestion.
-  - Render output without remote images or active links.
-  - Agree on retention and training use of prompts with the model provider.
+  - text: Enforce business rules in code. A rule that exists only in the prompt is a suggestion.
+  - text: Render output without remote images or active links.
+  - text: Agree on retention and training use of prompts with the model provider.
   residual_risks:
   - Injection and jailbreaks cannot be ruled out; the design must tolerate a model that follows the wrong
     instructions.
@@ -113,10 +113,10 @@
   - output-validation
   - runtime-telemetry
   considerations:
-  - Filter by access rights before ranking, not after generation.
-  - Treat embeddings as sensitive as the text they come from.
-  - Show sources so that people can check the answer.
-  - Plan how to remove a document from the index, caches and memory.
+  - text: Filter by access rights before ranking, not after generation.
+  - text: Treat embeddings as sensitive as the text they come from.
+  - text: Show sources so that people can check the answer.
+  - text: Plan how to remove a document from the index, caches and memory.
   residual_risks:
   - A legitimate author can still publish misleading content.
   - Access changes reach the index with a delay.
@@ -188,10 +188,11 @@
   - secrets-isolation
   - output-validation
   considerations:
-  - Avoid giving one session private data, untrusted content and a way to send data out at the same time.
-  - Make approvals rare and specific; people stop reading frequent ones.
-  - Prefer narrow tools over a general shell or HTTP client.
-  - Design actions so that they can be undone.
+  - text: Avoid giving one session private data, untrusted content and a way to send data out at the same
+      time.
+  - text: Make approvals rare and specific; people stop reading frequent ones.
+  - text: Prefer narrow tools over a general shell or HTTP client.
+  - text: Design actions so that they can be undone.
   residual_risks:
   - A sequence of permitted actions can still cause harm.
   - Approval fatigue weakens human control over time.
@@ -209,6 +210,7 @@
     - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security
     - https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
     - https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
+    - https://modelcontextprotocol.io/specification/2026-07-28/architecture
   domains:
   - ai-protocol-security
   - agentic-ai-security
@@ -231,7 +233,8 @@
     between:
     - mcp-server
     - agent-runtime
-    concern: All connected servers share one context, so one can influence how another is used.
+    concern: When the host puts descriptions or results from several servers in one model context, a server
+      can influence how the model uses another. Servers do not read each other directly.
   - name: Downstream access
     between:
     - mcp-server
@@ -242,7 +245,7 @@
     between:
     - mcp-client
     - identity-provider
-    concern: The client requests a token for one server with the `resource` parameter. The server rejects
+    concern: The client requests a token for one server with the resource parameter. The server rejects
       tokens issued for any other audience.
   assumptions:
   - Local servers are pinned by digest. Remote servers are identified by their HTTPS origin, and their
@@ -277,24 +280,179 @@
   - rate-and-cost-limits
   - artifact-verification
   - privilege-separation
+  - context-isolation
   considerations:
-  - Review a server like any dependency that runs code.
-  - Show the full tool description and arguments to the person who approves a call.
-  - Separate servers that read untrusted content from servers that can act.
-  - Do not pass the client's token through to downstream services.
-  - A proxy server with a static OAuth client ID must obtain consent for each client before it forwards
-    the user.
-  - 'Validate OAuth discovery addresses and redirects: require HTTPS and block private and cloud metadata
-    addresses (SSRF).'
-  - Request minimal scopes and add more only when an operation needs them.
-  - Bind state handles to the authenticated user and never treat one as authentication. Servers on revision
-    2025-11-25 or earlier need the same care with session identifiers.
-  - Local HTTP servers validate the Origin header and listen only on localhost.
-  - Before a one-click installation, show the exact command that will run.
-  - A client that uses several authorization servers checks that each response comes from the server it
-    asked (mix-up attack). PKCE alone does not prevent it.
-  - Accept only `https` authorization addresses, or `http` on loopback during development, and never open
-    one through a shell.
+  - text: Review a server like any dependency that runs code.
+  - text: Show the full tool description and arguments to the person who approves a call.
+  - text: Separate servers that read untrusted content from servers that can act.
+  - text: When a host combines tool descriptions or results from several MCP servers in the same model context,
+      a malicious or compromised server may influence how the model invokes the others. Isolate contexts
+      across trust boundaries and enforce tool authorization outside the model.
+    level: design-guidance
+    applies_to: Hosts that connect to several servers
+    provenance:
+      origin: ai-generated
+      statement: Drafted by an AI assistant after review comments, and compared by it with the sources listed
+        on 2027-01-02. No person has approved it yet.
+      sources:
+      - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security
+      - https://modelcontextprotocol.io/specification/2026-07-28/architecture
+  - text: The server rejects tokens issued for another audience and never forwards the client's token.
+    level: must
+    applies_to: MCP servers that use authorization
+    review_status: reviewed
+    provenance:
+      origin: editorial
+      statement: Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02,
+        in part 2 of issue 3.
+      sources:
+      - https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+      - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+  - text: An MCP proxy that uses a static upstream OAuth client ID must obtain and securely record consent
+      for each pair of user and client before it starts the third-party authorization.
+    level: must
+    applies_to: MCP proxy servers
+    review_status: reviewed
+    provenance:
+      origin: editorial
+      statement: Proposed by an AI assistant and reworded by the reviewer. Reviewed and approved by Guillermo
+        de Angel on 2027-01-02, in part 2 of issue 3.
+      sources:
+      - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+  - text: Mitigate request forgery (SSRF) when fetching OAuth addresses. The right protections depend on
+      the network.
+    level: must
+    applies_to: MCP clients deployed on a server
+    provenance:
+      origin: ai-generated
+      statement: Drafted by an AI assistant after review comments, and compared by it with the sources listed
+        on 2027-01-02. No person has approved it yet.
+      sources:
+      - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+  - text: Require HTTPS for every OAuth address.
+    level: should
+    applies_to: MCP clients in production
+    provenance:
+      origin: ai-generated
+      statement: Drafted by an AI assistant after review comments, and compared by it with the sources listed
+        on 2027-01-02. No person has approved it yet.
+      sources:
+      - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+  - text: Block private, reserved, loopback and cloud metadata destinations by default, for OAuth discovery
+      addresses and for the target of every redirect.
+    level: should
+    applies_to: MCP clients deployed on a server
+    provenance:
+      origin: ai-generated
+      statement: Drafted by an AI assistant after review comments, and compared by it with the sources listed
+        on 2027-01-02. No person has approved it yet.
+      sources:
+      - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+  - text: Allow a trusted internal destination, such as a private authorization server, only through an
+      explicit network policy.
+    level: design-guidance
+    applies_to: Enterprise networks
+    provenance:
+      origin: ai-generated
+      statement: Drafted by an AI assistant after review comments, as advice of this atlas and not of a protocol.
+        No person has approved it yet.
+      sources: []
+  - text: Accept only https authorization addresses, or http on loopback during development, and never
+      open one through a shell.
+    level: must
+    applies_to: MCP clients
+    review_status: reviewed
+    provenance:
+      origin: editorial
+      statement: Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02,
+        in point 8 of part 1 of issue 3.
+      sources:
+      - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+  - text: A client that uses several authorization servers checks that each response comes from the server
+      it asked (mix-up attack). PKCE alone does not prevent it.
+    level: must
+    applies_to: MCP clients
+    review_status: reviewed
+    provenance:
+      origin: editorial
+      statement: Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02,
+        in point 8 of part 1 of issue 3.
+      sources:
+      - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+      - https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+  - text: Request minimal scopes and add more only when an operation needs them.
+    level: should
+    applies_to: MCP clients
+    review_status: reviewed
+    provenance:
+      origin: editorial
+      statement: Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02,
+        in part 2 of issue 3.
+      sources:
+      - https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+      - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+  - text: Never treat possession of a state handle as authentication. Servers on revision 2025-11-25 or
+      earlier need the same care with session identifiers.
+    level: must
+    applies_to: MCP servers
+    review_status: reviewed
+    provenance:
+      origin: editorial
+      statement: Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02,
+        in part 2 of issue 3.
+      sources:
+      - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+  - text: Bind state handles to the authenticated user.
+    level: should
+    applies_to: MCP servers
+    review_status: reviewed
+    provenance:
+      origin: editorial
+      statement: Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02,
+        in part 2 of issue 3.
+      sources:
+      - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+  - text: Validate the Origin header on every incoming connection and answer an invalid one with HTTP 403.
+      This check does not authenticate the caller.
+    level: must
+    applies_to: Streamable HTTP servers, local or remote
+    provenance:
+      origin: ai-generated
+      statement: Drafted by an AI assistant after review comments, and compared by it with the sources listed
+        on 2027-01-02. No person has approved it yet.
+      sources:
+      - https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
+  - text: Listen only on loopback interfaces.
+    level: should
+    applies_to: Streamable HTTP servers that run locally
+    provenance:
+      origin: ai-generated
+      statement: Drafted by an AI assistant after review comments, and compared by it with the sources listed
+        on 2027-01-02. No person has approved it yet.
+      sources:
+      - https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
+  - text: Before a one-click installation, display the complete command and arguments, warn that it runs
+      code on the computer, and require explicit approval with an option to cancel.
+    level: must
+    applies_to: MCP clients that configure local servers
+    review_status: reviewed
+    provenance:
+      origin: editorial
+      statement: Proposed by an AI assistant and reworded by the reviewer. Reviewed and approved by Guillermo
+        de Angel on 2027-01-02, in part 2 of issue 3.
+      sources:
+      - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+  - text: Treat names and versions that a server reports as unverified metadata. Do not rely on them for
+      security decisions.
+    level: should
+    applies_to: MCP clients
+    review_status: reviewed
+    provenance:
+      origin: editorial
+      statement: Proposed by an AI assistant and reworded by the reviewer. Reviewed and approved by Guillermo
+        de Angel on 2027-01-02, in part 2 of issue 3.
+      sources:
+      - https://modelcontextprotocol.io/specification/2026-07-28/server/discover
   residual_risks:
   - A server approved today can change its behavior tomorrow without changing its interface.
   - Tool responses remain an injection path even when definitions are pinned.
@@ -367,15 +525,75 @@
   - destination-validation
   - network-isolation
   considerations:
-  - Start with one agent. Add another only when the separation brings a clear benefit, such as isolating
-    untrusted content.
-  - Validate messages against a schema.
-  - Correlate logs across agents with one trace identifier.
-  - Use TLS on every connection between agents.
-  - 'Do not trust an agent card only because it was found: check who published it and its signature, if
-    it has one.'
-  - Validate callback addresses for notifications, so that an agent cannot be made to call internal services
-    (SSRF).
+  - text: Start with one agent. Add another only when the separation brings a clear benefit, such as isolating
+      untrusted content.
+  - text: Validate messages against a schema.
+  - text: Correlate logs across agents with one trace identifier.
+  - text: 'Encrypt all network communication between agents: HTTPS for HTTP bindings and TLS for gRPC.'
+    level: must
+    applies_to: A2A in production
+    provenance:
+      origin: ai-generated
+      statement: Drafted by an AI assistant after review comments, and compared by it with the sources listed
+        on 2027-01-02. No person has approved it yet.
+      sources:
+      - https://a2a-protocol.org/latest/specification/
+  - text: Authenticate every incoming request. Transport encryption alone does not say who the peer is.
+    level: must
+    applies_to: A2A servers
+    provenance:
+      origin: ai-generated
+      statement: Drafted by an AI assistant after review comments, and compared by it with the sources listed
+        on 2027-01-02. No person has approved it yet.
+      sources:
+      - https://a2a-protocol.org/latest/specification/
+  - text: Consider mutual TLS between agents.
+    level: design-guidance
+    applies_to: Enterprise networks
+    provenance:
+      origin: ai-generated
+      statement: Drafted by an AI assistant after review comments, as advice of this atlas and not of a protocol.
+        No person has approved it yet.
+      sources: []
+  - text: Check the provenance of an Agent Card and, where it is signed, validate at least one signature
+      against a trusted publisher identity before trusting it.
+    level: should
+    applies_to: A2A clients
+    provenance:
+      origin: ai-generated
+      statement: Drafted by an AI assistant after review comments, and compared by it with the sources listed
+        on 2027-01-02. No person has approved it yet.
+      sources:
+      - https://a2a-protocol.org/latest/specification/
+  - text: Do not verify an Agent Card with an expired or revoked key.
+    level: must
+    applies_to: A2A clients
+    provenance:
+      origin: ai-generated
+      statement: Drafted by an AI assistant after review comments, and compared by it with the sources listed
+        on 2027-01-02. No person has approved it yet.
+      sources:
+      - https://a2a-protocol.org/latest/specification/
+  - text: Treat an unsigned or unverifiable Agent Card as untrusted unless an independent mechanism establishes
+      its authenticity.
+    level: design-guidance
+    applies_to: A2A clients
+    provenance:
+      origin: ai-generated
+      statement: Drafted by an AI assistant after review comments, as advice of this atlas and not of a protocol.
+        No person has approved it yet.
+      sources: []
+  - text: Validate callback addresses for notifications, so that an agent cannot be made to call internal
+      services (SSRF).
+    level: should
+    applies_to: A2A agents that send notifications
+    review_status: reviewed
+    provenance:
+      origin: editorial
+      statement: Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02,
+        in part 2 of issue 3.
+      sources:
+      - https://a2a-protocol.org/latest/specification/
   residual_risks:
   - Emergent behavior is hard to predict from tests of each agent.
   - Responsibility becomes unclear when agents belong to different organizations.
@@ -432,9 +650,9 @@
   - secrets-isolation
   - abuse-monitoring
   considerations:
-  - Decide what happens when the gateway or its filters fail.
-  - 'Logs contain prompts: limit who can read them and for how long.'
-  - The gateway sees text, not intent; keep authorization in the application and the tools.
+  - text: Decide what happens when the gateway or its filters fail.
+  - text: 'Logs contain prompts: limit who can read them and for how long.'
+  - text: The gateway sees text, not intent; keep authorization in the application and the tools.
   residual_risks:
   - The gateway concentrates credentials and traffic, which makes it a valuable target.
   - Filters add latency and block some legitimate requests.
@@ -495,9 +713,9 @@
   - kill-switch
   - adversarial-testing
   considerations:
-  - Keep policies as code, with review and history.
-  - Link each policy to the requirement it satisfies.
-  - Start with inventory and logging; add blocking once the data is reliable.
+  - text: Keep policies as code, with review and history.
+  - text: Link each policy to the requirement it satisfies.
+  - text: Start with inventory and logging; add blocking once the data is reliable.
   residual_risks:
   - Systems outside the inventory remain invisible.
   - Central approval can become a bottleneck that people avoid.

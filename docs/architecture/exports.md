@@ -41,7 +41,7 @@ use it to skip work. Files carry no build time.
 
 - `export_version` is `major.minor`. A new file or field raises the minor number. Removing, renaming or
   changing the meaning of one raises the major number and moves the files to `/exports/v2/`.
-- `schema_version` follows the YAML records in `knowledge/` and the files in `schemas/`.
+- `schema_version` follows the resource records in `knowledge/resources/`.
 - `taxonomy_version` follows semantic versioning. Removing or renaming a domain or topic is a major change.
 
 Version 1.1 added `attribution` to every file and `lifecycle_status` to the recent lists.
@@ -49,6 +49,9 @@ Version 1.1 added `attribution` to every file and `lifecycle_status` to the rece
 Version 1.2 added the edge types `related-to`, `enables` and `impact-limited-by`, the framework coverage
 `partial` and the requirement kind `weakness`. In an `enables` edge, the framework requirement is the source.
 Ignore the edge types that you do not know.
+
+Version 1.3 added `guidance` to the patterns: each recommendation with its normative level, scope, source and review
+status ([ADR 015](../adr/015-normative-levels.md)). Do not turn a `should` or a `design-guidance` into a requirement.
 
 The public address is <https://scumfrog.github.io/ai-security-atlas/exports/v1/index.json>. RSS and Atom feeds
 do not exist yet.

@@ -183,3 +183,24 @@ def test_a_reviewed_link_says_who_approved_it(knowledge: Knowledge) -> None:
     reviewed = [g for g in knowledge.relationships if g.review_status is m.ReviewStatus.REVIEWED]
     assert reviewed
     assert all("Reviewed and approved by " in g.provenance.statement for g in reviewed)
+
+
+def test_guidance_is_exported_with_its_own_review(knowledge: Knowledge) -> None:
+    patterns = export.build(knowledge)["patterns.json"]["items"]
+    for pattern in patterns:
+        assert pattern["considerations"] == [g["text"] for g in pattern["guidance"]]
+        for item in pattern["guidance"]:
+            assert item["provenance"]["statement"]
+            if item["review_status"] == "reviewed":
+                assert "Reviewed and approved by " in item["provenance"]["statement"]
+
+
+def test_machine_written_guidance_cannot_be_reviewed(knowledge: Knowledge) -> None:
+    pattern = knowledge.patterns[0]
+    item = m.Guidance(text="x", review_status=m.ReviewStatus.REVIEWED)
+    patterns = [
+        pattern.model_copy(update={"considerations": [item]}),
+        *knowledge.patterns[1:],
+    ]
+    problems = checks.validate(broken(knowledge, patterns=patterns))
+    assert any("cannot be 'reviewed'" in p for p in problems)

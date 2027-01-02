@@ -120,6 +120,9 @@ def _curated(knowledge: Knowledge) -> list[str]:
             problems += _human_review(owner, item.review_status, item.provenance)
     for pattern in knowledge.patterns:
         owner = f"pattern {pattern.id}"
+        for item in pattern.considerations:
+            provenance = item.provenance or pattern.provenance
+            problems += _human_review(f"{owner}, '{item.text}'", item.review_status, provenance)
         problems += _unknown(owner, "component", pattern.components, components)
         problems += _unknown(owner, "threat", pattern.threats, threats)
         problems += _unknown(owner, "control", pattern.controls, controls)

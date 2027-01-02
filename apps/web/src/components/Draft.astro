@@ -2,8 +2,10 @@
 interface Props {
   origin: string;
   status: string;
+  /** Some parts of the record carry their own review. */
+  partly?: boolean;
 }
-const { origin, status } = Astro.props;
+const { origin, status, partly = false } = Astro.props;
 ---
 
 {origin === 'ai-generated' && status !== 'rejected' && (
@@ -11,6 +13,9 @@ const { origin, status } = Astro.props;
     data-pagefind-ignore
     class="border-strong-line text-muted mt-4 max-w-prose border border-dashed px-3 py-2 text-sm"
   >
-    Written by an AI assistant and not yet reviewed by a person. Check it before you rely on it.
+    {partly
+      ? 'Written by an AI assistant. A person has approved only the parts marked as reviewed.'
+      : 'Written by an AI assistant and not yet reviewed by a person.'}{' '}
+    Check it before you rely on it.
   </p>
 )}

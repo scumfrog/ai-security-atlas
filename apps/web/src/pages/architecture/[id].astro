@@ -2,11 +2,14 @@
 import type { GetStaticPaths } from 'astro';
 import Crumbs from '@/components/Crumbs.astro';
 import Draft from '@/components/Draft.astro';
+import External from '@/components/External.astro';
 import Section from '@/components/Section.astro';
 import Sources from '@/components/Sources.astro';
+import Status from '@/components/Status.astro';
 import Base from '@/layouts/Base.astro';
 import { getAtlas, type Pattern } from '@/lib/atlas';
-import { href } from '@/lib/urls';
+import { label } from '@/lib/labels';
+import { href, sourceLabel } from '@/lib/urls';
 
 export const getStaticPaths = (async () => {
   const { patterns } = await getAtlas();
@@ -49,7 +52,11 @@ const reading = [...references.values()]
   <Crumbs trail={[['/architecture/', 'Architecture']]} />
   <h1>{pattern.name}</h1>
   <p class="mt-2 max-w-prose text-base">{pattern.summary}</p>
-  <Draft origin={pattern.provenance.origin} status={pattern.review_status} />
+  <Draft
+    origin={pattern.provenance.origin}
+    status={pattern.review_status}
+    partly={pattern.guidance.some((g) => g.review_status === 'reviewed')}
+  />
   <Sources sources={pattern.provenance.sources} />
 
   <div class="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-[2fr_1fr]">
@@ -110,9 +117,24 @@ const reading = [...references.values()]
         </div>
       </Section>
       <Section title="Design considerations" id="considerations">
-        <ul class="list-disc space-y-1.5 pl-5">
-          {pattern.considerations.map((text) => (
-            <li class="max-w-prose">{text}</li>
+        <p class="text-muted mb-1 max-w-prose text-sm">
+          Must, should and may are the words of the source next to them, and apply only where it
+          says. Design guidance is advice of this atlas.
+        </p>
+        <ul class="divide-line divide-y">
+          {pattern.guidance.map(({ text, level, applies_to, review_status, provenance }) => (
+            <li class="py-2.5">
+              <p class="max-w-prose">{text}</p>
+              <p class="text-muted mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
+                <strong class="font-medium">{label(level)}</strong>
+                {applies_to && <span>{applies_to}</span>}
+                {applies_to &&
+                  provenance.sources.map((url) => <External url={url} text={sourceLabel(url)} />)}
+                <span class="ml-auto" title={provenance.statement}>
+                  <Status status={review_status} origin={provenance.origin} />
+                </span>
+              </p>
+            </li>
           ))}
         </ul>
       </Section>

@@ -12,7 +12,7 @@ from pipelines import models as m
 from pipelines.reporting.graph import Edge, compile_edges
 from pipelines.store import Knowledge, to_plain, write_json
 
-EXPORT_VERSION = "1.2"
+EXPORT_VERSION = "1.3"
 RECENT_LIMIT = 50
 SIMILAR_LIMIT = 6
 
@@ -176,6 +176,15 @@ def _brief(item: dict[str, Any]) -> dict[str, Any]:
     return {name: item[name] for name in fields}
 
 
+def _pattern(pattern: m.Pattern) -> dict[str, Any]:
+    """`considerations` stays a list of texts, as in version 1.0. `guidance` has the detail."""
+    plain = to_plain(pattern)
+    guidance = [
+        {**g, "provenance": g["provenance"] or plain["provenance"]} for g in plain["considerations"]
+    ]
+    return {**plain, "considerations": [g["text"] for g in guidance], "guidance": guidance}
+
+
 def _stats(knowledge: Knowledge, resources: list[dict[str, Any]], edges: list[Edge]) -> dict:
     primary = Counter(r["primary_category"] for r in resources)
     secondary = Counter(d for r in resources for d in r["secondary_categories"])
@@ -223,7 +232,7 @@ def build(knowledge: Knowledge) -> dict[str, dict[str, Any]]:
         "threats": [to_plain(t) for t in knowledge.threats],
         "controls": [to_plain(c) for c in knowledge.controls],
         "components": [to_plain(c) for c in knowledge.components],
-        "patterns": [to_plain(p) for p in knowledge.patterns],
+        "patterns": [_pattern(p) for p in knowledge.patterns],
         "frameworks": [to_plain(f) for f in knowledge.frameworks],
         "incidents": [to_plain(i) for i in knowledge.incidents],
         "vulnerabilities": [to_plain(v) for v in knowledge.vulnerabilities],
