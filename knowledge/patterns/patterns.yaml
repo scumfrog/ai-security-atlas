@@ -168,6 +168,7 @@
   threats:
   - indirect-prompt-injection
   - excessive-agency
+  - tool-misuse
   - agent-identity-abuse
   - memory-poisoning
   - unexpected-code-execution
@@ -175,6 +176,7 @@
   - unbounded-consumption
   controls:
   - least-privilege-tools
+  - runtime-action-authorization
   - human-approval
   - privilege-separation
   - delegated-credentials
@@ -257,6 +259,7 @@
   - indirect-prompt-injection
   - agent-identity-abuse
   - excessive-agency
+  - tool-misuse
   - ai-supply-chain-compromise
   - shadow-ai-integrations
   - sensitive-information-disclosure
@@ -267,6 +270,7 @@
   - server-allowlisting
   - tool-definition-pinning
   - least-privilege-tools
+  - runtime-action-authorization
   - delegated-credentials
   - secrets-isolation
   - human-approval
@@ -275,6 +279,7 @@
   - network-isolation
   - runtime-telemetry
   - ai-bom
+  - integration-discovery
   - sandboxed-execution
   - output-validation
   - rate-and-cost-limits
@@ -506,6 +511,7 @@
   - memory-poisoning
   - agent-identity-abuse
   - excessive-agency
+  - tool-misuse
   - indirect-prompt-injection
   - unbounded-consumption
   - server-side-request-forgery
@@ -519,6 +525,7 @@
   - runtime-telemetry
   - memory-hygiene
   - least-privilege-tools
+  - runtime-action-authorization
   - human-approval
   - rate-and-cost-limits
   - egress-control
@@ -705,7 +712,9 @@
   - unsafe-model-loading
   controls:
   - central-policy
+  - runtime-action-authorization
   - ai-bom
+  - integration-discovery
   - agent-identity
   - artifact-verification
   - server-allowlisting

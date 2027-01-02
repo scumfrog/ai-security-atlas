@@ -449,6 +449,7 @@ class RelationType(StrEnum):
     PROTECTS = "protects"
     IMPLEMENTS = "implements"
     IMPACT_LIMITED_BY = "impact-limited-by"
+    DETECTED_BY = "detected-by"
     MAPS_TO = "maps-to"
     RELATED_TO = "related-to"
     ENABLES = "enables"
@@ -463,7 +464,8 @@ class RelationType(StrEnum):
 
 
 # Allowed (source kind, target kind) pairs per relationship type. ADR 014 says when to use
-# `maps-to`, `related-to` or `enables`, and `mitigated-by` or `impact-limited-by`.
+# `maps-to`, `related-to` or `enables`, and `mitigated-by` or `impact-limited-by`. ADR 016
+# adds `detected-by`.
 RELATION_SIGNATURES: dict[RelationType, set[tuple[str, str]]] = {
     RelationType.DESCRIBES: {
         ("resource", kind)
@@ -475,6 +477,7 @@ RELATION_SIGNATURES: dict[RelationType, set[tuple[str, str]]] = {
     RelationType.PROTECTS: {("control", "component")},
     RelationType.IMPLEMENTS: {("control", "requirement")},
     RelationType.IMPACT_LIMITED_BY: {("threat", "control")},
+    RelationType.DETECTED_BY: {("threat", "control")},
     RelationType.MAPS_TO: {("threat", "requirement")},
     RelationType.RELATED_TO: {("threat", "requirement")},
     RelationType.ENABLES: {("requirement", "threat")},

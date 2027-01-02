@@ -12,7 +12,7 @@ from pipelines import models as m
 from pipelines.reporting.graph import Edge, compile_edges
 from pipelines.store import Knowledge, to_plain, write_json
 
-EXPORT_VERSION = "1.3"
+EXPORT_VERSION = "1.4"
 RECENT_LIMIT = 50
 SIMILAR_LIMIT = 6
 

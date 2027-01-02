@@ -17,8 +17,9 @@ The value now depends on reviewed links, not on more code. In this order:
 
 1. **Review the MCP and agent path.** Check the threats, controls and mappings behind the "MCP integration"
    pattern with a person, and mark them as reviewed. It is small and covers the most requested question.
-   The owner approved part 1 of issue #3 on 2027-01-02: 12 links are reviewed. Of part 2, the
-   owner approved seven statements and asked for changes in five, which wait for approval. Parts 3 to 5 are open.
+   On 2027-01-02 the owner approved part 1 of issue #3, seven statements of part 2 and three threats of
+   part 3: 21 links are reviewed. The five statements and eleven threats that changed wait for approval, and
+   parts 4 and 5 are open.
 2. **Fill the empty domains.** Identity, data and context, runtime, protocols and supply chain have almost no
    resources, because upstream does not cover them. Add primary sources by hand: the MCP and A2A
    specifications, OAuth guidance for agents, NIST and CISA publications.
@@ -49,6 +50,9 @@ The value now depends on reviewed links, not on more code. In this order:
 - No threat covers overreliance on wrong answers (LLM09), human-agent trust exploitation (ASI09) or rogue agents
   (ASI10). Proposed identifiers for the last two: `human-agent-trust-exploitation` and `rogue-agent-behavior`. ASI09
   goes first, because an agent can manipulate the person who has to approve its actions.
-- The edges outside the MCP and agent path were not checked against the definitions of ADR 014.
+- The edges outside the MCP and agent path were not checked against the definitions of ADR 014 and ADR 016.
+- Identity abuse and cascading failure have no documented case. Read the cases to find one that shows the event and
+  not only an earlier step.
+- The threats mix weaknesses, techniques, events and impacts. Telling them apart would describe attack chains (ADR 016).
 - NIST published a draft of version 2.0 of its AI risk framework on 2026-12-09. The catalog still uses version 1.0,
   the final one.

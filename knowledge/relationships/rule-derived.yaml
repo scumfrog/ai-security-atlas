@@ -830,11 +830,11 @@
 - source: resource:arxiv-2310-03185
   type: describes
   targets:
-  - threat:excessive-agency
+  - threat:tool-misuse
   review_status: pending-review
   provenance:
     origin: rule-derived
-    statement: Proposed by classification rule k-excessive-agency; not reviewed by a person.
+    statement: Proposed by classification rule k-tool-misuse; not reviewed by a person.
     sources: []
 - source: resource:arxiv-2310-06474
   type: describes
@@ -1461,21 +1461,21 @@
 - source: resource:web-embracethered-com-8cf7c5df
   type: describes
   targets:
-  - threat:excessive-agency
-  review_status: pending-review
-  provenance:
-    origin: rule-derived
-    statement: Proposed by classification rule k-excessive-agency; not reviewed by a person.
-    sources: []
-- source: resource:web-embracethered-com-8cf7c5df
-  type: describes
-  targets:
   - threat:indirect-prompt-injection
   - threat:sensitive-information-disclosure
   review_status: pending-review
   provenance:
     origin: rule-derived
     statement: Proposed by classification rule k-indirect-injection; not reviewed by a person.
+    sources: []
+- source: resource:web-embracethered-com-8cf7c5df
+  type: describes
+  targets:
+  - threat:tool-misuse
+  review_status: pending-review
+  provenance:
+    origin: rule-derived
+    statement: Proposed by classification rule k-tool-misuse; not reviewed by a person.
     sources: []
 - source: resource:web-embracethered-com-9e7012c5
   type: describes

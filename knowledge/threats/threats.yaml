@@ -51,14 +51,16 @@
   - llm-security/model-behavioral-integrity
 - id: sensitive-information-disclosure
   name: Sensitive information disclosure
-  summary: Confidential data leaves the system through model output, tool calls, rendered links or logs.
-    The data may come from the context window, connected systems or credentials available to the agent.
+  summary: 'Sensitive information becomes accessible to unauthorized users, agents, services or external
+    destinations through model responses, retrieved content, tool calls, rendered output, logs or
+    shared state.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
+    - https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/
     - https://atlas.mitre.org/techniques/AML.T0086
   domains:
   - llm-security
@@ -97,13 +99,13 @@
   - ai-runtime-security/execution-isolation
 - id: unbounded-consumption
   name: Unbounded consumption
-  summary: Requests that force excessive computation, tokens or tool calls, which degrades the service
-    or runs up its cost. Agent loops amplify the effect.
-  review_status: pending-review
+  summary: 'Requests that force excessive computation, tokens or tool calls, which degrades the service or runs
+    up its cost. Agent loops amplify the effect.'
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    origin: editorial
+    statement: 'Drafted by an AI assistant, which compared the summary with the sources listed. Reviewed and
+      approved by Guillermo de Angel on 2027-01-02, in part 3 of issue 3.'
     sources:
     - https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
   domains:
@@ -202,16 +204,18 @@
   - data-and-context-security/knowledge-base-integrity
   - data-and-context-security/vector-database-security
 - id: memory-poisoning
-  name: Agent memory poisoning
-  summary: Attacker-controlled content is written to long-term memory or a shared thread and influences
-    later sessions, after the original input is gone.
+  name: Agent memory and context poisoning
+  summary: 'An attacker introduces malicious or misleading content into an agent''s memory, conversation
+    history or persistent context, and it influences later reasoning, decisions or actions within or
+    across sessions.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://genai.owasp.org/agentic-applications-2026/asi06-memory-context-poisoning/
+    - https://atlas.mitre.org/techniques/AML.T0080
   domains:
   - data-and-context-security
   - multi-agent-security
@@ -235,14 +239,14 @@
   - data-and-context-security/context-isolation
   - data-and-context-security/data-classification-and-access-control
 - id: excessive-agency
-  name: Excessive agency and tool misuse
-  summary: An agent holds more functions, permissions or autonomy than its task needs, so a mistake or
-    an injected instruction turns into a damaging action.
+  name: Excessive agency
+  summary: 'An agent is granted more functionality, permissions or autonomy than its intended purpose requires,
+    which increases the consequences of errors, manipulation or compromise.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
   domains:
@@ -250,18 +254,34 @@
   - ai-identity-and-authorization
   topics:
   - agentic-ai-security/excessive-agency
-  - agentic-ai-security/tool-authorization
   - ai-identity-and-authorization/least-privilege
-- id: tool-poisoning
-  name: Tool poisoning
-  summary: A tool or MCP server carries hostile instructions in its description or responses, or malicious
-    code in its implementation. The model treats descriptions and responses as trusted context; malicious
-    code runs directly.
+- id: tool-misuse
+  name: Tool misuse
+  summary: 'An agent uses a legitimate tool in an unintended, unsafe or harmful way, even when it acts within
+    its authorized permissions.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
+    sources:
+    - https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+  domains:
+  - agentic-ai-security
+  - ai-runtime-security
+  topics:
+  - agentic-ai-security/tool-authorization
+  - ai-runtime-security/tool-execution-governance
+- id: tool-poisoning
+  name: Tool poisoning
+  summary: 'An attacker introduces malicious instructions, behavior or code into a tool''s definition,
+    implementation or runtime responses, to manipulate the decisions of an agent, trigger
+    unauthorized actions or compromise the execution environment.'
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://atlas.mitre.org/techniques/AML.T0110
   domains:
@@ -274,13 +294,13 @@
   - ai-supply-chain-security/plugins-and-skills
 - id: agent-identity-abuse
   name: Agent identity and privilege abuse
-  summary: 'An agent acts with someone else''s authority: it reuses an over-scoped token, inherits a user''s
-    full rights or is tricked as a confused deputy.'
+  summary: 'An agent or attacker abuses agent identities, credentials, delegated authority or inherited
+    privileges to perform actions beyond the intended authorization of the user or task.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/
   domains:
@@ -293,13 +313,13 @@
   - ai-protocol-security/protocol-authorization
 - id: insecure-inter-agent-communication
   name: Insecure inter-agent communication
-  summary: Messages between agents lack authentication, integrity, confidentiality or limits on what a
-    peer may ask, so an attacker or another agent can read, forge or alter them.
-  review_status: pending-review
+  summary: 'Messages between agents lack authentication, integrity, confidentiality or limits on what a peer
+    may ask, so an attacker or another agent can read, forge or alter them.'
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    origin: editorial
+    statement: 'Drafted by an AI assistant, which compared the summary with the sources listed. Reviewed and
+      approved by Guillermo de Angel on 2027-01-02, in part 3 of issue 3.'
     sources:
     - https://genai.owasp.org/agentic-applications-2026/asi07-insecure-inter-agent-communication/
   domains:
@@ -312,13 +332,14 @@
   - multi-agent-security/trust-propagation
 - id: cascading-agent-failure
   name: Cascading agent failure
-  summary: An error, a hostile instruction or a resource spike in one agent spreads through delegation
-    and shared state until it affects the whole system.
+  summary: 'A fault, malicious instruction, corrupted state or resource exhaustion propagates across agents,
+    tools or dependent services, and delegation, retries, shared state or automated decisions
+    amplify its impact.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://genai.owasp.org/agentic-applications-2026/asi08-cascading-failures/
   domains:
@@ -330,13 +351,14 @@
   - agentic-ai-security/agent-orchestration-security
 - id: unexpected-code-execution
   name: Unexpected code execution
-  summary: Code written or selected by a model runs with access it should not have, through an interpreter
-    tool, a generated command or a vulnerable integration.
+  summary: 'An agent, tool or integration causes the unintended execution of commands, scripts, binaries or
+    other executable content, through generated output, unsafe interpretation, deserialization or a
+    vulnerable execution environment.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://genai.owasp.org/agentic-applications-2026/asi05-unexpected-code-execution-rce/
   domains:
@@ -347,14 +369,16 @@
   - ai-runtime-security/tool-execution-governance
 - id: ai-supply-chain-compromise
   name: AI supply chain compromise
-  summary: A model, dataset, package, skill or MCP server is malicious from the start or turns malicious
-    in an update after it has gained trust.
+  summary: 'AI components, or the mechanisms that develop, build, distribute or update them, are compromised.
+    Malicious or tampered models, datasets, dependencies, skills, tools or MCP servers then enter a
+    trusted environment.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
+    - https://genai.owasp.org/agentic-applications-2026/asi04-agentic-supply-chain-vulnerabilities/
     - https://atlas.mitre.org/techniques/AML.T0109
   domains:
   - ai-supply-chain-security
@@ -379,13 +403,14 @@
   - ai-supply-chain-security/artifact-integrity
 - id: shadow-ai-integrations
   name: Shadow AI integrations
-  summary: Teams connect models, agents or MCP servers without the security team's knowledge, so nobody
-    applies controls, records use or retires them.
+  summary: 'AI models, agents, tools or MCP servers are deployed or connected outside the approved governance
+    processes of the organization, which leaves gaps in visibility, security assurance, monitoring
+    and lifecycle management.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://github.com/OWASP/www-project-mcp-top-10/blob/165fe0f78ef104459237b4a8e0f6e78db9b02391/2025/MCP09-2025%E2%80%93Shadow-MCP-Servers.md
   domains:
@@ -475,14 +500,15 @@
   - ai-assisted-security-research/authorized-security-testing
 - id: server-side-request-forgery
   name: Server-side request forgery through agents and protocol clients
-  summary: An attacker supplies an address that an agent or a protocol client then fetches, so the request
-    reaches internal services or cloud metadata endpoints from inside the network. MCP clients fetch addresses
-    during OAuth discovery, and A2A agents call the webhook addresses that clients register.
-  review_status: pending-review
+  summary: 'An attacker supplies an address that an agent or a protocol client then fetches, so the request
+    reaches internal services or cloud metadata endpoints from inside the network. MCP clients fetch
+    addresses during OAuth discovery, and A2A agents call the webhook addresses that clients
+    register.'
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    origin: editorial
+    statement: 'Drafted by an AI assistant, which compared the summary with the sources listed. Reviewed and
+      approved by Guillermo de Angel on 2027-01-02, in part 3 of issue 3.'
     sources:
     - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
     - https://a2a-protocol.org/latest/specification/

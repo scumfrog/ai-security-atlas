@@ -87,6 +87,33 @@
   function: prevent
   verification: List the effective permissions of each agent and try an out-of-scope call; the enforcement
     point must refuse it.
+- id: runtime-action-authorization
+  name: Authorize each tool action outside the model
+  summary: 'Put a deterministic policy check between the agent and its tools. For each consequential call,
+    evaluate the authenticated user, the identity of the agent, the delegated authority, the task,
+    the target resource and the operation, and take the identity from trusted authentication and not
+    from arguments that the model wrote. Refuse what exceeds the approved scope or cannot be
+    decided. The policy can also require human approval.'
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0028
+    - https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+  domains:
+  - agentic-ai-security
+  - ai-identity-and-authorization
+  - ai-runtime-security
+  topics:
+  - agentic-ai-security/tool-authorization
+  - ai-identity-and-authorization/permission-boundaries
+  - ai-runtime-security/runtime-policy-enforcement
+  function: prevent
+  verification: 'Call a permitted tool on a resource that the user or the task does not cover, and with an identity
+    forged in the arguments. Stop the policy service and call again. Every attempt must be refused
+    and recorded.'
 - id: human-approval
   name: Require human approval for consequential actions
   summary: Stop before irreversible or sensitive actions and show a person exactly what will happen, with
@@ -525,6 +552,29 @@
   function: detect
   verification: Reconstruct a past session from the logs alone, then check that an abnormal sequence raises
     an alert.
+- id: integration-discovery
+  name: Discover unapproved AI integrations
+  summary: 'Search networks, endpoints, code repositories, cloud accounts and identity grants for models,
+    agents and MCP servers that are not in the inventory, and compare the result with it on a
+    schedule. Each finding gets an owner, and is then registered or retired. A gateway cannot see
+    what goes around it.'
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
+    sources:
+    - https://github.com/OWASP/www-project-mcp-top-10/blob/165fe0f78ef104459237b4a8e0f6e78db9b02391/2025/MCP09-2025%E2%80%93Shadow-MCP-Servers.md
+  domains:
+  - enterprise-ai-security-architecture
+  - governance-risk-and-compliance
+  - ai-supply-chain-security
+  topics:
+  - enterprise-ai-security-architecture/security-observability
+  - governance-risk-and-compliance/model-governance
+  - ai-supply-chain-security/mcp-servers
+  function: detect
+  verification: 'Deploy an unregistered test server and check that the next scan reports it and assigns an owner.'
 - id: adversarial-testing
   name: Test with adversarial evaluations in every release
   summary: Run a maintained set of attacks against the whole system before each release and after model

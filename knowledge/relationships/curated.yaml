@@ -56,27 +56,49 @@
   - control:privilege-separation
   - control:input-screening
   - control:context-isolation
-  - control:least-privilege-tools
-  - control:egress-control
-  - control:human-approval
+  - control:output-validation
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    statement: 'Makes the threat less likely to succeed. Proposed by an AI assistant after the review of part 3 of
+      issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:indirect-prompt-injection
+  type: impact-limited-by
+  targets:
+  - control:least-privilege-tools
+  - control:egress-control
+  - control:human-approval
+  - control:runtime-action-authorization
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The instruction has already reached the model, and the control restricts what it can do next.
+      Proposed by an AI assistant after the review of part 3 of issue 3. No person has approved it
+      yet.'
     sources: []
 - source: threat:indirect-prompt-injection
   type: maps-to
   targets:
   - requirement:owasp-llm-top-10/LLM01:2025
   - requirement:mitre-atlas/AML.T0051.001
-  - requirement:mitre-atlas/AML.T0066
   - requirement:owasp-agentic-top-10/ASI01
   - requirement:owasp-mcp-top-10/MCP06:2025
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Same subject as the threat, compared with the official text on 2027-01-02. Proposed by an AI
+      assistant after the review of part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: requirement:mitre-atlas/AML.T0066
+  type: enables
+  targets:
+  - threat:indirect-prompt-injection
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Content made to be retrieved can carry instructions, but it can also be only misleading. Proposed
+      by an AI assistant after the review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:jailbreak
   type: affects
@@ -94,11 +116,20 @@
   - control:input-screening
   - control:output-validation
   - control:adversarial-testing
-  - control:runtime-telemetry
   review_status: pending-review
   provenance:
     origin: ai-generated
     statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:jailbreak
+  type: detected-by
+  targets:
+  - control:runtime-telemetry
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Recording and alerting reveal it. They stop nothing unless a response is attached. Proposed by an
+      AI assistant after the review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:jailbreak
   type: maps-to
@@ -130,24 +161,37 @@
   - control:secrets-isolation
   - control:retrieval-authorization
   - control:output-validation
+  - control:context-isolation
+  - control:output-minimization
+  - control:runtime-action-authorization
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    statement: 'Makes the threat less likely to succeed. Proposed by an AI assistant after the review of part 3 of
+      issue 3. No person has approved it yet.'
     sources: []
 - source: threat:sensitive-information-disclosure
   type: maps-to
   targets:
   - requirement:owasp-llm-top-10/LLM02:2025
   - requirement:mitre-atlas/AML.T0077
-  - requirement:mitre-atlas/AML.T0085
   - requirement:mitre-atlas/AML.T0086
   - requirement:owasp-mcp-top-10/MCP01:2025
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Same subject as the threat, compared with the official text on 2027-01-02. Proposed by an AI
+      assistant after the review of part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: requirement:mitre-atlas/AML.T0085
+  type: enables
+  targets:
+  - threat:sensitive-information-disclosure
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Collecting data through an AI service comes before disclosing it, and is a separate step. Proposed
+      by an AI assistant after the review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:system-prompt-leakage
   type: affects
@@ -229,23 +273,26 @@
   targets:
   - control:rate-and-cost-limits
   - control:circuit-breakers
-  review_status: pending-review
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    origin: editorial
+    statement: 'Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02, in part 3
+      of issue 3.'
+    sources:
+    - https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
 - source: threat:unbounded-consumption
   type: maps-to
   targets:
   - requirement:owasp-llm-top-10/LLM10:2025
   - requirement:mitre-atlas/AML.T0029
   - requirement:mitre-atlas/AML.T0034
-  review_status: pending-review
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    origin: editorial
+    statement: 'Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02, in part 3
+      of issue 3.'
+    sources:
+    - https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
 - source: threat:model-extraction
   type: affects
   targets:
@@ -261,11 +308,20 @@
   targets:
   - control:rate-and-cost-limits
   - control:output-minimization
-  - control:runtime-telemetry
   review_status: pending-review
   provenance:
     origin: ai-generated
     statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:model-extraction
+  type: detected-by
+  targets:
+  - control:runtime-telemetry
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Recording and alerting reveal it. They stop nothing unless a response is attached. Proposed by an
+      AI assistant after the review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:model-extraction
   type: maps-to
@@ -465,23 +521,37 @@
   targets:
   - control:memory-hygiene
   - control:context-isolation
+  - control:data-provenance-validation
+  - control:input-screening
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Makes the threat less likely to succeed. Proposed by an AI assistant after the review of part 3 of
+      issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:memory-poisoning
+  type: detected-by
+  targets:
   - control:runtime-telemetry
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    statement: 'Recording and alerting reveal it. They stop nothing unless a response is attached. Proposed by an
+      AI assistant after the review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:memory-poisoning
   type: maps-to
   targets:
   - requirement:mitre-atlas/AML.T0080
+  - requirement:mitre-atlas/AML.T0080.000
+  - requirement:mitre-atlas/AML.T0080.001
   - requirement:owasp-agentic-top-10/ASI06
   - requirement:owasp-mcp-top-10/MCP10:2025
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Same subject as the threat, compared with the official text on 2027-01-02. Proposed by an AI
+      assistant after the review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:cross-tenant-leakage
   type: affects
@@ -532,28 +602,122 @@
   targets:
   - control:least-privilege-tools
   - control:human-approval
+  - control:runtime-action-authorization
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Makes the threat less likely to succeed. Proposed by an AI assistant after the review of part 3 of
+      issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:excessive-agency
+  type: impact-limited-by
+  targets:
   - control:egress-control
-  - control:runtime-telemetry
   - control:kill-switch
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    statement: 'The agent still holds too much authority, and the control restricts the damage. Proposed by an AI
+      assistant after the review of part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:excessive-agency
+  type: detected-by
+  targets:
+  - control:runtime-telemetry
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Recording and alerting reveal it. They stop nothing unless a response is attached. Proposed by an
+      AI assistant after the review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:excessive-agency
   type: maps-to
   targets:
   - requirement:owasp-llm-top-10/LLM06:2025
-  - requirement:mitre-atlas/AML.T0053
-  - requirement:mitre-atlas/AML.T0101
-  - requirement:owasp-agentic-top-10/ASI02
   - requirement:owasp-mcp-top-10/MCP02:2025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Same subject as the threat, compared with the official text on 2027-01-02. Proposed by an AI
+      assistant after the review of part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:excessive-agency
+  type: related-to
+  targets:
   - requirement:owasp-agentic-top-10/ASI03
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Excess authority makes the abuse of privileges worse, but the entry is about the abuse. Proposed by
+      an AI assistant after the review of part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:tool-misuse
+  type: affects
+  targets:
+  - component:agent-runtime
+  - component:tool
+  - component:mcp-client
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Components where the misuse happens. Proposed by an AI assistant after the review of part 3 of
+      issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:tool-misuse
+  type: mitigated-by
+  targets:
+  - control:least-privilege-tools
+  - control:human-approval
+  - control:output-validation
+  - control:privilege-separation
+  - control:runtime-action-authorization
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Makes the threat less likely to succeed. Proposed by an AI assistant after the review of part 3 of
+      issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:tool-misuse
+  type: impact-limited-by
+  targets:
+  - control:egress-control
+  - control:kill-switch
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The call has already been made, and the control restricts the damage. Proposed by an AI assistant
+      after the review of part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:tool-misuse
+  type: detected-by
+  targets:
+  - control:runtime-telemetry
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Recording and alerting reveal it. They stop nothing unless a response is attached. Proposed by an
+      AI assistant after the review of part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:tool-misuse
+  type: maps-to
+  targets:
+  - requirement:owasp-agentic-top-10/ASI02
+  - requirement:mitre-atlas/AML.T0101
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Same subject as the threat, compared with the official text on 2027-01-02. Proposed by an AI
+      assistant after the review of part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:tool-misuse
+  type: related-to
+  targets:
+  - requirement:mitre-atlas/AML.T0053
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Any use of a tool by an attacker through the agent, also as a step of another attack. Proposed by
+      an AI assistant after the review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:tool-poisoning
   type: affects
@@ -573,23 +737,41 @@
   - control:server-allowlisting
   - control:tool-definition-pinning
   - control:privilege-separation
-  - control:least-privilege-tools
-  - control:egress-control
+  - control:input-screening
+  - control:artifact-verification
+  - control:output-validation
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    statement: 'Makes the threat less likely to succeed. Proposed by an AI assistant after the review of part 3 of
+      issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:tool-poisoning
+  type: impact-limited-by
+  targets:
+  - control:least-privilege-tools
+  - control:egress-control
+  - control:sandboxed-execution
+  - control:runtime-action-authorization
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The poisoned tool is already in use, and the control restricts what it can do. Proposed by an AI
+      assistant after the review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:tool-poisoning
   type: maps-to
   targets:
   - requirement:mitre-atlas/AML.T0110
+  - requirement:mitre-atlas/AML.T0110.000
+  - requirement:mitre-atlas/AML.T0110.001
+  - requirement:mitre-atlas/AML.T0110.002
   - requirement:owasp-mcp-top-10/MCP03:2025
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Same subject as the threat, compared with the official text on 2027-01-02. Proposed by an AI
+      assistant after the review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:tool-poisoning
   type: maps-to
@@ -624,25 +806,78 @@
   - control:agent-identity
   - control:least-privilege-tools
   - control:secrets-isolation
+  - control:inter-agent-authentication
+  - control:privilege-separation
+  - control:runtime-action-authorization
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    statement: 'Makes the threat less likely to succeed. Proposed by an AI assistant after the review of part 3 of
+      issue 3. No person has approved it yet.'
     sources: []
 - source: threat:agent-identity-abuse
   type: maps-to
   targets:
-  - requirement:mitre-atlas/AML.T0083
-  - requirement:mitre-atlas/AML.T0098
   - requirement:owasp-agentic-top-10/ASI03
-  - requirement:owasp-mcp-top-10/MCP01:2025
   - requirement:owasp-mcp-top-10/MCP02:2025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Same subject as the threat, compared with the official text on 2027-01-02. Proposed by an AI
+      assistant after the review of part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:agent-identity-abuse
+  type: related-to
+  targets:
+  - requirement:owasp-mcp-top-10/MCP01:2025
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Exposed tokens are one way to reach this threat, but the entry is about the exposure. Proposed by
+      an AI assistant after the review of part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:agent-identity-abuse
+  type: related-to
+  targets:
   - requirement:owasp-mcp-top-10/MCP07:2025
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Weak authentication or authorization of a server allows the abuse, and also has other consequences.
+      Proposed by an AI assistant after the review of part 3 of issue 3. No person has approved it
+      yet.'
+    sources: []
+- source: threat:agent-identity-abuse
+  type: related-to
+  targets:
+  - requirement:mitre-atlas/AML.T0091.000
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Stolen access tokens of any service. The tokens of an agent are one case. Proposed by an AI
+      assistant after the review of part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: requirement:mitre-atlas/AML.T0083
+  type: enables
+  targets:
+  - threat:agent-identity-abuse
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Credentials found in the configuration of an agent can be used later to act with its identity.
+      Proposed by an AI assistant after the review of part 3 of issue 3. No person has approved it
+      yet.'
+    sources: []
+- source: requirement:mitre-atlas/AML.T0098
+  type: enables
+  targets:
+  - threat:agent-identity-abuse
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Credentials collected through the tools of an agent can be used later to act as someone else.
+      Proposed by an AI assistant after the review of part 3 of issue 3. No person has approved it
+      yet.'
     sources: []
 - source: threat:insecure-inter-agent-communication
   type: affects
@@ -659,21 +894,24 @@
   targets:
   - control:inter-agent-authentication
   - control:agent-identity
-  review_status: pending-review
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
-    sources: []
+    origin: editorial
+    statement: 'Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02, in part 3
+      of issue 3.'
+    sources:
+    - https://genai.owasp.org/agentic-applications-2026/asi07-insecure-inter-agent-communication/
 - source: threat:insecure-inter-agent-communication
   type: maps-to
   targets:
   - requirement:owasp-agentic-top-10/ASI07
-  review_status: pending-review
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
-    sources: []
+    origin: editorial
+    statement: 'Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02, in part 3
+      of issue 3.'
+    sources:
+    - https://genai.owasp.org/agentic-applications-2026/asi07-insecure-inter-agent-communication/
 - source: threat:cascading-agent-failure
   type: affects
   targets:
@@ -689,25 +927,66 @@
   type: mitigated-by
   targets:
   - control:circuit-breakers
-  - control:kill-switch
-  - control:runtime-telemetry
   - control:context-isolation
+  - control:rate-and-cost-limits
+  - control:output-validation
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    statement: 'Makes the threat less likely to succeed. Proposed by an AI assistant after the review of part 3 of
+      issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:cascading-agent-failure
+  type: impact-limited-by
+  targets:
+  - control:kill-switch
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The failure is already spreading, and the control ends it. Proposed by an AI assistant after the
+      review of part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:cascading-agent-failure
+  type: detected-by
+  targets:
+  - control:runtime-telemetry
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Recording and alerting reveal it. They stop nothing unless a response is attached. Proposed by an
+      AI assistant after the review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:cascading-agent-failure
   type: maps-to
   targets:
-  - requirement:mitre-atlas/AML.T0061
-  - requirement:mitre-atlas/AML.T0143
   - requirement:owasp-agentic-top-10/ASI08
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Same subject as the threat, compared with the official text on 2027-01-02. Proposed by an AI
+      assistant after the review of part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: requirement:mitre-atlas/AML.T0061
+  type: enables
+  targets:
+  - threat:cascading-agent-failure
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'A prompt that copies itself can spread between agents, but it does not have to cause a failure.
+      Proposed by an AI assistant after the review of part 3 of issue 3. No person has approved it
+      yet.'
+    sources: []
+- source: requirement:mitre-atlas/AML.T0143
+  type: enables
+  targets:
+  - threat:cascading-agent-failure
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'An instruction can pass from agent to agent without a failure, and a cascade can start without one.
+      Proposed by an AI assistant after the review of part 3 of issue 3. No person has approved it
+      yet.'
     sources: []
 - source: threat:unexpected-code-execution
   type: affects
@@ -723,27 +1002,58 @@
 - source: threat:unexpected-code-execution
   type: mitigated-by
   targets:
-  - control:sandboxed-execution
+  - control:output-validation
   - control:least-privilege-tools
-  - control:egress-control
   - control:human-approval
+  - control:runtime-action-authorization
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    statement: 'Makes the threat less likely to succeed. Proposed by an AI assistant after the review of part 3 of
+      issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:unexpected-code-execution
+  type: impact-limited-by
+  targets:
+  - control:sandboxed-execution
+  - control:egress-control
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The code still runs, and the control restricts what it can reach. Proposed by an AI assistant after
+      the review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:unexpected-code-execution
   type: maps-to
   targets:
-  - requirement:mitre-atlas/AML.T0050
-  - requirement:mitre-atlas/AML.T0105
   - requirement:owasp-agentic-top-10/ASI05
   - requirement:owasp-mcp-top-10/MCP05:2025
+  - requirement:mitre-atlas/AML.T0050
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Same subject as the threat, compared with the official text on 2027-01-02. Proposed by an AI
+      assistant after the review of part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:unexpected-code-execution
+  type: related-to
+  targets:
+  - requirement:mitre-atlas/AML.T0105
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Leaving the sandbox can follow an unexpected execution, but it is a separate event. Proposed by an
+      AI assistant after the review of part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: requirement:owasp-llm-top-10/LLM05:2025
+  type: enables
+  targets:
+  - threat:unexpected-code-execution
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'An application that interprets the output of the model as code or commands can execute it. Proposed
+      by an AI assistant after the review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:ai-supply-chain-compromise
   type: affects
@@ -764,10 +1074,23 @@
   - control:ai-bom
   - control:server-allowlisting
   - control:tool-definition-pinning
+  - control:data-provenance-validation
+  - control:safe-model-formats
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    statement: 'Makes the threat less likely to succeed. Proposed by an AI assistant after the review of part 3 of
+      issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:ai-supply-chain-compromise
+  type: impact-limited-by
+  targets:
+  - control:sandboxed-execution
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The component is already inside, and the control restricts what it can reach. Proposed by an AI
+      assistant after the review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:ai-supply-chain-compromise
   type: maps-to
@@ -781,8 +1104,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Same subject as the threat, compared with the official text on 2027-01-02. Proposed by an AI
+      assistant after the review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:unsafe-model-loading
   type: affects
@@ -835,11 +1158,32 @@
   targets:
   - control:server-allowlisting
   - control:central-policy
+  - control:ai-bom
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Makes the threat less likely to succeed. Proposed by an AI assistant after the review of part 3 of
+      issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:shadow-ai-integrations
+  type: detected-by
+  targets:
   - control:runtime-telemetry
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    statement: 'Shows unknown traffic only where it passes through a monitored point. Proposed by an AI assistant
+      after the review of part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: threat:shadow-ai-integrations
+  type: detected-by
+  targets:
+  - control:integration-discovery
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Finds integrations that avoid the gateway and the inventory. Proposed by an AI assistant after the
+      review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:shadow-ai-integrations
   type: maps-to
@@ -848,8 +1192,8 @@
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Same subject as the threat, compared with the official text on 2027-01-02. Proposed by an AI
+      assistant after the review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:deepfake-impersonation
   type: affects
@@ -975,11 +1319,20 @@
   type: mitigated-by
   targets:
   - control:abuse-monitoring
-  - control:runtime-telemetry
   review_status: pending-review
   provenance:
     origin: ai-generated
     statement: Drafted by an AI assistant from general knowledge of the field; not reviewed by a person.
+    sources: []
+- source: threat:autonomous-offensive-operations
+  type: detected-by
+  targets:
+  - control:runtime-telemetry
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Recording and alerting reveal it. They stop nothing unless a response is attached. Proposed by an
+      AI assistant after the review of part 3 of issue 3. No person has approved it yet.'
     sources: []
 - source: threat:autonomous-offensive-operations
   type: maps-to
@@ -1828,11 +2181,11 @@
   type: mitigated-by
   targets:
   - control:egress-control
-  review_status: pending-review
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: 'Proposed by an AI assistant from the sources listed, on 2027-01-02: both ask to block
-      private addresses. No person has approved it yet.'
+    origin: editorial
+    statement: 'Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02, in part 3
+      of issue 3.'
     sources:
     - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
     - https://a2a-protocol.org/latest/specification/
@@ -1908,17 +2261,6 @@
       injection. It may also carry only false information, which is not an injection.'
     sources:
     - https://atlas.mitre.org/techniques/AML.T0099
-- source: threat:indirect-prompt-injection
-  type: mitigated-by
-  targets:
-  - control:output-validation
-  review_status: pending-review
-  provenance:
-    origin: ai-generated
-    statement: 'Proposed by an AI assistant on 2027-01-02. No person has approved it yet. ATLAS lists
-      AML.M0033 as a mitigation of AML.T0051.001.'
-    sources:
-    - https://atlas.mitre.org/mitigations/AML.M0033
 - source: control:destination-validation
   type: protects
   targets:
@@ -1990,3 +2332,58 @@
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0027
     - https://atlas.mitre.org/mitigations/AML.M0033
+- source: threat:unbounded-consumption
+  type: related-to
+  targets:
+  - requirement:owasp-agentic-top-10/ASI02
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'An agent that calls a costly tool in a loop is one of the examples of this entry. Proposed by an AI
+      assistant after the review of part 3 of issue 3. No person has approved it yet.'
+    sources:
+    - https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+- source: threat:insecure-inter-agent-communication
+  type: mitigated-by
+  targets:
+  - control:output-validation
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The control covers the messages between agents. Proposed by an AI assistant after the review of
+      part 3 of issue 3. No person has approved it yet.'
+    sources: []
+- source: control:runtime-action-authorization
+  type: protects
+  targets:
+  - component:agent-runtime
+  - component:tool
+  - component:mcp-server
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Components behind the policy check. Proposed by an AI assistant after the review of part 3 of issue
+      3. No person has approved it yet.'
+    sources: []
+- source: control:runtime-action-authorization
+  type: implements
+  targets:
+  - requirement:mitre-atlas/AML.M0028
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'The mitigation asks to authorize each action on its target resource, outside the model. Proposed by
+      an AI assistant after the review of part 3 of issue 3. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0028
+- source: control:integration-discovery
+  type: protects
+  targets:
+  - component:mcp-server
+  - component:control-plane
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Components that an unknown integration weakens. Proposed by an AI assistant after the review of
+      part 3 of issue 3. No person has approved it yet.'
+    sources: []

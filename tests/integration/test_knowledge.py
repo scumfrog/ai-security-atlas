@@ -154,6 +154,31 @@ def test_only_direct_mappings_pass_a_case_on_to_a_threat(knowledge: Knowledge) -
     assert not demonstrated(m.RelationType.RELATED_TO)
 
 
+def test_a_control_that_only_detects_is_not_counted_as_mitigation(knowledge: Knowledge) -> None:
+    """ADR 016. An edge of each type to the same control would contradict itself."""
+    edges = compile_edges(knowledge)
+    detected = {(e.source, e.target) for e in edges if e.type == "detected-by"}
+    acted = {(e.source, e.target) for e in edges if e.type in {"mitigated-by", "impact-limited-by"}}
+    assert detected and not detected & acted
+    telemetry = {e.type for e in edges if e.target == "control:runtime-telemetry"}
+    assert "mitigated-by" not in telemetry
+
+
+def test_a_threat_has_one_kind_of_link_to_each_requirement_and_control(
+    knowledge: Knowledge,
+) -> None:
+    seen: dict[tuple[str, str], str] = {}
+    kinds = {"maps-to", "related-to", "mitigated-by", "impact-limited-by", "detected-by"}
+    for edge in compile_edges(knowledge):
+        pair = (edge.source, edge.target)
+        if edge.type == "enables":
+            pair = (edge.target, edge.source)
+        elif edge.type not in kinds or not edge.source.startswith("threat:"):
+            continue
+        assert pair not in seen, f"{pair}: {seen.get(pair)} and {edge.type}"
+        seen[pair] = edge.type
+
+
 def test_weaker_framework_links_are_exported_as_mappings(knowledge: Knowledge) -> None:
     items = export.build(knowledge)["framework-mappings.json"]["items"]
     assert {"maps-to", "related-to", "enables", "implements"} <= {e["type"] for e in items}

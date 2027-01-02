@@ -51,6 +51,7 @@
         "protects",
         "implements",
         "impact-limited-by",
+        "detected-by",
         "maps-to",
         "related-to",
         "enables",
