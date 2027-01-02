@@ -170,7 +170,29 @@ def _relationships(knowledge: Knowledge) -> list[str]:
         owner = f"relationship {group.source} {group.type.value}"
         problems += _unknown(owner, "entity", [group.source, *group.targets], index)
         problems += _human_review(owner, group.review_status, group.provenance)
-    return problems
+    return problems + _pattern_links(knowledge)
+
+
+def _pattern_links(knowledge: Knowledge) -> list[str]:
+    """A stored link of a pattern only records its review: the pattern must declare it too."""
+    declared = {
+        m.RelationType.COMPOSED_OF: {
+            (p.id, f"component:{x}") for p in knowledge.patterns for x in p.components
+        },
+        m.RelationType.EXPOSED_TO: {
+            (p.id, f"threat:{x}") for p in knowledge.patterns for x in p.threats
+        },
+        m.RelationType.REQUIRES: {
+            (p.id, f"control:{x}") for p in knowledge.patterns for x in p.controls
+        },
+    }
+    return [
+        f"relationship {g.source} {g.type.value}: the pattern does not declare {target}"
+        for g in knowledge.relationships
+        if g.type in declared
+        for target in g.targets
+        if (g.source.removeprefix("pattern:"), target) not in declared[g.type]
+    ]
 
 
 def _manifest(knowledge: Knowledge) -> list[str]:

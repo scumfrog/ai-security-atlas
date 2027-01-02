@@ -157,3 +157,29 @@ def test_only_direct_mappings_pass_a_case_on_to_a_threat(knowledge: Knowledge) -
 def test_weaker_framework_links_are_exported_as_mappings(knowledge: Knowledge) -> None:
     items = export.build(knowledge)["framework-mappings.json"]["items"]
     assert {"maps-to", "related-to", "enables", "implements"} <= {e["type"] for e in items}
+
+
+def test_a_reviewed_link_of_a_pattern_must_still_be_declared_by_it(knowledge: Knowledge) -> None:
+    group = next(g for g in knowledge.relationships if g.type is m.RelationType.REQUIRES)
+    pattern = group.source.removeprefix("pattern:")
+    dropped = group.targets[0].removeprefix("control:")
+    edge = next(
+        e
+        for e in compile_edges(knowledge)
+        if (e.source, e.type, e.target) == (group.source, "requires", group.targets[0])
+    )
+    assert edge.review_status == "reviewed"
+    patterns = [
+        p.model_copy(update={"controls": [c for c in p.controls if c != dropped]})
+        if p.id == pattern
+        else p
+        for p in knowledge.patterns
+    ]
+    problems = checks.validate(broken(knowledge, patterns=patterns))
+    assert any("does not declare" in p for p in problems)
+
+
+def test_a_reviewed_link_says_who_approved_it(knowledge: Knowledge) -> None:
+    reviewed = [g for g in knowledge.relationships if g.review_status is m.ReviewStatus.REVIEWED]
+    assert reviewed
+    assert all("Reviewed and approved by " in g.provenance.statement for g in reviewed)

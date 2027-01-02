@@ -584,8 +584,6 @@
   type: maps-to
   targets:
   - requirement:mitre-atlas/AML.T0110
-  - requirement:owasp-agentic-top-10/ASI02
-  - requirement:owasp-agentic-top-10/ASI04
   - requirement:owasp-mcp-top-10/MCP03:2025
   review_status: pending-review
   provenance:
@@ -593,6 +591,20 @@
     statement: Mapping proposed by an AI assistant and compared by it with the official text on 2027-01-01.
       No person has reviewed it.
     sources: []
+- source: threat:tool-poisoning
+  type: maps-to
+  targets:
+  - requirement:owasp-agentic-top-10/ASI02
+  - requirement:owasp-agentic-top-10/ASI04
+  review_status: reviewed
+  provenance:
+    origin: editorial
+    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point 1
+      of issue 3. ASI02 covers the manipulation of a legitimate tool at runtime, and ASI04 a tool that is
+      malicious at the source.'
+    sources:
+    - https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+    - https://genai.owasp.org/agentic-applications-2026/asi04-agentic-supply-chain-vulnerabilities/
 - source: threat:agent-identity-abuse
   type: affects
   targets:
@@ -1816,7 +1828,6 @@
   type: mitigated-by
   targets:
   - control:egress-control
-  - control:destination-validation
   review_status: pending-review
   provenance:
     origin: ai-generated
@@ -1826,37 +1837,49 @@
     - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
     - https://a2a-protocol.org/latest/specification/
 - source: threat:server-side-request-forgery
+  type: mitigated-by
+  targets:
+  - control:destination-validation
+  review_status: reviewed
+  provenance:
+    origin: editorial
+    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point
+      10 of issue 3. MCP and A2A ask to block private addresses.'
+    sources:
+    - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+    - https://a2a-protocol.org/latest/specification/
+- source: threat:server-side-request-forgery
   type: maps-to
   targets:
   - requirement:cwe/CWE-918
-  review_status: pending-review
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: 'Proposed by an AI assistant on 2027-01-02. No person has approved it yet. CWE-918 is
-      this weakness.'
+    origin: editorial
+    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point
+      10 of issue 3. CWE-918 is this weakness.'
     sources:
     - https://cwe.mitre.org/data/definitions/918.html
 - source: threat:server-side-request-forgery
   type: related-to
   targets:
   - requirement:mitre-atlas/AML.T0122
-  review_status: pending-review
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: 'Proposed by an AI assistant on 2027-01-02. No person has approved it yet. The technique
-      covers the exploitation of any remote service and gives a server-side request vulnerability as one
-      example.'
+    origin: editorial
+    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point
+      10 of issue 3. The technique covers the exploitation of any remote service and gives a server-side
+      request vulnerability as one example.'
     sources:
     - https://atlas.mitre.org/techniques/AML.T0122
 - source: threat:server-side-request-forgery
   type: impact-limited-by
   targets:
   - control:network-isolation
-  review_status: pending-review
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: 'Proposed by an AI assistant on 2027-01-02. No person has approved it yet. The request
-      still leaves, but it cannot reach internal services.'
+    origin: editorial
+    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point
+      10 of issue 3. The request still leaves, but it cannot reach internal services.'
     sources:
     - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
     - https://atlas.mitre.org/mitigations/AML.M0032
@@ -1864,11 +1887,11 @@
   type: impact-limited-by
   targets:
   - control:privilege-separation
-  review_status: pending-review
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: 'Proposed by an AI assistant on 2027-01-02. No person has approved it yet. It does not
-      protect the channel. It limits what a forged message can trigger.'
+    origin: editorial
+    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point 3
+      of issue 3. It does not protect the channel. It limits what a forged message can trigger.'
     sources:
     - https://genai.owasp.org/agentic-applications-2026/asi07-insecure-inter-agent-communication/
     - https://atlas.mitre.org/mitigations/AML.M0030
@@ -1876,12 +1899,12 @@
   type: enables
   targets:
   - threat:indirect-prompt-injection
-  review_status: pending-review
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: 'Proposed by an AI assistant on 2027-01-02. No person has approved it yet. Poisoned data
-      may carry instructions that become an indirect prompt injection. It may also carry only false
-      information, which is not an injection.'
+    origin: editorial
+    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point 2
+      of issue 3. Poisoned data may carry instructions that become an indirect prompt injection. It may
+      also carry only false information, which is not an injection.'
     sources:
     - https://atlas.mitre.org/techniques/AML.T0099
 - source: threat:indirect-prompt-injection
@@ -1930,3 +1953,39 @@
       is broader: it also covers identities, data and execution.'
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0032
+- source: pattern:mcp-integration
+  type: exposed-to
+  targets:
+  - threat:unbounded-consumption
+  review_status: reviewed
+  provenance:
+    origin: editorial
+    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point 7
+      of issue 3. An agent can call costly tools in a loop.'
+    sources:
+    - https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+- source: pattern:mcp-integration
+  type: requires
+  targets:
+  - control:privilege-separation
+  review_status: reviewed
+  provenance:
+    origin: editorial
+    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point 7
+      of issue 3. Tool calls should be restricted when untrusted data enters the context.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0030
+- source: pattern:single-agent
+  type: requires
+  targets:
+  - control:secrets-isolation
+  - control:output-validation
+  review_status: reviewed
+  provenance:
+    origin: editorial
+    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point 9
+      of issue 3. Credentials stay outside the context of the model, and data is validated in both
+      directions.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0027
+    - https://atlas.mitre.org/mitigations/AML.M0033

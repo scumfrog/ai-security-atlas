@@ -14,7 +14,7 @@ would read comes from strangers.
 - Validation forbids marking machine origins as reviewed. To approve, a person takes authorship: they change the
   origin to `editorial`.
 - The first threats, controls, patterns and mappings were drafted by an AI assistant during development. They
-  follow the same rule and are all pending.
+  follow the same rule. All started as pending.
 
 ## Alternatives
 
