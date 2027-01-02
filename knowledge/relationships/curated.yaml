@@ -599,9 +599,9 @@
   review_status: reviewed
   provenance:
     origin: editorial
-    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point 1
-      of issue 3. ASI02 covers the manipulation of a legitimate tool at runtime, and ASI04 a tool that is
-      malicious at the source.'
+    statement: 'Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02,
+      in point 1 of issue 3. ASI02 covers the manipulation of a legitimate tool at runtime, and ASI04 a
+      tool that is malicious at the source.'
     sources:
     - https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
     - https://genai.owasp.org/agentic-applications-2026/asi04-agentic-supply-chain-vulnerabilities/
@@ -1843,8 +1843,8 @@
   review_status: reviewed
   provenance:
     origin: editorial
-    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point
-      10 of issue 3. MCP and A2A ask to block private addresses.'
+    statement: 'Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02,
+      in point 10 of issue 3. MCP and A2A ask to block private addresses.'
     sources:
     - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
     - https://a2a-protocol.org/latest/specification/
@@ -1855,8 +1855,8 @@
   review_status: reviewed
   provenance:
     origin: editorial
-    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point
-      10 of issue 3. CWE-918 is this weakness.'
+    statement: 'Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02,
+      in point 10 of issue 3. CWE-918 is this weakness.'
     sources:
     - https://cwe.mitre.org/data/definitions/918.html
 - source: threat:server-side-request-forgery
@@ -1866,9 +1866,9 @@
   review_status: reviewed
   provenance:
     origin: editorial
-    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point
-      10 of issue 3. The technique covers the exploitation of any remote service and gives a server-side
-      request vulnerability as one example.'
+    statement: 'Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02,
+      in point 10 of issue 3. The technique covers the exploitation of any remote service and gives a
+      server-side request vulnerability as one example.'
     sources:
     - https://atlas.mitre.org/techniques/AML.T0122
 - source: threat:server-side-request-forgery
@@ -1878,8 +1878,8 @@
   review_status: reviewed
   provenance:
     origin: editorial
-    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point
-      10 of issue 3. The request still leaves, but it cannot reach internal services.'
+    statement: 'Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02,
+      in point 10 of issue 3. The request still leaves, but it cannot reach internal services.'
     sources:
     - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
     - https://atlas.mitre.org/mitigations/AML.M0032
@@ -1890,8 +1890,9 @@
   review_status: reviewed
   provenance:
     origin: editorial
-    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point 3
-      of issue 3. It does not protect the channel. It limits what a forged message can trigger.'
+    statement: 'Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02,
+      in point 3 of issue 3. It does not protect the channel. It limits what a forged message can
+      trigger.'
     sources:
     - https://genai.owasp.org/agentic-applications-2026/asi07-insecure-inter-agent-communication/
     - https://atlas.mitre.org/mitigations/AML.M0030
@@ -1902,9 +1903,9 @@
   review_status: reviewed
   provenance:
     origin: editorial
-    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point 2
-      of issue 3. Poisoned data may carry instructions that become an indirect prompt injection. It may
-      also carry only false information, which is not an injection.'
+    statement: 'Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02,
+      in point 2 of issue 3. Poisoned data may carry instructions that become an indirect prompt
+      injection. It may also carry only false information, which is not an injection.'
     sources:
     - https://atlas.mitre.org/techniques/AML.T0099
 - source: threat:indirect-prompt-injection
@@ -1960,8 +1961,8 @@
   review_status: reviewed
   provenance:
     origin: editorial
-    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point 7
-      of issue 3. An agent can call costly tools in a loop.'
+    statement: 'Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02,
+      in point 7 of issue 3. An agent can call costly tools in a loop.'
     sources:
     - https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
 - source: pattern:mcp-integration
@@ -1971,8 +1972,8 @@
   review_status: reviewed
   provenance:
     origin: editorial
-    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point 7
-      of issue 3. Tool calls should be restricted when untrusted data enters the context.'
+    statement: 'Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02,
+      in point 7 of issue 3. Tool calls should be restricted when untrusted data enters the context.'
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0030
 - source: pattern:single-agent
@@ -1983,9 +1984,9 @@
   review_status: reviewed
   provenance:
     origin: editorial
-    statement: 'Proposed by an AI assistant. Reviewed and approved by scumfrog on 2027-01-02, in point 9
-      of issue 3. Credentials stay outside the context of the model, and data is validated in both
-      directions.'
+    statement: 'Proposed by an AI assistant. Reviewed and approved by Guillermo de Angel on 2027-01-02,
+      in point 9 of issue 3. Credentials stay outside the context of the model, and data is validated in
+      both directions.'
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0027
     - https://atlas.mitre.org/mitigations/AML.M0033
