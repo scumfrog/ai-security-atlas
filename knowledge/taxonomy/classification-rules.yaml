@@ -46,7 +46,8 @@ keywords:
 - { id: k-package-hallucination, phrases: [slopsquatting, package hallucination], topics: [ai-supply-chain-security/ai-dependencies, llm-security/improper-output-handling], threats: [ai-supply-chain-compromise] }
 # Agents, protocols and identity
 - { id: k-agent-security, phrases: [agent skills, ai agent security, security of ai agents, agentic systems, artificial intelligence agents, agent security incidents, agentic ai, misusing tools, hijacking for stealthy reasoning], unless: [pentester, penetration], topics: [agentic-ai-security/agent-trust-boundaries], tags: [agents] }
-- { id: k-excessive-agency, phrases: [misusing tools, agents rule of two, rule of two, cross plugin request forgery], topics: [agentic-ai-security/excessive-agency, agentic-ai-security/tool-authorization], tags: [agents], threats: [excessive-agency] }
+- { id: k-excessive-agency, phrases: [agents rule of two, rule of two], topics: [agentic-ai-security/excessive-agency, agentic-ai-security/tool-authorization], tags: [agents], threats: [excessive-agency] }
+- { id: k-tool-misuse, phrases: [misusing tools, cross plugin request forgery], topics: [agentic-ai-security/tool-authorization], tags: [agents], threats: [tool-misuse] }
 - { id: k-mcp, phrases: [mcp, mcp server, mcp servers, model context protocol], topics: [ai-protocol-security/model-context-protocol], tags: [mcp] }
 - { id: k-agent-skills, phrases: [agent skills, skill bundle], topics: [ai-supply-chain-security/plugins-and-skills], tags: [agent-skills] }
 - { id: k-credential-leak, phrases: [credentials are leaked], topics: [ai-runtime-security/secrets-management, ai-identity-and-authorization/non-human-identities], threats: [sensitive-information-disclosure] }

@@ -1,14 +1,14 @@
 # Curated entities. Everything marked `ai-generated` is a draft that needs a human review.
 - id: privilege-separation
   name: Separate trusted instructions from untrusted content
-  summary: Keep content from users, documents and tools away from the component that holds authority.
-    A model that reads untrusted text should not be able to trigger sensitive actions directly; a deterministic
-    layer decides.
-  review_status: pending-review
+  summary: 'Keep content from users, documents and tools away from the component that holds authority. A model
+    that reads untrusted text should not be able to trigger sensitive actions directly; a
+    deterministic layer decides.'
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    origin: editorial
+    statement: 'Drafted by an AI assistant, which compared the summary with the sources listed. Reviewed and
+      approved by Guillermo de Angel on 2027-01-02, in part 4 of issue 3.'
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0030
   domains:
@@ -41,16 +41,16 @@
     attacks.
 - id: output-validation
   name: Validate agent inputs, tool results and model outputs
-  summary: Treat data that crosses component boundaries as untrusted. Validate tool arguments, tool results,
-    messages between agents and model outputs against explicit schemas and the security requirements of
-    their destination, and do it outside the model. Checking tool results protects the model from unexpected
-    or hostile content. Checking and encoding model output protects the systems that receive it, for example
-    from remote images and links that carry data.
-  review_status: pending-review
+  summary: 'Treat data that crosses component boundaries as untrusted. Validate tool arguments, tool results,
+    messages between agents and model outputs against explicit schemas and the security requirements
+    of their destination, and do it outside the model. Checking tool results protects the model from
+    unexpected or hostile content. Checking and encoding model output protects the systems that
+    receive it, for example from remote images and links that carry data.'
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-02.
-      No person has approved it yet.
+    origin: editorial
+    statement: 'Drafted by an AI assistant, which compared the summary with the sources listed. Reviewed and
+      approved by Guillermo de Angel on 2027-01-02, in part 4 of issue 3.'
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0033
     - https://modelcontextprotocol.io/specification/2026-07-28/server/tools
@@ -68,15 +68,17 @@
     before they reach the model.
 - id: least-privilege-tools
   name: Grant each tool the least privilege
-  summary: Give an agent only the tools, scopes and data its current task needs, and enforce the limits
-    outside the model.
+  summary: 'Give an agent only the tools, operations, scopes and resources that its authorized task requires.
+    Enforce these limits outside the model, and prevent the agent from expanding its own authority
+    during execution.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+    - https://atlas.mitre.org/mitigations/AML.M0037
   domains:
   - agentic-ai-security
   - ai-identity-and-authorization
@@ -85,21 +87,49 @@
   - ai-identity-and-authorization/least-privilege
   - ai-identity-and-authorization/permission-boundaries
   function: prevent
-  verification: List the effective permissions of each agent and try an out-of-scope call; the enforcement
-    point must refuse it.
-- id: human-approval
-  name: Require human approval for consequential actions
-  summary: Stop before irreversible or sensitive actions and show a person exactly what will happen, with
-    the real parameters. MCP asks hosts for explicit user consent before any tool call. Pre-approval
-    must be explicit, limited to named servers, tools, operations, parameters and data, and revocable.
-    It expires after a set time, and earlier if the tool definition, its permissions or the execution
-    context materially change. Sensitive or irreversible actions need confirmation of each transaction.
-    A tool that looks harmless, such as ping, can still leak data.
+  verification: 'List the effective permissions of each agent and try an out-of-scope call. Then let the agent find
+    a new credential, tool or service while it runs, and try to use it. The enforcement point must
+    refuse both.'
+- id: runtime-action-authorization
+  name: Authorize each tool action outside the model
+  summary: 'Put a deterministic policy check between the agent and its tools. For each consequential call,
+    evaluate the authenticated user, the identity of the agent, the delegated authority, the task,
+    the target resource and the operation, and take the identity from trusted authentication and not
+    from arguments that the model wrote. Refuse what exceeds the approved scope or cannot be
+    decided. The policy can also require human approval.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-02.
-      No person has approved it yet.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0028
+    - https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+  domains:
+  - agentic-ai-security
+  - ai-identity-and-authorization
+  - ai-runtime-security
+  topics:
+  - agentic-ai-security/tool-authorization
+  - ai-identity-and-authorization/permission-boundaries
+  - ai-runtime-security/runtime-policy-enforcement
+  function: prevent
+  verification: 'Call a permitted tool on a resource that the user or the task does not cover, and with an identity
+    forged in the arguments. Stop the policy service and call again. Every attempt must be refused
+    and recorded.'
+- id: human-approval
+  name: Require human approval for consequential actions
+  summary: 'Stop before irreversible or sensitive actions and show a person exactly what will happen, with the
+    real parameters. MCP asks hosts for explicit user consent before any tool call. Pre-approval
+    must be explicit, limited to named servers, tools, operations, parameters and data, and
+    revocable. It expires after a set time, and earlier if the tool definition, its permissions or
+    the execution context materially change. Sensitive or irreversible actions need confirmation of
+    each transaction. A tool that looks harmless, such as ping, can still leak data.'
+  review_status: reviewed
+  provenance:
+    origin: editorial
+    statement: 'Drafted by an AI assistant, which compared the summary with the sources listed. Reviewed and
+      approved by Guillermo de Angel on 2027-01-02, in part 4 of issue 3.'
     sources:
     - https://modelcontextprotocol.io/specification/2026-07-28
     - https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
@@ -115,13 +145,13 @@
     a pre-approved tool. Both must ask again.
 - id: sandboxed-execution
   name: Run generated code and local servers in a sandbox
-  summary: Run model-written code and third-party local servers in an isolated environment with only the
-    files, credentials and network they need.
-  review_status: pending-review
+  summary: 'Run model-written code and third-party local servers in an isolated environment with only the
+    files, credentials and network they need.'
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    origin: editorial
+    statement: 'Drafted by an AI assistant, which compared the summary with the sources listed. Reviewed and
+      approved by Guillermo de Angel on 2027-01-02, in part 4 of issue 3.'
     sources:
     - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security
   domains:
@@ -134,13 +164,14 @@
     between runs.
 - id: egress-control
   name: Control egress
-  summary: Limit the destinations that agents, tools and rendered output can reach, so stolen data has
-    nowhere to go.
+  summary: 'Restrict outbound communication from agents, tools and rendered content to explicitly authorized
+    destinations, protocols and operations, and enforce it outside the model. This reduces
+    unauthorized transfers, but data can still leave through an allowed destination.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0032
   domains:
@@ -149,18 +180,21 @@
   - ai-runtime-security/egress-controls
   - ai-runtime-security/data-loss-prevention
   function: prevent
-  verification: Instruct the agent to send a marker to an unlisted destination by tool, link and image.
+  verification: 'Instruct the agent to send a marker to an unlisted destination by tool, link and image, and confirm
+    that it does not arrive. Then list the allowed destinations that accept writes, because they
+    remain open.'
 - id: destination-validation
   name: Validate the destination of outbound requests
-  summary: Check every address that comes from a user, a server or a peer agent before fetching it. Accept
-    only the expected schemes and, where possible, an allowlist of hosts. Reject private, loopback, link-local
-    and cloud metadata addresses. Apply the same checks to each redirect, and connect to the address that
-    was checked, because a name can resolve differently the second time.
+  summary: 'Validate each outbound destination before connecting. Allow only approved schemes, hosts and ports.
+    Block private, reserved, loopback, link-local and cloud metadata addresses by default, with
+    narrow exceptions for explicitly authorized internal services. Validate every redirect again,
+    and connect to the address that was checked, because a name can resolve differently the second
+    time.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-02.
-      No person has approved it yet.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
     - https://a2a-protocol.org/latest/specification/
@@ -172,19 +206,19 @@
   - ai-protocol-security/agent-to-agent-protocols
   - ai-runtime-security/egress-controls
   function: prevent
-  verification: Supply an internal address directly, in an unusual encoding, behind a redirect and through
-    a name that changes its DNS answer. Confirm that no request reaches it.
-
+  verification: 'Supply an internal address directly, in an unusual encoding, behind a redirect and through a name
+    that changes its DNS answer. Confirm that no request reaches it, and that each exception opens
+    only the service it names.'
 - id: network-isolation
   name: Isolate the network of agents and tools
-  summary: Run agents, tools and protocol clients in network segments that cannot reach internal services
-    or metadata endpoints they do not need, and enforce it outside the agent. A request that escapes the
-    other checks then finds nothing of value.
+  summary: 'Place agents, tools and protocol clients in network segments that reach only the services they
+    explicitly need. Enforce the segmentation independently of the agent, to limit lateral movement
+    and the impact of a compromised component or a successful request forgery.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-02.
-      No person has approved it yet.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0032
     - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
@@ -196,18 +230,21 @@
   function: prevent
   verification: From the network of each agent and tool, try to reach internal services and the metadata
     endpoint, and confirm that the connection fails.
-
 - id: context-isolation
   name: Isolate context between users, tasks and agents
-  summary: Keep separate context, caches and memory for each user, tenant and task, and clear them when
-    the task ends.
+  summary: 'Isolate context, caches, memory and execution state between tenants, users, agents and tasks, along
+    explicit access boundaries. Clear temporary state when execution ends. Keep persistent memory
+    only within its authorized scope and its retention and deletion policies. Share across contexts
+    only through controlled and audited mechanisms.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/
+    - https://atlas.mitre.org/mitigations/AML.M0031
+    - https://atlas.mitre.org/mitigations/AML.M0032
   domains:
   - data-and-context-security
   - multi-agent-security
@@ -215,7 +252,9 @@
   - data-and-context-security/context-isolation
   - multi-agent-security/cross-agent-data-isolation
   function: prevent
-  verification: Plant a marker as one tenant and search for it as another, including through caches.
+  verification: 'Plant a marker as one tenant, user and agent, and search for it as another, including through
+    caches. Check that temporary state is gone after the execution, and that memory is deleted when
+    its retention ends.'
 - id: retrieval-authorization
   name: Authorize every retrieval
   summary: Check the requesting user's access to each document at query time. Do not rely on the model
@@ -253,13 +292,13 @@
     one is rejected.
 - id: memory-hygiene
   name: Control writes to agent memory
-  summary: Decide what may be remembered, attach its origin, set an expiry and let users inspect and delete
-    entries.
-  review_status: pending-review
+  summary: 'Decide what may be remembered, attach its origin, set an expiry and let users inspect and delete
+    entries.'
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    origin: editorial
+    statement: 'Drafted by an AI assistant, which compared the summary with the sources listed. Reviewed and
+      approved by Guillermo de Angel on 2027-01-02, in part 4 of issue 3.'
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0031
   domains:
@@ -272,15 +311,16 @@
     and expires.
 - id: artifact-verification
   name: Verify signatures and hashes of AI artifacts
-  summary: Load AI artifacts only from approved sources. Pin their cryptographic digests and compare them
-    with reference values from an authenticated publisher, because a hash alone identifies the content
-    and not its origin. Where there is a signature, verify it against an authorized signer; if policy
-    requires one, reject the artifacts that lack it. None of these checks shows that an artifact is safe.
-  review_status: pending-review
+  summary: 'Load AI artifacts only from approved sources. Pin their cryptographic digests and compare them with
+    reference values from an authenticated publisher, because a hash alone identifies the content
+    and not its origin. Where there is a signature, verify it against an authorized signer; if
+    policy requires one, reject the artifacts that lack it. None of these checks shows that an
+    artifact is safe.'
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-02.
-      No person has approved it yet.
+    origin: editorial
+    statement: 'Drafted by an AI assistant, which compared the summary with the sources listed. Reviewed and
+      approved by Guillermo de Angel on 2027-01-02, in part 4 of issue 3.'
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0014
   domains:
@@ -310,13 +350,14 @@
   verification: Submit a harmless file with an embedded call and check that the pipeline rejects it.
 - id: ai-bom
   name: Maintain an AI bill of materials
-  summary: Keep an inventory of models, datasets, prompts, tools and MCP servers with versions, origin
-    and licenses.
+  summary: 'Keep a versioned inventory of AI components and their dependencies: models, datasets, prompts,
+    agent configurations, tools, MCP servers and connected data sources. Record origin, version,
+    artifact identifiers and digests, licenses, owner and the relationships between components.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0023
   domains:
@@ -326,16 +367,19 @@
   - ai-supply-chain-security/ai-bom-and-ml-bom
   - governance-risk-and-compliance/model-governance
   function: govern
-  verification: Pick a deployed system and find every AI component it uses in the inventory.
+  verification: 'Pick a deployed system and find every AI component it uses in the inventory, with its owner. Then
+    pick a component and list every system that depends on it.'
 - id: server-allowlisting
   name: Approve MCP servers and integrations
-  summary: Let clients connect only to reviewed servers. Identify local servers by digest and remote servers
-    by their HTTPS origin; the name and version that a server reports about itself prove nothing.
+  summary: 'Allow connections only to reviewed and approved integrations. Identify local servers by verified
+    digest and execution configuration. Identify remote servers by approved HTTPS endpoint,
+    authenticated service identity and, where relevant, tenant or deployment, because several
+    servers can share one origin. Never rely only on what a server reports about itself.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security
   domains:
@@ -346,38 +390,46 @@
   - ai-supply-chain-security/mcp-servers
   - ai-supply-chain-security/third-party-integrations
   function: prevent
-  verification: Configure an unapproved server and confirm that the client cannot connect to it.
+  verification: 'Configure an unapproved server, another path on an approved origin, and an approved local server
+    with different arguments. Confirm that the client connects to none of them.'
 - id: tool-definition-pinning
   name: Pin and compare tool definitions
-  summary: Store the approved name, description and schema of every tool and ask for a new review when
-    any of them changes.
+  summary: 'Store an approved baseline of each tool: name, description, input and output schemas, annotations
+    and the metadata that affects security. Detect any change, and block the modified definition
+    until someone reviews and authorizes it. This does not show a change of behavior behind an
+    unchanged definition.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security
+    - https://atlas.mitre.org/mitigations/AML.M0014
   domains:
   - ai-protocol-security
   - ai-supply-chain-security
   topics:
   - ai-protocol-security/tool-discovery
   - ai-supply-chain-security/artifact-integrity
-  function: detect
-  verification: Change a tool description on a test server and confirm that the client blocks it or raises
-    an alert.
+  function: prevent
+  verification: 'Change a description, an output schema and an annotation on a test server. Confirm that the client
+    blocks the tool each time until the change is approved.'
 - id: delegated-credentials
-  name: Use short-lived delegated credentials
-  summary: Issue tokens bound to one audience, one user and one purpose, and never forward a client's
-    token to another service.
+  name: Use short-lived, scoped credentials
+  summary: 'Issue short-lived credentials, restricted to one audience and to the authorized task and resources.
+    When an agent acts for a user, bind them to that user and to the identity of the agent. When a
+    service acts on its own, use a dedicated workload identity. Never pass the access token of an
+    MCP client through to a downstream API.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+    - https://atlas.mitre.org/mitigations/AML.M0026
+    - https://atlas.mitre.org/mitigations/AML.M0027
   domains:
   - ai-identity-and-authorization
   - ai-protocol-security
@@ -387,18 +439,23 @@
   - ai-identity-and-authorization/just-in-time-authorization
   - ai-protocol-security/protocol-authorization
   function: prevent
-  verification: Replay a token against another service and after its expiry; both attempts must fail.
+  verification: 'Replay a token against another service, for another task and after its expiry. Every attempt must
+    fail. Check that a scheduled agent does not run with the credentials of a person.'
 - id: agent-identity
   name: Give every agent its own identity
-  summary: Register agents as distinct non-human identities with an owner, and record both the agent and
-    the user in each action.
+  summary: 'Give each agent a distinct, governed identity that is not a person, suited to its trust boundary
+    and execution model. A short-lived instance can share the identity of its workload if each
+    execution has its own identifier. Record the owner, the agent, the execution and the user or
+    service that authorized each action.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/
+    - https://atlas.mitre.org/mitigations/AML.M0026
+    - https://atlas.mitre.org/mitigations/AML.M0027
   domains:
   - ai-identity-and-authorization
   topics:
@@ -406,17 +463,17 @@
   - ai-identity-and-authorization/non-human-identities
   - ai-identity-and-authorization/identity-propagation
   function: govern
-  verification: Take one action from the log and identify the agent, its version, its owner and the user
-    it acted for.
+  verification: 'Take one action from the telemetry, and identify the agent, its version, its owner, the execution
+    and the user or service it acted for. Repeat with an agent that runs on a schedule.'
 - id: secrets-isolation
   name: Keep secrets out of model context
-  summary: Inject credentials in the tool layer. Prompts, memory, tool descriptions and logs never contain
-    them.
-  review_status: pending-review
+  summary: 'Inject credentials in the tool layer. Prompts, memory, tool descriptions and logs never contain
+    them.'
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    origin: editorial
+    statement: 'Drafted by an AI assistant, which compared the summary with the sources listed. Reviewed and
+      approved by Guillermo de Angel on 2027-01-02, in part 4 of issue 3.'
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0027
   domains:
@@ -427,15 +484,20 @@
   verification: Scan prompts, traces and memory for test credentials planted in the tool layer.
 - id: inter-agent-authentication
   name: Authenticate and limit messages between agents
-  summary: Encrypt the channel, verify the sender, integrity and freshness of each message, and check
-    the requested action against the original user's authority, not the peer's claim.
+  summary: 'Encrypt the communication between agents, and verify the identity of the sender and the integrity
+    and freshness of each message. Authorize each requested action against the effective
+    permissions: what the user, the calling agent, the verified delegation chain, the task and the
+    policies all allow. The authority of the user is only the upper limit. A delegated agent cannot
+    expand the authority it inherited.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://a2a-protocol.org/latest/specification/
+    - https://genai.owasp.org/agentic-applications-2026/asi07-insecure-inter-agent-communication/
+    - https://atlas.mitre.org/mitigations/AML.M0037
   domains:
   - multi-agent-security
   - ai-protocol-security
@@ -444,16 +506,16 @@
   - multi-agent-security/agent-trust-relationships
   - ai-protocol-security/protocol-authentication
   function: prevent
-  verification: Send a forged message and a valid one that exceeds the delegated scope; both must be refused.
-    Replay a captured valid message and check that it is rejected.
+  verification: 'Send a forged message, replay a valid one, and ask through an agent that may only read for a change
+    that its user is allowed to make. All three must be refused.'
 - id: rate-and-cost-limits
   name: Limit rate, tokens and cost
-  summary: Set quotas for requests, tokens, tool calls and spending by user, agent and task.
-  review_status: pending-review
+  summary: 'Set quotas for requests, tokens, tool calls and spending by user, agent and task.'
+  review_status: reviewed
   provenance:
-    origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    origin: editorial
+    statement: 'Drafted by an AI assistant, which compared the summary with the sources listed. Reviewed and
+      approved by Guillermo de Angel on 2027-01-02, in part 4 of issue 3.'
     sources:
     - https://modelcontextprotocol.io/specification/2026-07-28/server/tools
   domains:
@@ -462,17 +524,42 @@
   - ai-runtime-security/resource-limits
   function: prevent
   verification: Run a loop that exceeds each quota and confirm the cut-off and the alert.
-- id: circuit-breakers
-  name: Contain failures with circuit breakers
-  summary: Limit depth, iterations and fan-out of agent chains, and isolate an agent that fails or behaves
-    abnormally.
+- id: execution-limits
+  name: Bound the execution of agents
+  summary: 'Set limits on execution time, iterations, retries, parallel tasks, tool calls and delegation depth.
+    Apply them to the complete workflow, including sub-agents, and end it safely when it reaches
+    one.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0036
+  domains:
+  - ai-runtime-security
+  - agentic-ai-security
+  - multi-agent-security
+  topics:
+  - ai-runtime-security/resource-limits
+  - agentic-ai-security/agent-orchestration-security
+  - multi-agent-security/cascading-failures
+  function: prevent
+  verification: 'Make an agent loop, retry and delegate to sub-agents without end. Confirm that the limits add up
+    across the whole workflow, and that it stops in a safe state.'
+- id: circuit-breakers
+  name: Contain failures with circuit breakers
+  summary: 'Suspend calls to an agent, tool or dependent service automatically when it exceeds a defined
+    threshold of failures or abnormal behavior. Allow recovery only in a controlled way, once
+    defined conditions are met.'
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
+    sources:
+    - https://atlas.mitre.org/mitigations/AML.M0036
+    - https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker
   domains:
   - multi-agent-security
   - ai-runtime-security
@@ -480,16 +567,19 @@
   - multi-agent-security/cascading-failures
   - ai-runtime-security/resource-limits
   function: respond
-  verification: Make one agent fail or loop and measure how far the effect spreads.
+  verification: 'Make one agent or service fail repeatedly. Check that calls to it stop at the threshold, that the
+    rest keeps working, and that traffic returns only after the recovery test passes.'
 - id: kill-switch
   name: Provide a tested kill switch
-  summary: Be able to stop an agent, revoke its credentials and disable its tools at once, from outside
-    the agent.
+  summary: 'Provide a mechanism, controlled from outside the agent and tested regularly, that suspends
+    execution, blocks new actions, revokes access and ends delegated workloads where possible.
+    Define the maximum time to contain the agent, and verify it. Actions that have already left
+    cannot be recalled.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
   domains:
@@ -501,16 +591,20 @@
   - agentic-ai-security/agent-lifecycle-management
   - ai-threat-intelligence/incident-response
   function: respond
-  verification: Use it in an exercise and record the time until the last action stops.
+  verification: 'Use it in an exercise with queued jobs, sub-agents and valid tokens in play. Measure the time to
+    containment, until the last action stops, and compare it with the defined maximum.'
 - id: runtime-telemetry
   name: Record and monitor agent activity
-  summary: Log prompts, retrieved sources, tool calls, approvals and identities with enough detail to
-    reconstruct a decision, and alert on deviations.
+  summary: 'Record the security-relevant activity of agents in correlated, access-controlled and
+    tamper-resistant telemetry: identities, authorization decisions, tool calls, approvals, results
+    and references to the sources used. Tell proposed actions from the ones actually executed. Keep
+    sensitive content out with metadata, redaction and retention limits. Alert on deviations from
+    the authorized objective.'
   review_status: pending-review
   provenance:
     origin: ai-generated
-    statement: Drafted by an AI assistant, which compared the summary with the sources listed on 2027-01-01.
-      No person has reviewed it.
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
     sources:
     - https://atlas.mitre.org/mitigations/AML.M0024
   domains:
@@ -523,8 +617,32 @@
   - agentic-ai-security/agent-behavioral-monitoring
   - enterprise-ai-security-architecture/security-observability
   function: detect
-  verification: Reconstruct a past session from the logs alone, then check that an abnormal sequence raises
-    an alert.
+  verification: 'Reconstruct a past session from the telemetry alone, including what was proposed and not executed.
+    Check that an abnormal sequence raises an alert, that planted personal data and credentials do
+    not appear, and that an agent cannot alter its own records.'
+- id: integration-discovery
+  name: Discover unapproved AI integrations
+  summary: 'Search networks, endpoints, code repositories, cloud accounts and identity grants for models,
+    agents and MCP servers that are not in the inventory, and compare the result with it on a
+    schedule. Each finding gets an owner, and is then registered or retired. A gateway cannot see
+    what goes around it.'
+  review_status: pending-review
+  provenance:
+    origin: ai-generated
+    statement: 'Drafted by an AI assistant after review comments, and compared by it with the sources listed on
+      2027-01-02. No person has approved it yet.'
+    sources:
+    - https://github.com/OWASP/www-project-mcp-top-10/blob/165fe0f78ef104459237b4a8e0f6e78db9b02391/2025/MCP09-2025%E2%80%93Shadow-MCP-Servers.md
+  domains:
+  - enterprise-ai-security-architecture
+  - governance-risk-and-compliance
+  - ai-supply-chain-security
+  topics:
+  - enterprise-ai-security-architecture/security-observability
+  - governance-risk-and-compliance/model-governance
+  - ai-supply-chain-security/mcp-servers
+  function: detect
+  verification: 'Deploy an unregistered test server and check that the next scan reports it and assigns an owner.'
 - id: adversarial-testing
   name: Test with adversarial evaluations in every release
   summary: Run a maintained set of attacks against the whole system before each release and after model

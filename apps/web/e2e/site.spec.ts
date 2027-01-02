@@ -147,6 +147,28 @@ test('a link approved by a person is told apart from the proposals', async ({ pa
   await expect(row('MCP03')).toContainText('Pending review');
 });
 
+test('detection is shown apart from the controls that reduce a threat', async ({ page }) => {
+  await page.goto('/threats/tool-misuse/');
+  const section = (id: string) => page.locator(`section[aria-labelledby="${id}"]`);
+  await expect(section('detection')).toContainText('Record and monitor');
+  await expect(section('controls')).toContainText('Validate agent inputs');
+  await expect(section('controls')).not.toContainText('Record and monitor');
+  await page.goto('/threats/');
+  const row = page.getByRole('row').filter({ hasText: 'Unbounded consumption' });
+  await expect(row).toContainText('Reviewed');
+});
+
+test('a control says how much of a framework entry it covers', async ({ page }) => {
+  await page.goto('/controls/runtime-telemetry/');
+  const section = (id: string) => page.locator(`section[aria-labelledby="${id}"]`);
+  await expect(page.getByText('No threat linked yet.')).toHaveCount(0);
+  await expect(section('frameworks')).toContainText('AML.M0024');
+  await expect(section('partial')).toContainText('MEASURE-2.4');
+  await expect(section('supports')).toContainText('MANAGE-4.1');
+  await page.goto('/frameworks/nist-ai-rmf/');
+  await expect(page.locator('[id="GOVERN-6"]')).toContainText('implemented in part by');
+});
+
 test('each recommendation shows its level, scope and source', async ({ page }) => {
   await page.goto('/architecture/mcp-integration/');
   const row = (text: string) =>

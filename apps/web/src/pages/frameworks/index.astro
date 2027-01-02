@@ -4,11 +4,19 @@ import { getAtlas } from '@/lib/atlas';
 import { href } from '@/lib/urls';
 
 const { frameworks, edges } = await getAtlas();
+const LINKS = new Set([
+  'maps-to',
+  'implements',
+  'partially-implements',
+  'supports',
+  'related-to',
+  'enables',
+]);
 /** Entries that a threat or control here refers to. `enables` starts at the framework entry. */
 const linked = (id: string) =>
   new Set(
     edges
-      .filter((e) => ['maps-to', 'implements', 'related-to', 'enables'].includes(e.type))
+      .filter((e) => LINKS.has(e.type))
       .map((e) => (e.type === 'enables' ? e.source : e.target))
       .filter((target) => target.startsWith(`requirement:${id}/`)),
   ).size;

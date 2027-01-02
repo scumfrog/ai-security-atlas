@@ -11,7 +11,6 @@ secondary_categories:
 topics:
 - llm-security/indirect-prompt-injection
 - llm-security/sensitive-information-disclosure
-- agentic-ai-security/excessive-agency
 - agentic-ai-security/tool-authorization
 tags:
 - agents
@@ -37,8 +36,8 @@ classification:
   status: classified
   method: deterministic-rules
   rules:
-  - k-excessive-agency
   - k-indirect-injection
+  - k-tool-misuse
 provenance:
   origin: upstream-import
   statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized

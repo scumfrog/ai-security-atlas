@@ -12,7 +12,6 @@ topics:
 - model-security/adversarial-machine-learning
 - model-security/adversarial-robustness
 - agentic-ai-security/agent-trust-boundaries
-- agentic-ai-security/excessive-agency
 - agentic-ai-security/tool-authorization
 tags:
 - adversarial-examples
@@ -40,7 +39,7 @@ classification:
   rules:
   - k-adversarial-examples
   - k-agent-security
-  - k-excessive-agency
+  - k-tool-misuse
 provenance:
   origin: upstream-import
   statement: Title, description and headings imported from Offensive AI Compilation (CC BY-SA 4.0); normalized

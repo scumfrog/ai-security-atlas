@@ -154,6 +154,47 @@ def test_only_direct_mappings_pass_a_case_on_to_a_threat(knowledge: Knowledge) -
     assert not demonstrated(m.RelationType.RELATED_TO)
 
 
+def test_a_control_that_only_detects_is_not_counted_as_mitigation(knowledge: Knowledge) -> None:
+    """ADR 016. An edge of each type to the same control would contradict itself."""
+    edges = compile_edges(knowledge)
+    detected = {(e.source, e.target) for e in edges if e.type == "detected-by"}
+    acted = {(e.source, e.target) for e in edges if e.type in {"mitigated-by", "impact-limited-by"}}
+    assert detected and not detected & acted
+    telemetry = {e.type for e in edges if e.target == "control:runtime-telemetry"}
+    assert "mitigated-by" not in telemetry
+
+
+def test_a_control_cannot_implement_a_whole_category(knowledge: Knowledge) -> None:
+    def problems(kind: m.RelationType) -> list[str]:
+        group = m.RelationshipGroup(
+            source="control:ai-bom",
+            type=kind,
+            targets=["requirement:nist-ai-rmf/GOVERN-6"],
+            review_status=m.ReviewStatus.PENDING_REVIEW,
+            provenance=m.Provenance(origin=m.Origin.AI_GENERATED, statement="Test."),
+        )
+        return checks.validate(broken(knowledge, relationships=[group]))
+
+    assert any("whole category" in p for p in problems(m.RelationType.IMPLEMENTS))
+    assert not any("whole category" in p for p in problems(m.RelationType.SUPPORTS))
+
+
+def test_two_entities_have_one_strength_of_link(
+    knowledge: Knowledge,
+) -> None:
+    seen: dict[tuple[str, str], str] = {}
+    kinds = {"maps-to", "related-to", "mitigated-by", "impact-limited-by", "detected-by"}
+    kinds |= {"implements", "partially-implements", "supports"}
+    for edge in compile_edges(knowledge):
+        pair = (edge.source, edge.target)
+        if edge.type == "enables":
+            pair = (edge.target, edge.source)
+        elif edge.type not in kinds or not edge.source.startswith(("threat:", "control:")):
+            continue
+        assert pair not in seen, f"{pair}: {seen.get(pair)} and {edge.type}"
+        seen[pair] = edge.type
+
+
 def test_weaker_framework_links_are_exported_as_mappings(knowledge: Knowledge) -> None:
     items = export.build(knowledge)["framework-mappings.json"]["items"]
     assert {"maps-to", "related-to", "enables", "implements"} <= {e["type"] for e in items}
