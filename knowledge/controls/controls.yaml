@@ -91,10 +91,10 @@
   name: Require human approval for consequential actions
   summary: Stop before irreversible or sensitive actions and show a person exactly what will happen, with
     the real parameters. MCP asks hosts for explicit user consent before any tool call. Pre-approval
-    must be explicit, limited to named servers, tools, operations, parameters and data, revocable, and
-    invalid once the tool definition, its permissions or the execution context materially change. Sensitive
-    or irreversible actions need confirmation of each transaction. A tool that looks harmless, such as
-    ping, can still leak data.
+    must be explicit, limited to named servers, tools, operations, parameters and data, and revocable.
+    It expires after a set time, and earlier if the tool definition, its permissions or the execution
+    context materially change. Sensitive or irreversible actions need confirmation of each transaction.
+    A tool that looks harmless, such as ping, can still leak data.
   review_status: pending-review
   provenance:
     origin: ai-generated
@@ -104,13 +104,15 @@
     - https://modelcontextprotocol.io/specification/2026-07-28
     - https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
     - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security
+    - https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/
   domains:
   - agentic-ai-security
   topics:
   - agentic-ai-security/human-approval-mechanisms
   function: prevent
   verification: Trigger each sensitive action and check that it cannot complete without approval, including
-    after retries. Change the definition of a pre-approved tool and check that it asks again.
+    after retries. Let a pre-approval expire, and change the definition of
+    a pre-approved tool. Both must ask again.
 - id: sandboxed-execution
   name: Run generated code and local servers in a sandbox
   summary: Run model-written code and third-party local servers in an isolated environment with only the

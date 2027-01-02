@@ -6,8 +6,9 @@ import { getAtlas, getStats } from '@/lib/atlas';
 import { label } from '@/lib/labels';
 import { href, REPORT_URL, REPOSITORY_URL } from '@/lib/urls';
 
-const { resources } = await getAtlas();
+const { resources, edges } = await getAtlas();
 const stats = await getStats();
+const approved = edges.filter((e) => e.review_status === 'reviewed').length;
 const sources = [
   ...Map.groupBy(resources, (r) => r.source)
     .values()
@@ -26,8 +27,8 @@ const sources = [
     <p>
       Every record and every link says where it comes from.{' '}
       {stats.verified_relationships.toLocaleString('en')} of{' '}
-      {stats.relationships.toLocaleString('en')} links come from an official catalog. The rest are
-      proposals made by rules or by an AI assistant.
+      {stats.relationships.toLocaleString('en')} links come from an official catalog. Rules or an AI
+      assistant proposed the rest, and a person has approved {approved} of those.
     </p>
     <ul class="space-y-2">
       <li>

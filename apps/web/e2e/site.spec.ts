@@ -136,6 +136,17 @@ test('weaker links are shown apart from direct ones, with the reason', async ({ 
   );
 });
 
+test('a link approved by a person is told apart from the proposals', async ({ page }) => {
+  await page.goto('/threats/tool-poisoning/');
+  const row = (code: string) =>
+    page
+      .getByRole('region', { name: 'Framework references' })
+      .getByRole('listitem')
+      .filter({ hasText: code });
+  await expect(row('ASI02')).toContainText('Reviewed');
+  await expect(row('MCP03')).toContainText('Pending review');
+});
+
 test('a reader can report an error', async ({ page }) => {
   await page.goto('/threats/');
   await expect(page.getByRole('link', { name: 'Report an error' })).toHaveAttribute(

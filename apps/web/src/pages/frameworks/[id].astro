@@ -102,7 +102,7 @@ const hue = (link: Link) => (link.ref.startsWith('control:') ? 'text-control' : 
                 </th>
                 {rows.some((row) => row.ours.length) && (
                   <th scope="col" class="pr-0!">
-                    Linked here (proposed)
+                    Linked here (proposed unless marked)
                   </th>
                 )}
               </tr>
@@ -126,6 +126,9 @@ const hue = (link: Link) => (link.ref.startsWith('control:') ? 'text-control' : 
                             >
                               {link.name}
                             </a>
+                            {link.edge.review_status === 'reviewed' && (
+                              <span class="text-muted"> (reviewed)</span>
+                            )}
                           </li>
                         ))}
                       </ul>

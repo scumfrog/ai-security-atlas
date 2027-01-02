@@ -7,8 +7,8 @@ says where every record and every link comes from.
 It starts from [Offensive AI Compilation](https://github.com/jiep/offensive-ai-compilation), imported
 at a pinned revision. The site is <https://scumfrog.github.io/ai-security-atlas/>.
 
-> **Draft.** An AI assistant wrote the threats, controls, patterns and most links between them. No person has
-> reviewed them yet. Every record states its origin and review status. To report an error,
+> **Draft.** An AI assistant wrote the threats, controls, patterns and most links between them. A person has
+> approved only what is marked as reviewed. Every record states its origin and review status. To report an error,
 > [open an issue](https://github.com/scumfrog/ai-security-atlas/issues/new/choose).
 
 ## Start
