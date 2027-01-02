@@ -84,10 +84,13 @@ const sections = [
     <p>{control.verification}</p>
   </div>
   <div class="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-2" data-pagefind-ignore>
-    {sections.map(([title, id, hue, links, empty]) => (links.length > 0 || empty) && (
-      <Section title={title} id={id} count={links.length} {...(hue ? { hue } : {})}>
-        <Links links={links} empty={empty ?? ''} />
-      </Section>
-    ))}
+    {sections.map(
+      ([title, id, hue, links, empty]) =>
+        (links.length > 0 || empty) && (
+          <Section title={title} id={id} count={links.length} {...(hue ? { hue } : {})}>
+            <Links links={links} empty={empty ?? ''} />
+          </Section>
+        ),
+    )}
   </div>
 </Base>

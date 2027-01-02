@@ -131,7 +131,9 @@ test('weaker links are shown apart from direct ones, with the reason', async ({ 
   await expect(section('Related framework references')).toContainText('any remote service');
   await expect(section('Controls that limit the impact')).toContainText('Isolate the network');
   await page.goto('/frameworks/mitre-atlas/');
-  await expect(page.locator('[id="AML.T0099"]')).toContainText('can enable Indirect prompt injection');
+  await expect(page.locator('[id="AML.T0099"]')).toContainText(
+    'can enable Indirect prompt injection',
+  );
 });
 
 test('a reader can report an error', async ({ page }) => {

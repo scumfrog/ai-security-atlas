@@ -73,26 +73,29 @@ const weaker = [
           <Links links={links} empty={empty} />
         </Section>
       ))}
-      {weaker.map(({ title, id, hue, links }) => links.length > 0 && (
-        <Section title={title} id={id} count={links.length} hue={hue}>
-          <ul class="divide-line divide-y">
-            {links.map(({ ref: other, name, code, edge }) => (
-              <li class="py-1.5">
-                <span class="flex items-baseline gap-3">
-                  <a class="link min-w-0 wrap-anywhere" href={refHref(other)}>
-                    {code && <span class="font-mono text-[0.8125rem]">{code} </span>}
-                    {name}
-                  </a>
-                  <span class="ml-auto shrink-0">
-                    <Status status={edge.review_status} origin={edge.origin} />
-                  </span>
-                </span>
-                <span class="text-muted block text-sm">{edge.statement}</span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      ))}
+      {weaker.map(
+        ({ title, id, hue, links }) =>
+          links.length > 0 && (
+            <Section title={title} id={id} count={links.length} hue={hue}>
+              <ul class="divide-line divide-y">
+                {links.map(({ ref: other, name, code, edge }) => (
+                  <li class="py-1.5">
+                    <span class="flex items-baseline gap-3">
+                      <a class="link min-w-0 wrap-anywhere" href={refHref(other)}>
+                        {code && <span class="font-mono text-[0.8125rem]">{code} </span>}
+                        {name}
+                      </a>
+                      <span class="ml-auto shrink-0">
+                        <Status status={edge.review_status} origin={edge.origin} />
+                      </span>
+                    </span>
+                    <span class="text-muted block text-sm">{edge.statement}</span>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          ),
+      )}
       <Section title="Architecture patterns" id="patterns" count={patterns.length}>
         <Links links={patterns} empty="No pattern lists this threat yet." />
       </Section>
